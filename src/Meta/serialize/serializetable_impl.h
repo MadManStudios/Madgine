@@ -278,7 +278,7 @@ namespace Serialize {
                     ParticipantId answerId = in.id();
                     Tuple args = owningArgs;
                     auto &&context = context_set(SyncFunctionContext { answerId }, *unit);
-                    if (!TupleUnpacker::invokeFromTuple([&](auto &&...args) { return VerifierSelector<Configs...>::verify(context, std::forward<decltype(args)>(args)...); }, args)) {
+                    if (TupleUnpacker::invokeFromTuple([&](auto &&...args) { return VerifierSelector<Configs...>::verify(context, std::forward<decltype(args)>(args)...); }, args).mError) {
                         writeFunctionError(unit, index, MessageResult::REJECTED, in, id);
                     } else if (unit->isMaster()) {
                         if (type == CALL)

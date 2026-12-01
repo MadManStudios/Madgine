@@ -16,9 +16,9 @@ namespace Serialize {
         using Category = VerifierCategory;
 
         template <typename Context, typename... Args>
-        static bool verify(Context &&, Args &&...)
+        static StreamResult verify(Context &&, Args &&...)
         {
-            return true;
+            return {};
         }
     };
     template <auto f, typename R, typename T, typename... Args>
@@ -26,19 +26,16 @@ namespace Serialize {
         using Category = VerifierCategory;
 
         template <typename Context, typename... ExplicitArgs>
-        static bool verify(Context &&context, ExplicitArgs... args)
+        static StreamResult verify(Context &&context, ExplicitArgs... args)
         {
             bool verified = false;
-            StreamResult result = context_invoke([&](auto &&...contextual) -> StreamResult {
-                verified = TupleUnpacker::unpackTuple([&](auto &&...args) {
+            return context_invoke([&](auto &&...contextual) -> StreamResult {
+                return TupleUnpacker::unpackTuple([&](auto &&...args) {
                     return f(std::forward<decltype(args)>(args)..., std::forward<decltype(contextual)>(contextual)...);
                 },
-                    std::forward_as_tuple(std::forward<ExplicitArgs>(args)...), make_index_pack<context_args<decltype(f)>::size> {});
-                return {};
+                    std::forward_as_tuple(std::forward<ExplicitArgs>(args)...), make_index_pack<context_args<decltype(f)>::size> {});                
             },
                 context_contextual<decltype(f)> {}, context);
-            assert(!result.mError);
-            return verified;
         }
     };
 
@@ -47,19 +44,16 @@ namespace Serialize {
         using Category = VerifierCategory;
 
         template <typename Context, typename... ExplicitArgs>
-        static bool verify(Context &&context, ExplicitArgs... args)
+        static StreamResult verify(Context &&context, ExplicitArgs... args)
         {
-            bool verified = false;
-            StreamResult result = context_invoke([&](T &parent, auto &&...contextual) -> StreamResult {
-                verified = TupleUnpacker::unpackTuple([&](auto &&...args) {
+            return context_invoke([&](T &parent, auto &&...contextual) -> StreamResult {
+                return TupleUnpacker::unpackTuple([&](auto &&...args) {
                     return (parent.*f)(std::forward<decltype(args)>(args)..., std::forward<decltype(contextual)>(contextual)...);
                 },
                     std::forward_as_tuple(std::forward<ExplicitArgs>(args)...), make_index_pack<context_args<decltype(f)>::size> {});                
                 return {};
             },
                 typename context_contextual<decltype(f)>::template prepend<Contextual<T>> {}, context);
-            assert(!result.mError);
-            return verified;
         }
     };
 
