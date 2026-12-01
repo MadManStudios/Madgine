@@ -16,7 +16,7 @@ namespace Threading {
             {
             }
 
-            virtual bool onLockAcquired() = 0;
+            virtual bool onLockAcquired(bool mayWrite) = 0;
             virtual void complete() = 0;
             void cancel()
             {
@@ -34,7 +34,7 @@ namespace Threading {
             ~Lock();
 
         protected:
-            bool onLockAcquired() override;
+            bool onLockAcquired(bool mayWrite) override;
             void complete() override;
 
         private:
@@ -55,8 +55,8 @@ namespace Threading {
 
             void start()
             {
-                if (mMutex.lockImpl(this)) {
-                    mMutex.run(this);
+                if (mMutex.lockImpl(this, false)) {
+                    mMutex.run(this, false);
                 }
             }
 
@@ -66,8 +66,13 @@ namespace Threading {
                     this->set_done();
             }
 
-            bool onLockAcquired() override
+            bool onLockAcquired(bool mayWrite) override
             {
+                if (mMode == AccessMode::WRITE && !mayWrite) {
+                    mMutex.queue(this);
+                    return false;
+                }
+
                 if constexpr (std::same_as<std::invoke_result_t<F>, void>) {
                     mF();
                 } else {
@@ -130,16 +135,17 @@ namespace Threading {
         }
 
     protected:
-        bool lockImpl(LockState *state);
+        bool lockImpl(LockState *state, bool mayWrite);
         LockState *unlockImpl(LockState *state);
 
         bool lockRead(LockState *state);
-        bool lockWrite(LockState *state);
+        bool lockWrite(LockState *state, bool mayWrite);
         LockState *unlockRead();
         LockState *unlockWrite();
 
         void run(LockState *state, bool onThread);
         bool cancel(LockState *state);
+        void queue(LockState *state);
 
     private:
         std::shared_mutex mMutex;

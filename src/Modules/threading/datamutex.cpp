@@ -12,7 +12,7 @@ namespace Threading {
     DataMutex::Lock::Lock(DataMutex &mutex, AccessMode mode)
         : LockState { mutex, mode }
     {
-        if (!mutex.lockImpl(this)) {
+        if (!mutex.lockImpl(this, mode == AccessMode::WRITE)) {
             std::unique_lock lock { mCvMutex };
             mCv.wait(lock, [this]() { return mWasTriggered; });
         }
@@ -20,11 +20,16 @@ namespace Threading {
 
     DataMutex::Lock::~Lock()
     {
-        mMutex.run(mMutex.unlockImpl(this));
+        mMutex.run(mMutex.unlockImpl(this), mMode == AccessMode::WRITE);
     }
 
-    bool DataMutex::Lock::onLockAcquired()
+    bool DataMutex::Lock::onLockAcquired(bool mayWrite)
     {
+        if (mMode == AccessMode::READ) {
+            [[maybe_unused]] bool success = mMutex.mMutex.try_lock_shared();
+            assert(success);
+        }
+
         {
             std::unique_lock lock { mCvMutex };
             mWasTriggered = true;
@@ -60,13 +65,13 @@ namespace Threading {
         return { *this, mode };
     }
 
-    bool DataMutex::lockImpl(LockState *state)
+    bool DataMutex::lockImpl(LockState *state, bool mayWrite)
     {
         switch (state->mMode) {
         case AccessMode::READ:
             return lockRead(state);
         case AccessMode::WRITE:
-            return lockWrite(state);
+            return lockWrite(state, mayWrite);
         default:
             throw 0;
         }
@@ -78,20 +83,18 @@ namespace Threading {
         bool success = mMutex.try_lock_shared();
         if (!success) {
             mReadQueue.push(state);
-            run(nullptr, false);            
+            run(nullptr, false);
         }
 
         return success;
     }
 
-    bool DataMutex::lockWrite(LockState *state)
+    bool DataMutex::lockWrite(LockState *state, bool mayWrite)
     {
-        bool onThread = &mTaskQueue == TaskQueue::currentThreadQueue();
-
-        bool success = onThread && mMutex.try_lock();
+        bool success = mayWrite && mMutex.try_lock();
         if (!success) {
             mWriteQueue.push(state);
-            run(nullptr, onThread);
+            run(nullptr, mayWrite);
         }
 
         return success;
@@ -127,11 +130,11 @@ namespace Threading {
         return head;
     }
 
-    void DataMutex::run(LockState *state, bool onThread)
+    void DataMutex::run(LockState *state, bool mayWrite)
     {
         std::atomic<LockState *> initial = nullptr;
         std::atomic<LockState *> *nextPtr = &initial;
-        while (true) {            
+        while (true) {
             if (!state) {
                 if (!mReadQueue.empty()) {
                     if (mMutex.try_lock_shared()) {
@@ -150,20 +153,25 @@ namespace Threading {
             if (!state)
                 break;
 
-            if (state->mMode == AccessMode::WRITE && !onThread) {
-                mTaskQueue.queue([this, state]() {
-                    run(state, true);
-                });
+            AccessMode mode = state->mMode;
+
+            if (state->onLockAcquired(mayWrite)) {
+                *nextPtr = state;
+                nextPtr = &state->mNext;
+            } else if (mode == AccessMode::WRITE) {
                 break;
             }
 
-            if (!state->onLockAcquired())
+            switch (mode) {
+            case AccessMode::READ:
+                state = unlockRead();
                 break;
-
-            *nextPtr = state;
-            nextPtr = &state->mNext;
-
-            state = unlockImpl(state);
+            case AccessMode::WRITE:
+                state = unlockWrite();
+                break;
+            default:
+                throw 0;
+            }
         }
         *nextPtr = nullptr;
 
@@ -187,6 +195,13 @@ namespace Threading {
         default:
             throw 0;
         }
+    }
+
+    void DataMutex::queue(LockState *state)
+    {
+        mTaskQueue.queue([this, state]() {
+            run(state, true);
+        });
     }
 
 }
