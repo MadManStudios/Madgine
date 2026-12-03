@@ -299,14 +299,16 @@ $(function() {
 <p><code>#include &lt;concepts.h&gt;</code></p>
 <h2 class="groupheader">Concept definition</h2>
 <div class="fragment"><div class="line"><span class="keyword">template</span>&lt;<span class="keyword">typename</span> T&gt;</div>
-<div class="line"><span class="keyword">concept </span><a class="code hl_concept" href="concept_engine_1_1_audio_1_1_source.html">Engine::Audio::Source</a> =  <span class="keyword">requires</span>(T &amp;t, <span class="keywordtype">float</span> *output, <span class="keywordtype">size_t</span> frameCount, <span class="keywordtype">size_t</span> channels, <span class="keywordtype">size_t</span> sampleRate, <span class="keywordtype">size_t</span> &amp;offset) {</div>
-<div class="line">        { t.render(output, frameCount, channels, sampleRate, offset) } -&gt; std::same_as&lt;std::pair&lt;size_t, bool&gt;&gt;;</div>
+<div class="line"><span class="keyword">concept </span><a class="code hl_concept" href="concept_engine_1_1_audio_1_1_source.html">Engine::Audio::Source</a> =  <span class="keyword">requires</span>(T &amp;t, <a class="code hl_class" href="classuint8__t.html">uint8_t</a> channels, uint32_t sampleRate) {</div>
+<div class="line">        { t.sample(channels, sampleRate) } -&gt; <a class="code hl_concept" href="concept_engine_1_1_audio_1_1_sampled_source.html">SampledSource</a>;</div>
 <div class="line">    }</div>
-<div class="ttc" id="aconcept_engine_1_1_audio_1_1_source_html"><div class="ttname"><a href="concept_engine_1_1_audio_1_1_source.html">Engine::Audio::Source</a></div><div class="ttdef"><b>Definition:</b> concepts.h:9</div></div>
+<div class="ttc" id="aclassuint8__t_html"><div class="ttname"><a href="classuint8__t.html">uint8_t</a></div></div>
+<div class="ttc" id="aconcept_engine_1_1_audio_1_1_sampled_source_html"><div class="ttname"><a href="concept_engine_1_1_audio_1_1_sampled_source.html">Engine::Audio::SampledSource</a></div><div class="ttdef"><b>Definition:</b> concepts.h:9</div></div>
+<div class="ttc" id="aconcept_engine_1_1_audio_1_1_source_html"><div class="ttname"><a href="concept_engine_1_1_audio_1_1_source.html">Engine::Audio::Source</a></div><div class="ttdef"><b>Definition:</b> concepts.h:14</div></div>
 </div><!-- fragment --></div><!-- contents -->
 <!-- start footer part -->
 <hr class="footer"/><address class="footer"><small>
-Generated on Thu Dec 3 2026 10:17:56 for Madgine - Doxygen Documentation by&#160;<a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.5
+Generated on Thu Dec 3 2026 20:21:13 for Madgine - Doxygen Documentation by&#160;<a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.5
 </small></address>
 </body>
 </html>

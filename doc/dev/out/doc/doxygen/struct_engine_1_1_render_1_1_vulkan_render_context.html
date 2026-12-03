@@ -351,7 +351,7 @@ Public Member Functions</h2></td></tr>
 <tr class="separator:aec696004947b5d1242d1766148e993cd"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a2986a8afb5fe8a45ff6368bd027f0fa0"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classvoid.html">void</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="struct_engine_1_1_render_1_1_vulkan_render_context.html#a2986a8afb5fe8a45ff6368bd027f0fa0">freeResourceBlock</a> (VkDescriptorSet descriptorSet)</td></tr>
 <tr class="separator:a2986a8afb5fe8a45ff6368bd027f0fa0"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a198c2b8e8bc6280430f279526227ea0f"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="struct_engine_1_1_render_1_1_vulkan_render_context.html#a198c2b8e8bc6280430f279526227ea0f">isFenceComplete</a> (uint64_t fenceValue)</td></tr>
+<tr class="memitem:a198c2b8e8bc6280430f279526227ea0f"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="struct_engine_1_1_render_1_1_vulkan_render_context.html#a198c2b8e8bc6280430f279526227ea0f">isFenceComplete</a> (<a class="el" href="classuint64__t.html">uint64_t</a> fenceValue)</td></tr>
 <tr class="separator:a198c2b8e8bc6280430f279526227ea0f"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:aa81cf9ad0727ed7779d8e06e1a6a4438"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classvoid.html">void</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="struct_engine_1_1_render_1_1_vulkan_render_context.html#aa81cf9ad0727ed7779d8e06e1a6a4438">setTextureSubData</a> (const <a class="el" href="namespace_engine_1_1_render.html#acf4d21ad6f42937445a8ef1b6ff82655">TexturePtr</a> &amp;tex, <a class="el" href="struct_engine_1_1_math_1_1_vector2i.html">Math::Vector2i</a> offset, <a class="el" href="struct_engine_1_1_math_1_1_vector2i.html">Math::Vector2i</a> size, const <a class="el" href="namespace_engine_1_1_memory.html#a38c77c0ee95b21d49869c266e211de78">Memory::ByteBuffer</a> &amp;data) override</td></tr>
 <tr class="separator:aa81cf9ad0727ed7779d8e06e1a6a4438"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -379,7 +379,7 @@ Public Attributes</h2></td></tr>
 <tr class="separator:a7b61c6e34950b39a143751edb6125584"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:abaa6494cbd2bd07ae80d6f4ec8013d0d"><td class="memItemLeft" align="right" valign="top"><a class="el" href="struct_engine_1_1_render_1_1_vulkan_heap_allocator.html">VulkanHeapAllocator</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="struct_engine_1_1_render_1_1_vulkan_render_context.html#abaa6494cbd2bd07ae80d6f4ec8013d0d">mBufferMemoryHeap</a></td></tr>
 <tr class="separator:abaa6494cbd2bd07ae80d6f4ec8013d0d"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a79d2627a0e9d1ea020820e7d61d702b9"><td class="memItemLeft" align="right" valign="top">std::vector&lt; std::tuple&lt; uint64_t, VkCommandBuffer, std::vector&lt; <a class="el" href="struct_engine_1_1_any.html">Any</a> &gt; &gt; &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="struct_engine_1_1_render_1_1_vulkan_render_context.html#a79d2627a0e9d1ea020820e7d61d702b9">mBufferPool</a></td></tr>
+<tr class="memitem:a79d2627a0e9d1ea020820e7d61d702b9"><td class="memItemLeft" align="right" valign="top">std::vector&lt; std::tuple&lt; <a class="el" href="classuint64__t.html">uint64_t</a>, VkCommandBuffer, std::vector&lt; <a class="el" href="struct_engine_1_1_any.html">Any</a> &gt; &gt; &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="struct_engine_1_1_render_1_1_vulkan_render_context.html#a79d2627a0e9d1ea020820e7d61d702b9">mBufferPool</a></td></tr>
 <tr class="separator:a79d2627a0e9d1ea020820e7d61d702b9"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:aafbc0d9af343a2dc487a32c475decd49"><td class="memItemLeft" align="right" valign="top"><a class="el" href="struct_engine_1_1_render_1_1_vulkan_ptr.html">VulkanPtr</a>&lt; VkCommandPool, &amp;vkDestroyCommandPool &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="struct_engine_1_1_render_1_1_vulkan_render_context.html#aafbc0d9af343a2dc487a32c475decd49">mCommandPool</a></td></tr>
 <tr class="separator:aafbc0d9af343a2dc487a32c475decd49"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -395,9 +395,9 @@ Public Attributes</h2></td></tr>
 <tr class="separator:a4da8460fd53ce4505c7975142610d690"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ab392cc35309774f01c55230b75e23a34"><td class="memItemLeft" align="right" valign="top"><a class="el" href="struct_engine_1_1_render_1_1_queue_family_indices.html">QueueFamilyIndices</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="struct_engine_1_1_render_1_1_vulkan_render_context.html#ab392cc35309774f01c55230b75e23a34">mIndices</a></td></tr>
 <tr class="separator:ab392cc35309774f01c55230b75e23a34"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a6f68dff7902d8361150d6f8922de258d"><td class="memItemLeft" align="right" valign="top">uint64_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="struct_engine_1_1_render_1_1_vulkan_render_context.html#a6f68dff7902d8361150d6f8922de258d">mLastCompletedFenceValue</a> = 5</td></tr>
+<tr class="memitem:a6f68dff7902d8361150d6f8922de258d"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classuint64__t.html">uint64_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="struct_engine_1_1_render_1_1_vulkan_render_context.html#a6f68dff7902d8361150d6f8922de258d">mLastCompletedFenceValue</a> = 5</td></tr>
 <tr class="separator:a6f68dff7902d8361150d6f8922de258d"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:aff015ecd16d9419ba0d40982807cecb2"><td class="memItemLeft" align="right" valign="top">uint64_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="struct_engine_1_1_render_1_1_vulkan_render_context.html#aff015ecd16d9419ba0d40982807cecb2">mNextFenceValue</a></td></tr>
+<tr class="memitem:aff015ecd16d9419ba0d40982807cecb2"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classuint64__t.html">uint64_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="struct_engine_1_1_render_1_1_vulkan_render_context.html#aff015ecd16d9419ba0d40982807cecb2">mNextFenceValue</a></td></tr>
 <tr class="separator:aff015ecd16d9419ba0d40982807cecb2"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ad57f0be8e2ecc5280fce10d7abdb25fa"><td class="memItemLeft" align="right" valign="top">std::map&lt; <a class="el" href="struct_engine_1_1_render_1_1_pipeline_signature.html">PipelineSignature</a>, <a class="el" href="struct_engine_1_1_render_1_1_vulkan_ptr.html">VulkanPtr</a>&lt; VkPipelineLayout, &amp;vkDestroyPipelineLayout &gt; &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="struct_engine_1_1_render_1_1_vulkan_render_context.html#ad57f0be8e2ecc5280fce10d7abdb25fa">mPipelineLayouts</a></td></tr>
 <tr class="separator:ad57f0be8e2ecc5280fce10d7abdb25fa"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -415,7 +415,7 @@ Public Attributes</h2></td></tr>
 <tr class="separator:aecbe17bb1d63db61592ecb2938971873"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ac38dba4f263c8278bb1370ffb876b5c9"><td class="memItemLeft" align="right" valign="top"><a class="el" href="struct_engine_1_1_render_1_1_vulkan_ptr.html">VulkanPtr</a>&lt; VkDescriptorSetLayout, &amp;vkDestroyDescriptorSetLayout &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="struct_engine_1_1_render_1_1_vulkan_render_context.html#ac38dba4f263c8278bb1370ffb876b5c9">mTempBufferDescriptorSetLayout</a></td></tr>
 <tr class="separator:ac38dba4f263c8278bb1370ffb876b5c9"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a6ff30c9a118c58f2d4a70b665fab9c3c"><td class="memItemLeft" align="right" valign="top">std::vector&lt; std::tuple&lt; uint64_t, VkDescriptorSet &gt; &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="struct_engine_1_1_render_1_1_vulkan_render_context.html#a6ff30c9a118c58f2d4a70b665fab9c3c">mTempDescriptorPool</a></td></tr>
+<tr class="memitem:a6ff30c9a118c58f2d4a70b665fab9c3c"><td class="memItemLeft" align="right" valign="top">std::vector&lt; std::tuple&lt; <a class="el" href="classuint64__t.html">uint64_t</a>, VkDescriptorSet &gt; &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="struct_engine_1_1_render_1_1_vulkan_render_context.html#a6ff30c9a118c58f2d4a70b665fab9c3c">mTempDescriptorPool</a></td></tr>
 <tr class="separator:a6ff30c9a118c58f2d4a70b665fab9c3c"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a4b576916b657b9383bd435d66c21add7"><td class="memItemLeft" align="right" valign="top"><a class="el" href="struct_engine_1_1_render_1_1_vulkan_mapped_heap_allocator.html">VulkanMappedHeapAllocator</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="struct_engine_1_1_render_1_1_vulkan_render_context.html#a4b576916b657b9383bd435d66c21add7">mTempMemoryHeap</a></td></tr>
 <tr class="separator:a4b576916b657b9383bd435d66c21add7"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -1045,7 +1045,7 @@ Public Attributes</h2></td></tr>
         <tr>
           <td class="memname">bool Engine::Render::VulkanRenderContext::isFenceComplete </td>
           <td>(</td>
-          <td class="paramtype">uint64_t&#160;</td>
+          <td class="paramtype"><a class="el" href="classuint64__t.html">uint64_t</a>&#160;</td>
           <td class="paramname"><em>fenceValue</em></td><td>)</td>
           <td></td>
         </tr>
@@ -1275,7 +1275,7 @@ Public Attributes</h2></td></tr>
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">uint64_t Engine::Render::VulkanRenderContext::mLastCompletedFenceValue = 5</td>
+          <td class="memname"><a class="el" href="classuint64__t.html">uint64_t</a> Engine::Render::VulkanRenderContext::mLastCompletedFenceValue = 5</td>
         </tr>
       </table>
 </div><div class="memdoc">
@@ -1289,7 +1289,7 @@ Public Attributes</h2></td></tr>
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">uint64_t Engine::Render::VulkanRenderContext::mNextFenceValue</td>
+          <td class="memname"><a class="el" href="classuint64__t.html">uint64_t</a> Engine::Render::VulkanRenderContext::mNextFenceValue</td>
         </tr>
       </table>
 </div><div class="memdoc">
@@ -1331,7 +1331,7 @@ Public Attributes</h2></td></tr>
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">std::vector&lt;std::tuple&lt;uint64_t, VkCommandBuffer, std::vector&lt;<a class="el" href="struct_engine_1_1_any.html">Any</a>&gt; &gt; &gt; Engine::Render::VulkanRenderContext::mBufferPool</td>
+          <td class="memname">std::vector&lt;std::tuple&lt;<a class="el" href="classuint64__t.html">uint64_t</a>, VkCommandBuffer, std::vector&lt;<a class="el" href="struct_engine_1_1_any.html">Any</a>&gt; &gt; &gt; Engine::Render::VulkanRenderContext::mBufferPool</td>
         </tr>
       </table>
 </div><div class="memdoc">
@@ -1345,7 +1345,7 @@ Public Attributes</h2></td></tr>
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">std::vector&lt;std::tuple&lt;uint64_t, VkDescriptorSet&gt; &gt; Engine::Render::VulkanRenderContext::mTempDescriptorPool</td>
+          <td class="memname">std::vector&lt;std::tuple&lt;<a class="el" href="classuint64__t.html">uint64_t</a>, VkDescriptorSet&gt; &gt; Engine::Render::VulkanRenderContext::mTempDescriptorPool</td>
         </tr>
       </table>
 </div><div class="memdoc">
@@ -1583,7 +1583,7 @@ Public Attributes</h2></td></tr>
 </div><!-- contents -->
 <!-- start footer part -->
 <hr class="footer"/><address class="footer"><small>
-Generated on Thu Dec 3 2026 10:17:58 for Madgine - Doxygen Documentation by&#160;<a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.5
+Generated on Thu Dec 3 2026 20:21:14 for Madgine - Doxygen Documentation by&#160;<a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.5
 </small></address>
 </body>
 </html>

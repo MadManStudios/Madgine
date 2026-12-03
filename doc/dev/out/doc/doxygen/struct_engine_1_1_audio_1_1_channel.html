@@ -296,8 +296,7 @@ $(function() {
 <a href="#nested-classes">Classes</a> &#124;
 <a href="#pub-methods">Public Member Functions</a> &#124;
 <a href="#pub-attribs">Public Attributes</a> &#124;
-<a href="#pro-methods">Protected Member Functions</a> &#124;
-<a href="#friends">Friends</a> &#124;
+<a href="#pro-attribs">Protected Attributes</a> &#124;
 <a href="struct_engine_1_1_audio_1_1_channel-members.html">List of all members</a>  </div>
   <div class="headertitle"><div class="title">Engine::Audio::Channel Struct Reference</div></div>
 </div><!--header-->
@@ -313,29 +312,62 @@ Inheritance diagram for Engine::Audio::Channel:</div>
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public Member Functions</h2></td></tr>
+<tr class="memitem:aa3216962890f16c4bdef1fe6f84847fe"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="struct_engine_1_1_audio_1_1_channel.html#aa3216962890f16c4bdef1fe6f84847fe">Channel</a> (size_t <a class="el" href="struct_engine_1_1_audio_1_1_channel.html#a0543a479394fecb7806c25a1b89c7ef3">channels</a>, size_t <a class="el" href="struct_engine_1_1_audio_1_1_channel.html#acff6057145ab2c6f5a76c63d6cc12dad">sampleRate</a>)</td></tr>
+<tr class="separator:aa3216962890f16c4bdef1fe6f84847fe"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a5c4079203ce57cf037ead3e649d15804"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="struct_engine_1_1_audio_1_1_channel.html#a5c4079203ce57cf037ead3e649d15804">~Channel</a> ()</td></tr>
 <tr class="separator:a5c4079203ce57cf037ead3e649d15804"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a095faf71854226fd865dd4c04055813e"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="struct_engine_1_1_audio_1_1_channel.html#a095faf71854226fd865dd4c04055813e">addSource</a> (<a class="el" href="struct_engine_1_1_audio_1_1_sampled_source_interface.html">SampledSourceInterface</a> *source)</td></tr>
+<tr class="separator:a095faf71854226fd865dd4c04055813e"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a295c61ef85c359bc8d677cda6c8f1c79"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="struct_engine_1_1_audio_1_1_channel.html#a295c61ef85c359bc8d677cda6c8f1c79">addSource</a> (Source auto &amp;&amp;source)</td></tr>
 <tr class="separator:a295c61ef85c359bc8d677cda6c8f1c79"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:aaa9a12440776760081cc48abffd26598"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="struct_engine_1_1_audio_1_1_channel.html#aaa9a12440776760081cc48abffd26598">addSource</a> (<a class="el" href="struct_engine_1_1_audio_1_1_source_interface.html">SourceInterface</a> *source)</td></tr>
-<tr class="separator:aaa9a12440776760081cc48abffd26598"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a0543a479394fecb7806c25a1b89c7ef3"><td class="memItemLeft" align="right" valign="top">size_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="struct_engine_1_1_audio_1_1_channel.html#a0543a479394fecb7806c25a1b89c7ef3">channels</a> () const</td></tr>
+<tr class="separator:a0543a479394fecb7806c25a1b89c7ef3"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:abd5ab04a38a1ea199b0fe5beabee7673"><td class="memItemLeft" align="right" valign="top">size_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="struct_engine_1_1_audio_1_1_channel.html#abd5ab04a38a1ea199b0fe5beabee7673">render</a> (<a class="el" href="classfloat.html">float</a> *output, size_t frameCount)</td></tr>
+<tr class="separator:abd5ab04a38a1ea199b0fe5beabee7673"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:acff6057145ab2c6f5a76c63d6cc12dad"><td class="memItemLeft" align="right" valign="top">size_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="struct_engine_1_1_audio_1_1_channel.html#acff6057145ab2c6f5a76c63d6cc12dad">sampleRate</a> () const</td></tr>
+<tr class="separator:acff6057145ab2c6f5a76c63d6cc12dad"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-attribs" name="pub-attribs"></a>
 Public Attributes</h2></td></tr>
-<tr class="memitem:aac9944ea65d3d76e583ca2ea05c2229b"><td class="memItemLeft" align="right" valign="top">std::atomic&lt; float &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="struct_engine_1_1_audio_1_1_channel.html#aac9944ea65d3d76e583ca2ea05c2229b">mVolume</a> = 1.0f</td></tr>
+<tr class="memitem:aac9944ea65d3d76e583ca2ea05c2229b"><td class="memItemLeft" align="right" valign="top">std::atomic&lt; <a class="el" href="classfloat.html">float</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="struct_engine_1_1_audio_1_1_channel.html#aac9944ea65d3d76e583ca2ea05c2229b">mVolume</a> = 1.0f</td></tr>
 <tr class="separator:aac9944ea65d3d76e583ca2ea05c2229b"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
-<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pro-methods" name="pro-methods"></a>
-Protected Member Functions</h2></td></tr>
-<tr class="memitem:a0f81a4eb200cd6a5245b29149492b0de"><td class="memItemLeft" align="right" valign="top">size_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="struct_engine_1_1_audio_1_1_channel.html#a0f81a4eb200cd6a5245b29149492b0de">render</a> (float *output, size_t frameCount, size_t channels, size_t sampleRate)</td></tr>
-<tr class="separator:a0f81a4eb200cd6a5245b29149492b0de"><td class="memSeparator" colspan="2">&#160;</td></tr>
-</table><table class="memberdecls">
-<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="friends" name="friends"></a>
-Friends</h2></td></tr>
-<tr class="memitem:a9fd52b34d8261dd4db98b7c854dd5fd3"><td class="memItemLeft" align="right" valign="top">struct&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="struct_engine_1_1_audio_1_1_channel.html#a9fd52b34d8261dd4db98b7c854dd5fd3">ChannelPtr</a></td></tr>
-<tr class="separator:a9fd52b34d8261dd4db98b7c854dd5fd3"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pro-attribs" name="pro-attribs"></a>
+Protected Attributes</h2></td></tr>
+<tr class="memitem:a5fdbd15ac1dcfef44b6580dd51b4e00e"><td class="memItemLeft" align="right" valign="top">size_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="struct_engine_1_1_audio_1_1_channel.html#a5fdbd15ac1dcfef44b6580dd51b4e00e">mChannels</a></td></tr>
+<tr class="separator:a5fdbd15ac1dcfef44b6580dd51b4e00e"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a612544219667114b6d1fd3dcec6efd3b"><td class="memItemLeft" align="right" valign="top">size_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="struct_engine_1_1_audio_1_1_channel.html#a612544219667114b6d1fd3dcec6efd3b">mSampleRate</a></td></tr>
+<tr class="separator:a612544219667114b6d1fd3dcec6efd3b"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
 <h2 class="groupheader">Constructor &amp; Destructor Documentation</h2>
+<a id="aa3216962890f16c4bdef1fe6f84847fe" name="aa3216962890f16c4bdef1fe6f84847fe"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa3216962890f16c4bdef1fe6f84847fe">&#9670;&#160;</a></span>Channel()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">Engine::Audio::Channel::Channel </td>
+          <td>(</td>
+          <td class="paramtype">size_t&#160;</td>
+          <td class="paramname"><em>channels</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">size_t&#160;</td>
+          <td class="paramname"><em>sampleRate</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
 <a id="a5c4079203ce57cf037ead3e649d15804" name="a5c4079203ce57cf037ead3e649d15804"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a5c4079203ce57cf037ead3e649d15804">&#9670;&#160;</a></span>~Channel()</h2>
 
@@ -354,8 +386,36 @@ Friends</h2></td></tr>
 </div>
 </div>
 <h2 class="groupheader">Member Function Documentation</h2>
-<a id="aaa9a12440776760081cc48abffd26598" name="aaa9a12440776760081cc48abffd26598"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#aaa9a12440776760081cc48abffd26598">&#9670;&#160;</a></span>addSource() <span class="overload">[1/2]</span></h2>
+<a id="abd5ab04a38a1ea199b0fe5beabee7673" name="abd5ab04a38a1ea199b0fe5beabee7673"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#abd5ab04a38a1ea199b0fe5beabee7673">&#9670;&#160;</a></span>render()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">size_t Engine::Audio::Channel::render </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classfloat.html">float</a> *&#160;</td>
+          <td class="paramname"><em>output</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">size_t&#160;</td>
+          <td class="paramname"><em>frameCount</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a095faf71854226fd865dd4c04055813e" name="a095faf71854226fd865dd4c04055813e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a095faf71854226fd865dd4c04055813e">&#9670;&#160;</a></span>addSource() <span class="overload">[1/2]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -363,7 +423,7 @@ Friends</h2></td></tr>
         <tr>
           <td class="memname">bool Engine::Audio::Channel::addSource </td>
           <td>(</td>
-          <td class="paramtype"><a class="el" href="struct_engine_1_1_audio_1_1_source_interface.html">SourceInterface</a> *&#160;</td>
+          <td class="paramtype"><a class="el" href="struct_engine_1_1_audio_1_1_sampled_source_interface.html">SampledSourceInterface</a> *&#160;</td>
           <td class="paramname"><em>source</em></td><td>)</td>
           <td></td>
         </tr>
@@ -398,73 +458,36 @@ Friends</h2></td></tr>
 
 </div>
 </div>
-<a id="a0f81a4eb200cd6a5245b29149492b0de" name="a0f81a4eb200cd6a5245b29149492b0de"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a0f81a4eb200cd6a5245b29149492b0de">&#9670;&#160;</a></span>render()</h2>
+<a id="a0543a479394fecb7806c25a1b89c7ef3" name="a0543a479394fecb7806c25a1b89c7ef3"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0543a479394fecb7806c25a1b89c7ef3">&#9670;&#160;</a></span>channels()</h2>
 
 <div class="memitem">
 <div class="memproto">
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">size_t Engine::Audio::Channel::render </td>
+          <td class="memname">size_t Engine::Audio::Channel::channels </td>
           <td>(</td>
-          <td class="paramtype">float *&#160;</td>
-          <td class="paramname"><em>output</em>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">size_t&#160;</td>
-          <td class="paramname"><em>frameCount</em>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">size_t&#160;</td>
-          <td class="paramname"><em>channels</em>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">size_t&#160;</td>
-          <td class="paramname"><em>sampleRate</em>&#160;</td>
-        </tr>
-        <tr>
-          <td></td>
-          <td>)</td>
-          <td></td><td></td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
         </tr>
       </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel">protected</span></span>  </td>
-  </tr>
-</table>
 </div><div class="memdoc">
 
 </div>
 </div>
-<h2 class="groupheader">Friends And Related Function Documentation</h2>
-<a id="a9fd52b34d8261dd4db98b7c854dd5fd3" name="a9fd52b34d8261dd4db98b7c854dd5fd3"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a9fd52b34d8261dd4db98b7c854dd5fd3">&#9670;&#160;</a></span>ChannelPtr</h2>
+<a id="acff6057145ab2c6f5a76c63d6cc12dad" name="acff6057145ab2c6f5a76c63d6cc12dad"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#acff6057145ab2c6f5a76c63d6cc12dad">&#9670;&#160;</a></span>sampleRate()</h2>
 
 <div class="memitem">
 <div class="memproto">
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">friend struct <a class="el" href="struct_engine_1_1_audio_1_1_channel_ptr.html">ChannelPtr</a></td>
+          <td class="memname">size_t Engine::Audio::Channel::sampleRate </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
         </tr>
       </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel">friend</span></span>  </td>
-  </tr>
-</table>
 </div><div class="memdoc">
 
 </div>
@@ -477,9 +500,53 @@ Friends</h2></td></tr>
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">std::atomic&lt;float&gt; Engine::Audio::Channel::mVolume = 1.0f</td>
+          <td class="memname">std::atomic&lt;<a class="el" href="classfloat.html">float</a>&gt; Engine::Audio::Channel::mVolume = 1.0f</td>
         </tr>
       </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a5fdbd15ac1dcfef44b6580dd51b4e00e" name="a5fdbd15ac1dcfef44b6580dd51b4e00e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5fdbd15ac1dcfef44b6580dd51b4e00e">&#9670;&#160;</a></span>mChannels</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">size_t Engine::Audio::Channel::mChannels</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">protected</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a612544219667114b6d1fd3dcec6efd3b" name="a612544219667114b6d1fd3dcec6efd3b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a612544219667114b6d1fd3dcec6efd3b">&#9670;&#160;</a></span>mSampleRate</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">size_t Engine::Audio::Channel::mSampleRate</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">protected</span></span>  </td>
+  </tr>
+</table>
 </div><div class="memdoc">
 
 </div>
@@ -491,7 +558,7 @@ Friends</h2></td></tr>
 </div><!-- contents -->
 <!-- start footer part -->
 <hr class="footer"/><address class="footer"><small>
-Generated on Thu Dec 3 2026 10:17:56 for Madgine - Doxygen Documentation by&#160;<a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.5
+Generated on Thu Dec 3 2026 20:21:12 for Madgine - Doxygen Documentation by&#160;<a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.5
 </small></address>
 </body>
 </html>

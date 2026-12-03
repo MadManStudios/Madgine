@@ -340,9 +340,9 @@ Public Member Functions</h2></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-static-methods" name="pub-static-methods"></a>
 Static Public Member Functions</h2></td></tr>
-<tr class="memitem:a0f7cbc028dbc4a72089dc25e11a6786b"><td class="memItemLeft" align="right" valign="top">static constexpr uint64_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="struct_engine_1_1_containers_1_1_bit_array.html#a0f7cbc028dbc4a72089dc25e11a6786b">readPtrAsUInt64</a> (const <a class="el" href="classuint8__t.html">uint8_t</a> *ptr, size_t offset)</td></tr>
+<tr class="memitem:a0f7cbc028dbc4a72089dc25e11a6786b"><td class="memItemLeft" align="right" valign="top">static constexpr <a class="el" href="classuint64__t.html">uint64_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="struct_engine_1_1_containers_1_1_bit_array.html#a0f7cbc028dbc4a72089dc25e11a6786b">readPtrAsUInt64</a> (const <a class="el" href="classuint8__t.html">uint8_t</a> *ptr, size_t offset)</td></tr>
 <tr class="separator:a0f7cbc028dbc4a72089dc25e11a6786b"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a328029f67b0089a78cba7f715d217909"><td class="memItemLeft" align="right" valign="top">static constexpr <a class="el" href="classvoid.html">void</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="struct_engine_1_1_containers_1_1_bit_array.html#a328029f67b0089a78cba7f715d217909">writePtrAsUInt64</a> (<a class="el" href="classuint8__t.html">uint8_t</a> *ptr, size_t offset, uint64_t value)</td></tr>
+<tr class="memitem:a328029f67b0089a78cba7f715d217909"><td class="memItemLeft" align="right" valign="top">static constexpr <a class="el" href="classvoid.html">void</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="struct_engine_1_1_containers_1_1_bit_array.html#a328029f67b0089a78cba7f715d217909">writePtrAsUInt64</a> (<a class="el" href="classuint8__t.html">uint8_t</a> *ptr, size_t offset, <a class="el" href="classuint64__t.html">uint64_t</a> value)</td></tr>
 <tr class="separator:a328029f67b0089a78cba7f715d217909"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-static-attribs" name="pub-static-attribs"></a>
@@ -353,7 +353,7 @@ Static Public Attributes</h2></td></tr>
 <tr class="separator:ae28bcaf1470e1cf5d946aa734b7bc530"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a11f76bb243368eb16fe113885b4f5a0f"><td class="memItemLeft" align="right" valign="top">static constexpr size_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="struct_engine_1_1_containers_1_1_bit_array.html#a11f76bb243368eb16fe113885b4f5a0f">InternalArraySize</a> = (Count * MemberSize - 1) / 8 + 1</td></tr>
 <tr class="separator:a11f76bb243368eb16fe113885b4f5a0f"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a645a8f894b6b8e3f23b0342f52f664fc"><td class="memItemLeft" align="right" valign="top">static constexpr uint64_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="struct_engine_1_1_containers_1_1_bit_array.html#a645a8f894b6b8e3f23b0342f52f664fc">Mask</a> = (1 &lt;&lt; MemberSize) - 1</td></tr>
+<tr class="memitem:a645a8f894b6b8e3f23b0342f52f664fc"><td class="memItemLeft" align="right" valign="top">static constexpr <a class="el" href="classuint64__t.html">uint64_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="struct_engine_1_1_containers_1_1_bit_array.html#a645a8f894b6b8e3f23b0342f52f664fc">Mask</a> = (1 &lt;&lt; MemberSize) - 1</td></tr>
 <tr class="separator:a645a8f894b6b8e3f23b0342f52f664fc"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
 <h2 class="groupheader">Constructor &amp; Destructor Documentation</h2>
@@ -397,7 +397,7 @@ template&lt;size_t Count, size_t MemberSize = 1, typename type  = MinimalHolding
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">static constexpr uint64_t <a class="el" href="struct_engine_1_1_containers_1_1_bit_array.html">Engine::Containers::BitArray</a>&lt; Count, MemberSize, type &gt;::readPtrAsUInt64 </td>
+          <td class="memname">static constexpr <a class="el" href="classuint64__t.html">uint64_t</a> <a class="el" href="struct_engine_1_1_containers_1_1_bit_array.html">Engine::Containers::BitArray</a>&lt; Count, MemberSize, type &gt;::readPtrAsUInt64 </td>
           <td>(</td>
           <td class="paramtype">const <a class="el" href="classuint8__t.html">uint8_t</a> *&#160;</td>
           <td class="paramname"><em>ptr</em>, </td>
@@ -449,7 +449,7 @@ template&lt;size_t Count, size_t MemberSize = 1, typename type  = MinimalHolding
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">uint64_t&#160;</td>
+          <td class="paramtype"><a class="el" href="classuint64__t.html">uint64_t</a>&#160;</td>
           <td class="paramname"><em>value</em>&#160;</td>
         </tr>
         <tr>
@@ -728,7 +728,7 @@ template&lt;size_t Count, size_t MemberSize = 1, typename type  = MinimalHolding
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">constexpr uint64_t <a class="el" href="struct_engine_1_1_containers_1_1_bit_array.html">Engine::Containers::BitArray</a>&lt; Count, MemberSize, type &gt;::Mask = (1 &lt;&lt; MemberSize) - 1</td>
+          <td class="memname">constexpr <a class="el" href="classuint64__t.html">uint64_t</a> <a class="el" href="struct_engine_1_1_containers_1_1_bit_array.html">Engine::Containers::BitArray</a>&lt; Count, MemberSize, type &gt;::Mask = (1 &lt;&lt; MemberSize) - 1</td>
         </tr>
       </table>
   </td>
@@ -818,7 +818,7 @@ template&lt;size_t Count, size_t MemberSize = 1, typename type  = MinimalHolding
 </div><!-- contents -->
 <!-- start footer part -->
 <hr class="footer"/><address class="footer"><small>
-Generated on Thu Dec 3 2026 10:17:57 for Madgine - Doxygen Documentation by&#160;<a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.5
+Generated on Thu Dec 3 2026 20:21:13 for Madgine - Doxygen Documentation by&#160;<a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.5
 </small></address>
 </body>
 </html>

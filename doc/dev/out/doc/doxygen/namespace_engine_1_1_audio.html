@@ -320,8 +320,6 @@ Classes</h2></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="struct_engine_1_1_audio_1_1_channel.html">Channel</a></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="struct_engine_1_1_audio_1_1_channel_ptr.html">ChannelPtr</a></td></tr>
-<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="struct_engine_1_1_audio_1_1looping__t.html">looping_t</a></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="struct_engine_1_1_audio_1_1_oboe_api.html">OboeApi</a></td></tr>
@@ -342,15 +340,21 @@ Classes</h2></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="struct_engine_1_1_audio_1_1positional__t.html">positional_t</a></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="struct_engine_1_1_audio_1_1_source_interface.html">SourceInterface</a></td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="struct_engine_1_1_audio_1_1_sampled_source_interface.html">SampledSourceInterface</a></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="struct_engine_1_1_audio_1_1_source_wrapper.html">SourceWrapper</a></td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="struct_engine_1_1_audio_1_1_sampled_source_wrapper.html">SampledSourceWrapper</a></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="struct_engine_1_1_audio_1_1_sinc_options.html">SincOptions</a></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="struct_engine_1_1_audio_1_1_sinc_resampler.html">SincResampler</a></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="struct_engine_1_1_audio_1_1volume__t.html">volume_t</a></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="concepts" name="concepts"></a>
 Concepts</h2></td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">concept &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="concept_engine_1_1_audio_1_1_sampled_source.html">SampledSource</a></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">concept &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="concept_engine_1_1_audio_1_1_source.html">Source</a></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
@@ -359,25 +363,30 @@ Typedefs</h2></td></tr>
 <tr class="memitem:a70dd330abbbed68631cbe7b5cf3c9ae7"><td class="memTemplParams" colspan="2">template&lt;typename T &gt; </td></tr>
 <tr class="memitem:a70dd330abbbed68631cbe7b5cf3c9ae7"><td class="memTemplItemLeft" align="right" valign="top">using&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="namespace_engine_1_1_audio.html#a70dd330abbbed68631cbe7b5cf3c9ae7">AudioApiImpl</a> = <a class="el" href="struct_engine_1_1_reflect_1_1_virtual_scope.html">Reflect::VirtualScope</a>&lt; T, Core::RootComponentVirtualImpl&lt; T, <a class="el" href="struct_engine_1_1_audio_1_1_audio_api.html">AudioApi</a> &gt; &gt;</td></tr>
 <tr class="separator:a70dd330abbbed68631cbe7b5cf3c9ae7"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ac9d30a349d0227f0a2835fcd36e3b308"><td class="memItemLeft" align="right" valign="top">using&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespace_engine_1_1_audio.html#ac9d30a349d0227f0a2835fcd36e3b308">ChannelPtr</a> = std::shared_ptr&lt; <a class="el" href="struct_engine_1_1_audio_1_1_channel.html">Channel</a> &gt;</td></tr>
+<tr class="separator:ac9d30a349d0227f0a2835fcd36e3b308"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a8be5fc107b5664a1a5a42b5e9c34116d"><td class="memTemplParams" colspan="2">template&lt;typename T &gt; </td></tr>
+<tr class="memitem:a8be5fc107b5664a1a5a42b5e9c34116d"><td class="memTemplItemLeft" align="right" valign="top">using&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="namespace_engine_1_1_audio.html#a8be5fc107b5664a1a5a42b5e9c34116d">SampledSource_t</a> = decltype(std::declval&lt; T &gt;().sample(0, 0))</td></tr>
+<tr class="separator:a8be5fc107b5664a1a5a42b5e9c34116d"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="func-members" name="func-members"></a>
 Functions</h2></td></tr>
-<tr class="memitem:a9cd5cb0074e89c42ef5abfd7ae427bf0"><td class="memItemLeft" align="right" valign="top"><a class="el" href="struct_engine_1_1_reflect_1_1_result.html">Reflect::Result</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespace_engine_1_1_audio.html#a9cd5cb0074e89c42ef5abfd7ae427bf0">attach</a> (<a class="el" href="struct_engine_1_1_audio_1_1_source_interface.html">SourceInterface</a> *source, <a class="el" href="struct_engine_1_1_audio_1_1_channel_ptr.html">ChannelPtr</a> channel)</td></tr>
-<tr class="separator:a9cd5cb0074e89c42ef5abfd7ae427bf0"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:ac2a2526429ced0e8268b8af27875ed01"><td class="memItemLeft" align="right" valign="top"><a class="el" href="struct_engine_1_1_reflect_1_1_result.html">Reflect::Result</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespace_engine_1_1_audio.html#ac2a2526429ced0e8268b8af27875ed01">attach</a> (<a class="el" href="struct_engine_1_1_audio_1_1_source_interface.html">SourceInterface</a> *source, std::string_view channel)</td></tr>
-<tr class="separator:ac2a2526429ced0e8268b8af27875ed01"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a21a54cce2c2b63e6e667ad211c93420b"><td class="memItemLeft" align="right" valign="top"><a class="el" href="struct_engine_1_1_reflect_1_1_result.html">Reflect::Result</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespace_engine_1_1_audio.html#a21a54cce2c2b63e6e667ad211c93420b">attach</a> (<a class="el" href="struct_engine_1_1_audio_1_1_sampled_source_interface.html">SampledSourceInterface</a> *source, <a class="el" href="namespace_engine_1_1_audio.html#ac9d30a349d0227f0a2835fcd36e3b308">ChannelPtr</a> channel)</td></tr>
+<tr class="separator:a21a54cce2c2b63e6e667ad211c93420b"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a3fd1db10c8cb3bc0b6343d5d284f0c9b"><td class="memItemLeft" align="right" valign="top"><a class="el" href="struct_engine_1_1_stream.html">Stream</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespace_engine_1_1_audio.html#a3fd1db10c8cb3bc0b6343d5d284f0c9b">DecodeOggFile</a> (<a class="el" href="struct_engine_1_1_audio_1_1_audio_info.html">AudioInfo</a> &amp;info, <a class="el" href="struct_engine_1_1_stream.html">Stream</a> &amp;&amp;file)</td></tr>
 <tr class="separator:a3fd1db10c8cb3bc0b6343d5d284f0c9b"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ae12e79a0113c59b32eaad7f171d4d443"><td class="memTemplParams" colspan="2">template&lt;Source Source&gt; </td></tr>
-<tr class="memitem:ae12e79a0113c59b32eaad7f171d4d443"><td class="memTemplItemLeft" align="right" valign="top">auto&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="namespace_engine_1_1_audio.html#ae12e79a0113c59b32eaad7f171d4d443">play_source</a> (Source &amp;&amp;source, <a class="el" href="struct_engine_1_1_audio_1_1_channel_ptr.html">ChannelPtr</a> channel)</td></tr>
+<tr class="memitem:ae12e79a0113c59b32eaad7f171d4d443"><td class="memTemplItemLeft" align="right" valign="top">auto&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="namespace_engine_1_1_audio.html#ae12e79a0113c59b32eaad7f171d4d443">play_source</a> (Source &amp;&amp;source, <a class="el" href="namespace_engine_1_1_audio.html#ac9d30a349d0227f0a2835fcd36e3b308">ChannelPtr</a> channel)</td></tr>
 <tr class="separator:ae12e79a0113c59b32eaad7f171d4d443"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a7c7fdda0393524cf685e19c5f9fe5e55"><td class="memTemplParams" colspan="2">template&lt;Source Source&gt; </td></tr>
 <tr class="memitem:a7c7fdda0393524cf685e19c5f9fe5e55"><td class="memTemplItemLeft" align="right" valign="top">auto&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="namespace_engine_1_1_audio.html#a7c7fdda0393524cf685e19c5f9fe5e55">play_source</a> (Source &amp;&amp;source, std::string_view channel)</td></tr>
 <tr class="separator:a7c7fdda0393524cf685e19c5f9fe5e55"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:acd15c8a6d1b85f9de5a19d6252c0da57"><td class="memTemplParams" colspan="2">template&lt;Execution::Binding&lt; <a class="el" href="struct_engine_1_1_math_1_1_vector2.html">Math::Vector2</a> &gt; Binding&gt; </td></tr>
-<tr class="memitem:acd15c8a6d1b85f9de5a19d6252c0da57"><td class="memTemplItemLeft" align="right" valign="top">constexpr <a class="el" href="struct_engine_1_1_audio_1_1positional__t.html">positional_t</a>&lt; Binding &gt;&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="namespace_engine_1_1_audio.html#acd15c8a6d1b85f9de5a19d6252c0da57">positional</a> (Binding &amp;&amp;binding, float refDistance=1.0f, float maxDistance=50.0f, float rollOff=1.0f, float width=1.0f)</td></tr>
+<tr class="memitem:acd15c8a6d1b85f9de5a19d6252c0da57"><td class="memTemplItemLeft" align="right" valign="top">constexpr <a class="el" href="struct_engine_1_1_audio_1_1positional__t.html">positional_t</a>&lt; Binding &gt;&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="namespace_engine_1_1_audio.html#acd15c8a6d1b85f9de5a19d6252c0da57">positional</a> (Binding &amp;&amp;binding, <a class="el" href="classfloat.html">float</a> refDistance=1.0f, <a class="el" href="classfloat.html">float</a> maxDistance=50.0f, <a class="el" href="classfloat.html">float</a> rollOff=1.0f, <a class="el" href="classfloat.html">float</a> width=1.0f)</td></tr>
 <tr class="separator:acd15c8a6d1b85f9de5a19d6252c0da57"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a22287e6ce1ae5f4d741588bfea0569d4"><td class="memItemLeft" align="right" valign="top">constexpr <a class="el" href="struct_engine_1_1_audio_1_1volume__t.html">volume_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespace_engine_1_1_audio.html#a22287e6ce1ae5f4d741588bfea0569d4">volume</a> (float vol)</td></tr>
+<tr class="memitem:aedc607cc9c62ae6313130fb09e4f435e"><td class="memItemLeft" align="right" valign="top"><a class="el" href="namespace_engine_1_1_audio.html#ac9d30a349d0227f0a2835fcd36e3b308">ChannelPtr</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespace_engine_1_1_audio.html#aedc607cc9c62ae6313130fb09e4f435e">resolveChannel</a> (std::string_view name)</td></tr>
+<tr class="separator:aedc607cc9c62ae6313130fb09e4f435e"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a22287e6ce1ae5f4d741588bfea0569d4"><td class="memItemLeft" align="right" valign="top">constexpr <a class="el" href="struct_engine_1_1_audio_1_1volume__t.html">volume_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespace_engine_1_1_audio.html#a22287e6ce1ae5f4d741588bfea0569d4">volume</a> (<a class="el" href="classfloat.html">float</a> vol)</td></tr>
 <tr class="separator:a22287e6ce1ae5f4d741588bfea0569d4"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="var-members" name="var-members"></a>
@@ -402,9 +411,39 @@ template&lt;typename T &gt; </div>
 
 </div>
 </div>
+<a id="ac9d30a349d0227f0a2835fcd36e3b308" name="ac9d30a349d0227f0a2835fcd36e3b308"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac9d30a349d0227f0a2835fcd36e3b308">&#9670;&#160;</a></span>ChannelPtr</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">using <a class="el" href="namespace_engine_1_1_audio.html#ac9d30a349d0227f0a2835fcd36e3b308">Engine::Audio::ChannelPtr</a> = typedef std::shared_ptr&lt;<a class="el" href="struct_engine_1_1_audio_1_1_channel.html">Channel</a>&gt;</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a8be5fc107b5664a1a5a42b5e9c34116d" name="a8be5fc107b5664a1a5a42b5e9c34116d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8be5fc107b5664a1a5a42b5e9c34116d">&#9670;&#160;</a></span>SampledSource_t</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T &gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">using <a class="el" href="namespace_engine_1_1_audio.html#a8be5fc107b5664a1a5a42b5e9c34116d">Engine::Audio::SampledSource_t</a> = typedef decltype(std::declval&lt;T&gt;().sample(0, 0))</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
 <h2 class="groupheader">Function Documentation</h2>
-<a id="ac2a2526429ced0e8268b8af27875ed01" name="ac2a2526429ced0e8268b8af27875ed01"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ac2a2526429ced0e8268b8af27875ed01">&#9670;&#160;</a></span>attach() <span class="overload">[1/2]</span></h2>
+<a id="a21a54cce2c2b63e6e667ad211c93420b" name="a21a54cce2c2b63e6e667ad211c93420b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a21a54cce2c2b63e6e667ad211c93420b">&#9670;&#160;</a></span>attach()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -412,75 +451,37 @@ template&lt;typename T &gt; </div>
         <tr>
           <td class="memname">MADGINE_AUDIO_EXPORT <a class="el" href="struct_engine_1_1_reflect_1_1_result.html">Reflect::Result</a> Engine::Audio::attach </td>
           <td>(</td>
-          <td class="paramtype"><a class="el" href="struct_engine_1_1_audio_1_1_source_interface.html">SourceInterface</a> *&#160;</td>
+          <td class="paramtype"><a class="el" href="struct_engine_1_1_audio_1_1_sampled_source_interface.html">SampledSourceInterface</a> *&#160;</td>
           <td class="paramname"><em>source</em>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
+          <td class="paramtype"><a class="el" href="namespace_engine_1_1_audio.html#ac9d30a349d0227f0a2835fcd36e3b308">ChannelPtr</a>&#160;</td>
+          <td class="paramname"><em>channel</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="aedc607cc9c62ae6313130fb09e4f435e" name="aedc607cc9c62ae6313130fb09e4f435e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aedc607cc9c62ae6313130fb09e4f435e">&#9670;&#160;</a></span>resolveChannel()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">MADGINE_AUDIO_EXPORT <a class="el" href="namespace_engine_1_1_audio.html#ac9d30a349d0227f0a2835fcd36e3b308">ChannelPtr</a> Engine::Audio::resolveChannel </td>
+          <td>(</td>
           <td class="paramtype">std::string_view&#160;</td>
-          <td class="paramname"><em>channel</em>&#160;</td>
-        </tr>
-        <tr>
+          <td class="paramname"><em>name</em></td><td>)</td>
           <td></td>
-          <td>)</td>
-          <td></td><td></td>
-        </tr>
-      </table>
-</div><div class="memdoc">
-
-</div>
-</div>
-<a id="a9cd5cb0074e89c42ef5abfd7ae427bf0" name="a9cd5cb0074e89c42ef5abfd7ae427bf0"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a9cd5cb0074e89c42ef5abfd7ae427bf0">&#9670;&#160;</a></span>attach() <span class="overload">[2/2]</span></h2>
-
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname">MADGINE_AUDIO_EXPORT <a class="el" href="struct_engine_1_1_reflect_1_1_result.html">Reflect::Result</a> Engine::Audio::attach </td>
-          <td>(</td>
-          <td class="paramtype"><a class="el" href="struct_engine_1_1_audio_1_1_source_interface.html">SourceInterface</a> *&#160;</td>
-          <td class="paramname"><em>source</em>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype"><a class="el" href="struct_engine_1_1_audio_1_1_channel_ptr.html">ChannelPtr</a>&#160;</td>
-          <td class="paramname"><em>channel</em>&#160;</td>
-        </tr>
-        <tr>
-          <td></td>
-          <td>)</td>
-          <td></td><td></td>
-        </tr>
-      </table>
-</div><div class="memdoc">
-
-</div>
-</div>
-<a id="a3fd1db10c8cb3bc0b6343d5d284f0c9b" name="a3fd1db10c8cb3bc0b6343d5d284f0c9b"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a3fd1db10c8cb3bc0b6343d5d284f0c9b">&#9670;&#160;</a></span>DecodeOggFile()</h2>
-
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname">MADGINE_AUDIO_EXPORT <a class="el" href="struct_engine_1_1_stream.html">Stream</a> Engine::Audio::DecodeOggFile </td>
-          <td>(</td>
-          <td class="paramtype"><a class="el" href="struct_engine_1_1_audio_1_1_audio_info.html">AudioInfo</a> &amp;&#160;</td>
-          <td class="paramname"><em>info</em>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype"><a class="el" href="struct_engine_1_1_stream.html">Stream</a> &amp;&amp;&#160;</td>
-          <td class="paramname"><em>file</em>&#160;</td>
-        </tr>
-        <tr>
-          <td></td>
-          <td>)</td>
-          <td></td><td></td>
         </tr>
       </table>
 </div><div class="memdoc">
@@ -545,7 +546,7 @@ template&lt;Source Source&gt; </div>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype"><a class="el" href="struct_engine_1_1_audio_1_1_channel_ptr.html">ChannelPtr</a>&#160;</td>
+          <td class="paramtype"><a class="el" href="namespace_engine_1_1_audio.html#ac9d30a349d0227f0a2835fcd36e3b308">ChannelPtr</a>&#160;</td>
           <td class="paramname"><em>channel</em>&#160;</td>
         </tr>
         <tr>
@@ -583,25 +584,25 @@ template&lt;Execution::Binding&lt; <a class="el" href="struct_engine_1_1_math_1_
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">float&#160;</td>
+          <td class="paramtype"><a class="el" href="classfloat.html">float</a>&#160;</td>
           <td class="paramname"><em>refDistance</em> = <code>1.0f</code>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">float&#160;</td>
+          <td class="paramtype"><a class="el" href="classfloat.html">float</a>&#160;</td>
           <td class="paramname"><em>maxDistance</em> = <code>50.0f</code>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">float&#160;</td>
+          <td class="paramtype"><a class="el" href="classfloat.html">float</a>&#160;</td>
           <td class="paramname"><em>rollOff</em> = <code>1.0f</code>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">float&#160;</td>
+          <td class="paramtype"><a class="el" href="classfloat.html">float</a>&#160;</td>
           <td class="paramname"><em>width</em> = <code>1.0f</code>&#160;</td>
         </tr>
         <tr>
@@ -631,7 +632,7 @@ template&lt;Execution::Binding&lt; <a class="el" href="struct_engine_1_1_math_1_
         <tr>
           <td class="memname">constexpr <a class="el" href="struct_engine_1_1_audio_1_1volume__t.html">volume_t</a> Engine::Audio::volume </td>
           <td>(</td>
-          <td class="paramtype">float&#160;</td>
+          <td class="paramtype"><a class="el" href="classfloat.html">float</a>&#160;</td>
           <td class="paramname"><em>vol</em></td><td>)</td>
           <td></td>
         </tr>
@@ -641,6 +642,34 @@ template&lt;Execution::Binding&lt; <a class="el" href="struct_engine_1_1_math_1_
 <span class="mlabels"><span class="mlabel">constexpr</span></span>  </td>
   </tr>
 </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a3fd1db10c8cb3bc0b6343d5d284f0c9b" name="a3fd1db10c8cb3bc0b6343d5d284f0c9b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3fd1db10c8cb3bc0b6343d5d284f0c9b">&#9670;&#160;</a></span>DecodeOggFile()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">MADGINE_AUDIO_EXPORT <a class="el" href="struct_engine_1_1_stream.html">Stream</a> Engine::Audio::DecodeOggFile </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="struct_engine_1_1_audio_1_1_audio_info.html">AudioInfo</a> &amp;&#160;</td>
+          <td class="paramname"><em>info</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="struct_engine_1_1_stream.html">Stream</a> &amp;&amp;&#160;</td>
+          <td class="paramname"><em>file</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
 </div><div class="memdoc">
 
 </div>
@@ -671,7 +700,7 @@ template&lt;Execution::Binding&lt; <a class="el" href="struct_engine_1_1_math_1_
 </div><!-- contents -->
 <!-- start footer part -->
 <hr class="footer"/><address class="footer"><small>
-Generated on Thu Dec 3 2026 10:17:56 for Madgine - Doxygen Documentation by&#160;<a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.5
+Generated on Thu Dec 3 2026 20:21:12 for Madgine - Doxygen Documentation by&#160;<a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.5
 </small></address>
 </body>
 </html>

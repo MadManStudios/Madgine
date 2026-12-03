@@ -417,7 +417,7 @@ Typedefs</h2></td></tr>
 <tr class="memitem:a95530f02d1b2f3ab18f869c5154bdfe8"><td class="memTemplItemLeft" align="right" valign="top">using&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="namespace_engine_1_1_containers.html#a95530f02d1b2f3ab18f869c5154bdfe8">container_api</a> = <a class="el" href="struct_engine_1_1_containers_1_1container__api__impl.html">container_api_impl</a>&lt; C, C &gt;</td></tr>
 <tr class="separator:a95530f02d1b2f3ab18f869c5154bdfe8"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a9beccdd6d27ebdd183352481b16fe89c"><td class="memTemplParams" colspan="2">template&lt;size_t bits&gt; </td></tr>
-<tr class="memitem:a9beccdd6d27ebdd183352481b16fe89c"><td class="memTemplItemLeft" align="right" valign="top">using&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="namespace_engine_1_1_containers.html#a9beccdd6d27ebdd183352481b16fe89c">MinimalHoldingUIntType</a> = std::enable_if&lt; bits&lt;=64, std::conditional_t&lt;(bits &gt; 32), uint64_t, std::conditional_t&lt;(bits &gt; 16), uint32_t, std::conditional_t&lt;(bits &gt; 8), uint16_t, std::conditional_t&lt;(bits &gt; 1), <a class="el" href="classuint8__t.html">uint8_t</a>, bool &gt; &gt; &gt; &gt; &gt;</td></tr>
+<tr class="memitem:a9beccdd6d27ebdd183352481b16fe89c"><td class="memTemplItemLeft" align="right" valign="top">using&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="namespace_engine_1_1_containers.html#a9beccdd6d27ebdd183352481b16fe89c">MinimalHoldingUIntType</a> = std::enable_if&lt; bits&lt;=64, std::conditional_t&lt;(bits &gt; 32), <a class="el" href="classuint64__t.html">uint64_t</a>, std::conditional_t&lt;(bits &gt; 16), uint32_t, std::conditional_t&lt;(bits &gt; 8), uint16_t, std::conditional_t&lt;(bits &gt; 1), <a class="el" href="classuint8__t.html">uint8_t</a>, bool &gt; &gt; &gt; &gt; &gt;</td></tr>
 <tr class="separator:a9beccdd6d27ebdd183352481b16fe89c"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a82de8b06ee3e0b77443d364c89e80a2b"><td class="memTemplParams" colspan="2">template&lt;size_t bits&gt; </td></tr>
 <tr class="memitem:a82de8b06ee3e0b77443d364c89e80a2b"><td class="memTemplItemLeft" align="right" valign="top">using&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="namespace_engine_1_1_containers.html#a82de8b06ee3e0b77443d364c89e80a2b">MinimalHoldingUIntType_t</a> = typename <a class="el" href="namespace_engine_1_1_containers.html#a9beccdd6d27ebdd183352481b16fe89c">MinimalHoldingUIntType</a>&lt; bits &gt;::type</td></tr>
@@ -480,7 +480,7 @@ Variables</h2></td></tr>
 template&lt;size_t bits&gt; </div>
       <table class="memname">
         <tr>
-          <td class="memname">using <a class="el" href="namespace_engine_1_1_containers.html#a9beccdd6d27ebdd183352481b16fe89c">Engine::Containers::MinimalHoldingUIntType</a> = typedef std::enable_if&lt;bits &lt;= 64, std::conditional_t&lt;(bits &gt; 32), uint64_t, std::conditional_t&lt;(bits &gt; 16), uint32_t, std::conditional_t&lt;(bits &gt; 8), uint16_t, std::conditional_t&lt;(bits &gt; 1), <a class="el" href="classuint8__t.html">uint8_t</a>, bool&gt; &gt;&gt; &gt;&gt;</td>
+          <td class="memname">using <a class="el" href="namespace_engine_1_1_containers.html#a9beccdd6d27ebdd183352481b16fe89c">Engine::Containers::MinimalHoldingUIntType</a> = typedef std::enable_if&lt;bits &lt;= 64, std::conditional_t&lt;(bits &gt; 32), <a class="el" href="classuint64__t.html">uint64_t</a>, std::conditional_t&lt;(bits &gt; 16), uint32_t, std::conditional_t&lt;(bits &gt; 8), uint16_t, std::conditional_t&lt;(bits &gt; 1), <a class="el" href="classuint8__t.html">uint8_t</a>, bool&gt; &gt;&gt; &gt;&gt;</td>
         </tr>
       </table>
 </div><div class="memdoc">
@@ -745,7 +745,7 @@ template&lt;typename T &gt; </div>
 </div><!-- contents -->
 <!-- start footer part -->
 <hr class="footer"/><address class="footer"><small>
-Generated on Thu Dec 3 2026 10:17:57 for Madgine - Doxygen Documentation by&#160;<a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.5
+Generated on Thu Dec 3 2026 20:21:13 for Madgine - Doxygen Documentation by&#160;<a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.5
 </small></address>
 </body>
 </html>

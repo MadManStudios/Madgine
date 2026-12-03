@@ -272,6 +272,7 @@ var menudata={children:[
 {text:"n",url:"functions_rela_n.html#index_n"},
 {text:"o",url:"functions_rela_o.html#index_o"},
 {text:"p",url:"functions_rela_p.html#index_p"},
+{text:"r",url:"functions_rela_r.html#index_r"},
 {text:"s",url:"functions_rela_s.html#index_s"},
 {text:"t",url:"functions_rela_t.html#index_t"},
 {text:"w",url:"functions_rela_w.html#index_w"}]}]}]},

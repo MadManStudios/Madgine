@@ -298,6 +298,7 @@ $(function() {
 <a href="#pub-static-methods">Static Public Member Functions</a> &#124;
 <a href="#pro-methods">Protected Member Functions</a> &#124;
 <a href="#pro-attribs">Protected Attributes</a> &#124;
+<a href="#friends">Friends</a> &#124;
 <a href="struct_engine_1_1_audio_1_1_audio_api-members.html">List of all members</a>  </div>
   <div class="headertitle"><div class="title">Engine::Audio::AudioApi Struct Reference<span class="mlabels"><span class="mlabel">abstract</span></span></div></div>
 </div><!--header-->
@@ -322,15 +323,15 @@ Public Types</h2></td></tr>
 Public Member Functions</h2></td></tr>
 <tr class="memitem:a63a9bc1903a880bb356ee56ad01abf78"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="struct_engine_1_1_audio_1_1_audio_api.html#a63a9bc1903a880bb356ee56ad01abf78">AudioApi</a> (<a class="el" href="struct_engine_1_1_core_1_1_root.html">Core::Root</a> &amp;root)</td></tr>
 <tr class="separator:a63a9bc1903a880bb356ee56ad01abf78"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a4306f5bd99c74b690d05caa9608b883c"><td class="memItemLeft" align="right" valign="top"><a class="el" href="struct_engine_1_1_reflect_1_1_result.html">Reflect::Result</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="struct_engine_1_1_audio_1_1_audio_api.html#a4306f5bd99c74b690d05caa9608b883c">addSourceToChannel</a> (std::string_view name, <a class="el" href="struct_engine_1_1_audio_1_1_sampled_source_interface.html">SampledSourceInterface</a> *source)</td></tr>
+<tr class="separator:a4306f5bd99c74b690d05caa9608b883c"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a6ef46252d69a3a067175914018a03319"><td class="memTemplParams" colspan="2">template&lt;Source Source&gt; </td></tr>
 <tr class="memitem:a6ef46252d69a3a067175914018a03319"><td class="memTemplItemLeft" align="right" valign="top"><a class="el" href="struct_engine_1_1_reflect_1_1_result.html">Reflect::Result</a>&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="struct_engine_1_1_audio_1_1_audio_api.html#a6ef46252d69a3a067175914018a03319">addSourceToChannel</a> (std::string_view name, Source &amp;&amp;source)</td></tr>
 <tr class="separator:a6ef46252d69a3a067175914018a03319"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:aeedc81b5a7a4756e446663c361dc09eb"><td class="memItemLeft" align="right" valign="top"><a class="el" href="struct_engine_1_1_reflect_1_1_result.html">Reflect::Result</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="struct_engine_1_1_audio_1_1_audio_api.html#aeedc81b5a7a4756e446663c361dc09eb">addSourceToChannel</a> (std::string_view name, <a class="el" href="struct_engine_1_1_audio_1_1_source_interface.html">SourceInterface</a> *source)</td></tr>
-<tr class="separator:aeedc81b5a7a4756e446663c361dc09eb"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-static-methods" name="pub-static-methods"></a>
 Static Public Member Functions</h2></td></tr>
-<tr class="memitem:a73aeb1f6ccfa69c274c9b3bfdeb002df"><td class="memItemLeft" align="right" valign="top">static <a class="el" href="classvoid.html">void</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="struct_engine_1_1_audio_1_1_audio_api.html#a73aeb1f6ccfa69c274c9b3bfdeb002df">process</a> (<a class="el" href="classvoid.html">void</a> *&amp;output, <a class="el" href="struct_engine_1_1_audio_1_1_audio_api.html#acd688fe5a7a2bc7be83c32ee64a542c1">OutputFormat</a> format, const float *source, size_t frameCount, size_t channels)</td></tr>
+<tr class="memitem:a73aeb1f6ccfa69c274c9b3bfdeb002df"><td class="memItemLeft" align="right" valign="top">static <a class="el" href="classvoid.html">void</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="struct_engine_1_1_audio_1_1_audio_api.html#a73aeb1f6ccfa69c274c9b3bfdeb002df">process</a> (<a class="el" href="classvoid.html">void</a> *&amp;output, <a class="el" href="struct_engine_1_1_audio_1_1_audio_api.html#acd688fe5a7a2bc7be83c32ee64a542c1">OutputFormat</a> format, const <a class="el" href="classfloat.html">float</a> *source, size_t frameCount, size_t channels)</td></tr>
 <tr class="separator:a73aeb1f6ccfa69c274c9b3bfdeb002df"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="inherit_header pub_static_methods_struct_engine_1_1_core_1_1_virtual_root_component_base"><td colspan="2" onclick="javascript:toggleInherit('pub_static_methods_struct_engine_1_1_core_1_1_virtual_root_component_base')"><img src="closed.png" alt="-"/>&#160;Static Public Member Functions inherited from <a class="el" href="struct_engine_1_1_core_1_1_virtual_root_component_base.html">Engine::Core::VirtualRootComponentBase&lt; AudioApi &gt;</a></td></tr>
 <tr class="memitem:a8ce4ce45f13e5d5f10bd9029918d4812 inherit pub_static_methods_struct_engine_1_1_core_1_1_virtual_root_component_base"><td class="memItemLeft" align="right" valign="top">static AudioApi &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="struct_engine_1_1_core_1_1_virtual_root_component_base.html#a8ce4ce45f13e5d5f10bd9029918d4812">getSingleton</a> ()</td></tr>
@@ -343,8 +344,13 @@ Protected Member Functions</h2></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pro-attribs" name="pro-attribs"></a>
 Protected Attributes</h2></td></tr>
-<tr class="memitem:aab58349f1078945f22166d097f102ad1"><td class="memItemLeft" align="right" valign="top">std::map&lt; std::string, <a class="el" href="struct_engine_1_1_audio_1_1_channel_ptr.html">ChannelPtr</a>, std::less&lt;&gt; &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="struct_engine_1_1_audio_1_1_audio_api.html#aab58349f1078945f22166d097f102ad1">mChannels</a></td></tr>
+<tr class="memitem:aab58349f1078945f22166d097f102ad1"><td class="memItemLeft" align="right" valign="top">std::map&lt; std::string, <a class="el" href="namespace_engine_1_1_audio.html#ac9d30a349d0227f0a2835fcd36e3b308">ChannelPtr</a>, std::less&lt;&gt; &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="struct_engine_1_1_audio_1_1_audio_api.html#aab58349f1078945f22166d097f102ad1">mChannels</a></td></tr>
 <tr class="separator:aab58349f1078945f22166d097f102ad1"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="friends" name="friends"></a>
+Friends</h2></td></tr>
+<tr class="memitem:a94b31d13e0748ed32db74883f5a2ca67"><td class="memItemLeft" align="right" valign="top"><a class="el" href="namespace_engine_1_1_audio.html#ac9d30a349d0227f0a2835fcd36e3b308">ChannelPtr</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="struct_engine_1_1_audio_1_1_audio_api.html#a94b31d13e0748ed32db74883f5a2ca67">resolveChannel</a> (std::string_view name)</td></tr>
+<tr class="separator:a94b31d13e0748ed32db74883f5a2ca67"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
 <h2 class="groupheader">Member Enumeration Documentation</h2>
 <a id="acd688fe5a7a2bc7be83c32ee64a542c1" name="acd688fe5a7a2bc7be83c32ee64a542c1"></a>
@@ -423,8 +429,8 @@ template&lt;Source Source&gt; </div>
 
 </div>
 </div>
-<a id="aeedc81b5a7a4756e446663c361dc09eb" name="aeedc81b5a7a4756e446663c361dc09eb"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#aeedc81b5a7a4756e446663c361dc09eb">&#9670;&#160;</a></span>addSourceToChannel() <span class="overload">[2/2]</span></h2>
+<a id="a4306f5bd99c74b690d05caa9608b883c" name="a4306f5bd99c74b690d05caa9608b883c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4306f5bd99c74b690d05caa9608b883c">&#9670;&#160;</a></span>addSourceToChannel() <span class="overload">[2/2]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -438,7 +444,7 @@ template&lt;Source Source&gt; </div>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype"><a class="el" href="struct_engine_1_1_audio_1_1_source_interface.html">SourceInterface</a> *&#160;</td>
+          <td class="paramtype"><a class="el" href="struct_engine_1_1_audio_1_1_sampled_source_interface.html">SampledSourceInterface</a> *&#160;</td>
           <td class="paramname"><em>source</em>&#160;</td>
         </tr>
         <tr>
@@ -475,7 +481,7 @@ template&lt;Source Source&gt; </div>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">const float *&#160;</td>
+          <td class="paramtype">const <a class="el" href="classfloat.html">float</a> *&#160;</td>
           <td class="paramname"><em>source</em>, </td>
         </tr>
         <tr>
@@ -530,6 +536,33 @@ template&lt;Source Source&gt; </div>
 
 </div>
 </div>
+<h2 class="groupheader">Friends And Related Function Documentation</h2>
+<a id="a94b31d13e0748ed32db74883f5a2ca67" name="a94b31d13e0748ed32db74883f5a2ca67"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a94b31d13e0748ed32db74883f5a2ca67">&#9670;&#160;</a></span>resolveChannel</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="namespace_engine_1_1_audio.html#ac9d30a349d0227f0a2835fcd36e3b308">ChannelPtr</a> resolveChannel </td>
+          <td>(</td>
+          <td class="paramtype">std::string_view&#160;</td>
+          <td class="paramname"><em>name</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">friend</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
 <h2 class="groupheader">Member Data Documentation</h2>
 <a id="aab58349f1078945f22166d097f102ad1" name="aab58349f1078945f22166d097f102ad1"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#aab58349f1078945f22166d097f102ad1">&#9670;&#160;</a></span>mChannels</h2>
@@ -541,7 +574,7 @@ template&lt;Source Source&gt; </div>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">std::map&lt;std::string, <a class="el" href="struct_engine_1_1_audio_1_1_channel_ptr.html">ChannelPtr</a>, std::less&lt;&gt; &gt; Engine::Audio::AudioApi::mChannels</td>
+          <td class="memname">std::map&lt;std::string, <a class="el" href="namespace_engine_1_1_audio.html#ac9d30a349d0227f0a2835fcd36e3b308">ChannelPtr</a>, std::less&lt;&gt; &gt; Engine::Audio::AudioApi::mChannels</td>
         </tr>
       </table>
   </td>
@@ -560,7 +593,7 @@ template&lt;Source Source&gt; </div>
 </div><!-- contents -->
 <!-- start footer part -->
 <hr class="footer"/><address class="footer"><small>
-Generated on Thu Dec 3 2026 10:17:56 for Madgine - Doxygen Documentation by&#160;<a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.5
+Generated on Thu Dec 3 2026 20:21:12 for Madgine - Doxygen Documentation by&#160;<a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.5
 </small></address>
 </body>
 </html>
