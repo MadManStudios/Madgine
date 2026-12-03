@@ -3,7 +3,8 @@
 namespace Engine {
 namespace Math {
 
-    const constexpr float PI = 3.14159265359f;
+
+    const constexpr double PI = 3.14159265358979323846;    
 
 }
 }

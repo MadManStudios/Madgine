@@ -430,7 +430,7 @@ namespace Im3D {
         p *= radius /* / sqrt2*/;
 
         for (int i = 0; i < segments; ++i) {
-            Math::Vector3 dir = Math::Quaternion { i * 2 * Math::PI / segments, d } * p;
+            Math::Vector3 dir = Math::Quaternion { static_cast<float>(i * 2 * Math::PI) / segments, d } * p;
             vertices[2 + i] = { b + dir, param.mColor };
             indices[2 + 2 * i] = 1;
             indices[2 + 2 * i + 1] = 2 + i;
