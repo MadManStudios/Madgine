@@ -16,18 +16,13 @@ namespace Render {
 
         Memory::Block allocate(size_t size, size_t alignment = 1);
         void deallocate(Memory::Block block);
-
-        ID3D12Heap *heap(size_t index);
+        
         std::pair<ID3D12Resource *, size_t> resolve(void *ptr);
 
         D3D12_GPU_DESCRIPTOR_HANDLE descriptorTable() const;
 
     private:
-        struct Heap {
-            Platform::ReleasePtr<ID3D12Heap> mHeap;
-            Platform::ReleasePtr<ID3D12Resource> mReservedResource;
-        };
-        std::vector<Heap> mHeaps;
+        std::vector<Platform::ReleasePtr<ID3D12Resource>> mResources;
         OffsetPtr mDescriptors;
         DirectX12DescriptorHeap &mDescriptorHeap;
     };

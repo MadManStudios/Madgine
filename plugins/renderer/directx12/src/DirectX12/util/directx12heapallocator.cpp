@@ -19,7 +19,7 @@ namespace Render {
 
     void DirectX12HeapAllocator::reset()
     {
-        mHeaps.clear();
+        mResources.clear();
         mDescriptorHeap.deallocate(mDescriptors);
     }
 
@@ -37,25 +37,19 @@ namespace Render {
 
         CD3DX12_HEAP_DESC heapDesc = CD3DX12_HEAP_DESC { size, D3D12_HEAP_TYPE_DEFAULT, 0, flags };
 
-        Heap &heap = mHeaps.emplace_back();
-
-        HRESULT hr = GetDevice()->CreateHeap(
-            &heapDesc,
-            IID_PPV_ARGS(&heap.mHeap));
-        DX12_CHECK(hr);
-        mHeaps.back().mHeap->SetName(L"Persistent Heap");
+        Platform::ReleasePtr<ID3D12Resource> &resource = mResources.emplace_back();
 
         auto heapProps = CD3DX12_HEAP_PROPERTIES(D3D12_HEAP_TYPE_DEFAULT);
         auto resourceDesc = CD3DX12_RESOURCE_DESC::Buffer(size);
-        hr = GetDevice()->CreateCommittedResource(
+        HRESULT hr = GetDevice()->CreateCommittedResource(
             &heapProps,
             D3D12_HEAP_FLAG_NONE,
             &resourceDesc,
             D3D12_RESOURCE_STATE_COMMON,
             nullptr,
-            IID_PPV_ARGS(&heap.mReservedResource));
+            IID_PPV_ARGS(&resource));
         DX12_CHECK(hr);
-        heap.mReservedResource->SetName(L"Persistent Resource");
+        resource->SetName(L"Persistent Resource");
 
         D3D12_SHADER_RESOURCE_VIEW_DESC desc {};
         desc.Format = DXGI_FORMAT_R32_TYPELESS;
@@ -65,9 +59,9 @@ namespace Render {
         desc.Buffer.StructureByteStride = 0;
         desc.Buffer.NumElements = size / 4;
         desc.Buffer.Flags = D3D12_BUFFER_SRV_FLAG_RAW;
-        mDescriptorHeap.addShaderResourceView(mDescriptors + mHeaps.size() - 1, mHeaps.back().mReservedResource, &desc);
+        mDescriptorHeap.addShaderResourceView(mDescriptors + mResources.size() - 1, resource, &desc);
 
-        return { reinterpret_cast<void *>(mHeaps.size() << 32), size };
+        return { reinterpret_cast<void *>(mResources.size() << 32), size };
     }
 
     void DirectX12HeapAllocator::deallocate(Memory::Block block)
@@ -77,14 +71,7 @@ namespace Render {
         assert(offset == 0 && buffer != 0);
 
         size_t index = buffer - 1;
-        assert(mHeaps[index].mHeap->GetDesc().SizeInBytes == block.mSize);
-        mHeaps[index].mReservedResource.reset();
-        mHeaps[index].mHeap.reset();
-    }
-
-    ID3D12Heap *DirectX12HeapAllocator::heap(size_t index)
-    {
-        return mHeaps[index - 1].mHeap;
+        mResources[index].reset();        
     }
 
     std::pair<ID3D12Resource *, size_t> DirectX12HeapAllocator::resolve(void *ptr)
@@ -92,7 +79,7 @@ namespace Render {
         uint32_t offset = reinterpret_cast<uintptr_t>(ptr);
         uint32_t buffer = reinterpret_cast<uintptr_t>(ptr) >> 32;        
         
-        return { mHeaps[buffer - 1].mReservedResource, offset };
+        return { mResources[buffer - 1], offset };
     }
 
     D3D12_GPU_DESCRIPTOR_HANDLE DirectX12HeapAllocator::descriptorTable() const
