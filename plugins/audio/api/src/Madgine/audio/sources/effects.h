@@ -9,17 +9,28 @@ namespace Engine {
 namespace Audio {
 
     struct looping_t {
+
+        template <SampledSource Source>
+        struct sampled_t {
+
+            std::pair<size_t, bool> render(float *output, size_t frameCount)
+            {
+                auto [rendered, done] = mSource.render(output, frameCount);
+                while (rendered > 0 && done) {
+                    std::tie(rendered, done) = mSource.render(output, frameCount);
+                }
+                return { rendered, done };
+            }
+
+            Source mSource;
+        };
+
         template <Source Source>
         struct source_t {
 
-            std::pair<size_t, bool> render(float *output, size_t frameCount, size_t channels, size_t sampleRate, size_t &offset)
+            sampled_t<SampledSource_t<Source>> sample(size_t channels, size_t sampleRate)
             {
-                auto [rendered, done] = mSource.render(output, frameCount, channels, sampleRate, offset);
-                while (rendered > 0 && done) {
-                    offset = 0;
-                    std::tie(rendered, done) = mSource.render(output, frameCount, channels, sampleRate, offset);
-                }
-                return { rendered, done };
+                return { std::forward<Source>(mSource).sample(channels, sampleRate) };
             }
 
             Source mSource;
@@ -36,8 +47,8 @@ namespace Audio {
 
     template <Execution::Binding<Math::Vector2> Binding>
     struct positional_t {
-        template <Source Source>
-        struct source_t {
+        template <SampledSource Source>
+        struct sampled_t {
 
             static float distanceGain(float distance, float refDistance, float maxDistance, float rolloff = 1.0f)
             {
@@ -57,7 +68,7 @@ namespace Audio {
                 return { std::cos(theta), std::sin(theta) };
             }
 
-            std::pair<size_t, bool> render(float *output, size_t frameCount, size_t channels, size_t sampleRate, size_t &offset)
+            std::pair<size_t, bool> render(float *output, size_t frameCount)
             {
                 float distancePan = 0.0f;
                 constexpr float halfPI = Math::PI / 2.0f;
@@ -71,9 +82,9 @@ namespace Audio {
                             distancePan = Math::clamp(std::atan2(dir.x, dir.y), -halfPI, halfPI) / halfPI;
                     }))
                     return { 0, true };
-                auto [rendered, done] = mSource.render(output, frameCount, channels, sampleRate, offset);
+                auto [rendered, done] = mSource.render(output, frameCount);
 
-                if (channels == 2) {
+                if (mChannels == 2) {
                     float pan = std::sin(distancePan); // -1 (left) .. +1 (right)
                     float spread = mWidth * (1.0f - std::abs(pan)); // the image narrows as the source moves to the side
                     auto [al, ar] = gainsFromPan(pan - spread); // where the source's left channel is placed
@@ -94,6 +105,23 @@ namespace Audio {
                 }
 
                 return { rendered, done };
+            }
+
+            Source mSource;
+            Binding mBinding;
+            float mRefDistance;
+            float mMaxDistance;
+            float mRolloff;
+            float mWidth;
+            size_t mChannels;
+        };
+
+        template <Source Source>
+        struct source_t {
+
+            sampled_t<SampledSource_t<Source>> sample(size_t channels, size_t sampleRate)
+            {
+                return { std::forward<Source>(mSource).sample(channels, sampleRate), std::forward<Binding>(mBinding), mRefDistance, mMaxDistance, mRolloff, mWidth, channels };
             }
 
             Source mSource;
@@ -124,15 +152,28 @@ namespace Audio {
     }
 
     struct volume_t {
-        template <Source Source>
-        struct source_t {
 
-            std::pair<size_t, bool> render(float *output, size_t frameCount, size_t channels, size_t sampleRate, size_t &offset)
+        template <SampledSource Source>
+        struct sampled_t {
+
+            std::pair<size_t, bool> render(float *output, size_t frameCount)
             {
-                auto [rendered, done] = mSource.render(output, frameCount, channels, sampleRate, offset);
+                auto [rendered, done] = mSource.render(output, frameCount);
                 for (size_t i = 0; i < rendered; ++i)
                     output[i] *= mVol;
                 return { rendered, done };
+            }
+
+            Source mSource;
+            float mVol;
+        };
+
+        template <Source Source>
+        struct source_t {
+
+            sampled_t<SampledSource_t<Source>> sample(size_t channels, size_t sampleRate)
+            {
+                return { std::forward<Source>(mSource).sample(channels, sampleRate), mVol };
             }
 
             Source mSource;

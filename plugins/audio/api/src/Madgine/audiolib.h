@@ -14,4 +14,6 @@
 
 #include "audioforward.h"
 
+#include <numeric>
+
 /// @endcond

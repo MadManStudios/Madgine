@@ -30,8 +30,7 @@ namespace Audio {
     struct PortAudioStream : Channel {
 
         PortAudioStream(PaDeviceIndex device, const PaDeviceInfo *deviceInfo)
-            : mChannels(2)
-            , mSampleRate(deviceInfo->defaultSampleRate)
+            : Channel(2, deviceInfo->defaultSampleRate)
         {
             PaStreamParameters outputParameters;
             outputParameters.channelCount = mChannels;
@@ -78,7 +77,7 @@ namespace Audio {
             float buffer[2048];
             assert(frameCount * mChannels <= 2048);
 
-            size_t renderedCount = render(buffer, frameCount, mChannels, mSampleRate);
+            size_t renderedCount = render(buffer, frameCount);
             for (; renderedCount < frameCount * mChannels; ++renderedCount)
                 buffer[renderedCount] = 0.0f;
 
@@ -109,9 +108,6 @@ namespace Audio {
 
     private:
         PaStream *mStream = nullptr;
-
-        int mChannels;
-        int mSampleRate;
     };
 
     PortAudioApi::PortAudioApi(Core::Root &root)

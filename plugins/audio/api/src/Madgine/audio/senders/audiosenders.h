@@ -14,16 +14,21 @@ namespace Audio {
         bool mLooping = false;
     };
 
-    MADGINE_AUDIO_EXPORT Reflect::Result attach(SourceInterface *source, std::string_view channel);
-    MADGINE_AUDIO_EXPORT Reflect::Result attach(SourceInterface *source, ChannelPtr channel);
+    MADGINE_AUDIO_EXPORT Reflect::Result attach(SampledSourceInterface *source, ChannelPtr channel);
+    MADGINE_AUDIO_EXPORT ChannelPtr resolveChannel(std::string_view name);
     
-    template <typename Rec, typename Channel, Source Source>
-    struct AudioSourceState : Execution::base_state<Rec>, SourceInterface {
+    template <typename Rec, Source Source>
+    struct AudioSourceState : Execution::base_state<Rec>, SampledSourceInterface {
 
-        AudioSourceState(Rec &&rec, Channel &&channel, Source &&source)
+        AudioSourceState(Rec &&rec, std::string_view channelName, Source &&source)
+            : AudioSourceState(std::forward<Rec>(rec), resolveChannel(channelName), std::forward<Source>(source))
+        {
+        }
+
+        AudioSourceState(Rec &&rec, ChannelPtr channel, Source &&source)
             : Execution::base_state<Rec>(std::forward<Rec>(rec))
-            , mChannel(std::forward<Channel>(channel))
-            , mSource(std::forward<Source>(source))
+            , mChannel(std::move(channel))
+            , mSource(std::forward<Source>(source).sample(mChannel->channels(), mChannel->sampleRate()))
         {
         }
 
@@ -38,21 +43,21 @@ namespace Audio {
             mStopRequested.test_and_set();
         }
 
-        std::pair<size_t, bool> render(float *output, size_t frameCount, size_t channels, size_t sampleRate, size_t &offset)
+        std::pair<size_t, bool> render(float *output, size_t frameCount)
         {
             if (mStopRequested.test()) {
                 this->mRec.set_done();
                 return { 0, true };
             }
-            auto [rendered, done] = mSource.render(output, frameCount, channels, sampleRate, offset);
+            auto [rendered, done] = mSource.render(output, frameCount);
             if (done) {
                 this->mRec.set_value();
             }
             return { rendered, done };
         }
 
-        Channel mChannel;
-        Source mSource;
+        ChannelPtr mChannel;
+        SampledSource_t<Source> mSource;
         std::atomic_flag mStopRequested;
     };
 
@@ -67,7 +72,7 @@ namespace Audio {
         template <typename Rec>
         friend auto tag_invoke(Execution::connect_t, AudioSourceSender &&sender, Rec &&rec)
         {
-            return AudioSourceState<Rec, Channel, Source> { std::forward<Rec>(rec), std::forward<Channel>(sender.mChannel), std::forward<Source>(sender.mSource) };
+            return AudioSourceState<Rec, Source> { std::forward<Rec>(rec), std::forward<Channel>(sender.mChannel), std::forward<Source>(sender.mSource) };
         }
 
         Channel mChannel;

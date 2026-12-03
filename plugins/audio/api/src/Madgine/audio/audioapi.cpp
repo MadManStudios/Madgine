@@ -57,33 +57,37 @@ namespace Audio {
         }
     }
 
-    Reflect::Result attach(SourceInterface *source, std::string_view channel)
+    Reflect::Result attach(SampledSourceInterface *source, ChannelPtr channel)
     {
-        return AudioApi::getSingleton().addSourceToChannel(channel, source);
-    }
-
-    Reflect::Result attach(SourceInterface *source, ChannelPtr channel)
-    {
-        if (!channel.mPtr->addSource(source))
+        if (!channel->addSource(source))
             return REFLECT_UNKNOWN_ERROR() << "Failed to attach Audio Source. Communication queue might be full";
         return {};
     }
 
-    Reflect::Result AudioApi::addSourceToChannel(std::string_view name, SourceInterface *source)
+    Reflect::Result AudioApi::addSourceToChannel(std::string_view name, SampledSourceInterface *source)
     {
-        auto it = mChannels.find(name);
-        if (it == mChannels.end()) {
-            std::shared_ptr<Channel> channel = createChannel();
-            if (!channel)
-                return REFLECT_UNKNOWN_ERROR() << "Audio API failed to create Stream!";
-            it = mChannels.try_emplace(std::string { name }, std::move(channel)).first;
+        std::shared_ptr<Channel> channel = resolveChannel(name);
+
+        if (!channel)
+            return REFLECT_UNKNOWN_ERROR() << "Audio API failed to create Stream!";
+
+        if (!channel->addSource(source))
+            return REFLECT_UNKNOWN_ERROR() << "Failed to attach Audio Source. Communication queue might be full";
+        return {};
+    }
+
+    ChannelPtr resolveChannel(std::string_view name)
+    {
+        auto it = AudioApi::getSingleton().mChannels.find(name);
+        if (it == AudioApi::getSingleton().mChannels.end()) {
+            std::shared_ptr<Channel> channel = AudioApi::getSingleton().createChannel();
+
+            it = AudioApi::getSingleton().mChannels.try_emplace(std::string { name }, std::move(channel)).first;
         }
-        if (!it->second.mPtr->addSource(source))
-            return REFLECT_UNKNOWN_ERROR() << "Failed to attach Audio Source. Communication queue might be full";
-        return {};
+        return it->second;
     }
 
 }
 }
 
-// NATIVE_BEHAVIOR(play_sound, Engine::Audio::play_sound, Engine::Behavior::InputParameter<"buffer", Engine::Audio::AudioLoader::Handle>, Engine::Behavior::InputParameter<"channel", std::string>)
+NATIVE_BEHAVIOR(play_sound, Engine::Audio::play_source<Engine::Audio::AudioLoader::Handle>, Engine::Behavior::InputParameter<"buffer", Engine::Audio::AudioLoader::Handle>, Engine::Behavior::InputParameter<"channel", std::string>)

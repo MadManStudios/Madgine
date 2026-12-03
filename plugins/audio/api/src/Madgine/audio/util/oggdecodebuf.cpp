@@ -1,8 +1,8 @@
-#include "../audiolib.h"
+#include "../../audiolib.h"
 
 #include "oggdecodebuf.h"
 
-#include "audioinfo.h"
+#include "../audioinfo.h"
 
 namespace Engine {
 namespace Audio {

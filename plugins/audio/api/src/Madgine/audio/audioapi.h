@@ -16,9 +16,11 @@ namespace Audio {
         template <Source Source>
         Reflect::Result addSourceToChannel(std::string_view name, Source &&source)
         {
-            return addSourceToChannel(name, new SourceWrapper<Source>(std::forward<Source>(source)));
+            ChannelPtr channel = resolveChannel(name);
+
+            return addSourceToChannel(name, new SampledSourceWrapper<SampledSource_t<Source>>(std::forward<Source>(source).sample(channel->channels(), channel->sampleRate())));
         }
-        Reflect::Result addSourceToChannel(std::string_view name, SourceInterface *source);
+        Reflect::Result addSourceToChannel(std::string_view name, SampledSourceInterface *source);
 
         enum OutputFormat {
             I16,
@@ -26,6 +28,8 @@ namespace Audio {
         };
 
         static void process(void *&output, OutputFormat format, const float *source, size_t frameCount, size_t channels);
+
+        friend ChannelPtr resolveChannel(std::string_view name);
 
     protected:
         virtual std::shared_ptr<Channel> createChannel() = 0;

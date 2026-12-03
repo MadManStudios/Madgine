@@ -8,7 +8,7 @@
 #include "Meta/serialize/serializetable_impl.h"
 #include "Meta/type/storageops_impl.h"
 
-#include "oggdecode.h"
+#include "util/oggdecode.h"
 
 RESOURCELOADER(Engine::Audio::AudioLoader)
 
@@ -48,30 +48,38 @@ namespace Audio {
     {
     }
 
-    std::pair<size_t, bool> AudioLoader::Handle::render(float *output, size_t frameCount, size_t channels, size_t sampleRate, size_t &offset)
+    AudioLoader::ResampledSource AudioLoader::Handle::sample(uint8_t channels, uint32_t sampleRate)
     {
-        if (!available())
+        return { { { *this, channels }, (*this)->mInfo.mSampleRate, sampleRate, channels } };
+    }
+
+    std::pair<size_t, bool> AudioLoader::SampledSource::render(float *output, size_t frameCount)
+    {
+        if (!mSource.available())
             return { 0, false };
 
-        const AudioBuffer &buffer = **this;
-
-        // TODO: resampling, handling different source formats
+        const AudioBuffer &buffer = *mSource;        
 
         const int16_t *data = static_cast<const int16_t *>(buffer.mBuffer.mData);
 
-        size_t framesRemaining = buffer.mInfo.mSampleCount - offset;
+        size_t framesRemaining = buffer.mInfo.mSampleCount - mOffset;
 
         size_t renderFrames = std::min(frameCount, framesRemaining);
 
         for (size_t i = 0; i < renderFrames; ++i) {
-            for (size_t channel = 0; channel < channels; ++channel) {
-                output[i * channels + channel] = data[(offset + i) * buffer.mInfo.mChannels + (channel % buffer.mInfo.mChannels)] / 32768.0f;
+            for (size_t channel = 0; channel < mChannels; ++channel) {
+                output[i * mChannels + channel] = data[(mOffset + i) * buffer.mInfo.mChannels + (channel % buffer.mInfo.mChannels)] / 32768.0f;
             }
         }
 
-        offset += renderFrames;
+        mOffset += renderFrames;
 
-        return { renderFrames * channels, offset == buffer.mInfo.mSampleCount };
+        return { renderFrames * mChannels, mOffset == buffer.mInfo.mSampleCount };
+    }
+
+    std::pair<size_t, bool> AudioLoader::ResampledSource::render(float *output, size_t frameCount)
+    {
+        return mResampler.render(output, frameCount);
     }
 
 }

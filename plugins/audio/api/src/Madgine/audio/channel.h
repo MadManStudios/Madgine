@@ -5,10 +5,11 @@
 namespace Engine {
 namespace Audio {
 
-    template <Source Source>
-    struct SourceWrapper : SourceInterface {
-        std::pair<size_t, bool> render(float* output, size_t frameCount, size_t channels, size_t sampleRate, size_t& offset) override {
-            auto [rendered, done] = mSource.render(output, frameCount, channels, sampleRate, offset);
+    template <SampledSource Source>
+    struct SampledSourceWrapper : SampledSourceInterface {
+        std::pair<size_t, bool> render(float *output, size_t frameCount) override
+        {
+            auto [rendered, done] = mSource.render(output, frameCount);
             if (done)
                 delete this;
             return { rendered, done };
@@ -19,44 +20,43 @@ namespace Audio {
 
     struct MADGINE_AUDIO_EXPORT Channel {
 
+        Channel(size_t channels, size_t sampleRate);
         ~Channel();
 
-        bool addSource(SourceInterface *source);
+        size_t render(float *output, size_t frameCount);
+
+        bool addSource(SampledSourceInterface *source);
         bool addSource(Source auto &&source)
         {
-            return addSource(new SourceWrapper<decltype(source)> { std::forward<decltype(source)>(source) });
+            auto &&sampled = std::forward<decltype(source)>(source).sample(mChannels, mSampleRate);
+            return addSource(new SampledSourceWrapper<decltype(sampled)> { std::forward<decltype(sampled)>(sampled) });
         }
+
+        size_t channels() const;
+        size_t sampleRate() const;
 
         std::atomic<float> mVolume = 1.0f;
 
     protected:
-        friend struct ChannelPtr;
-        size_t render(float *output, size_t frameCount, size_t channels, size_t sampleRate);
+        size_t mChannels;
+        size_t mSampleRate;
 
     private:
         struct Queue {
 
-            bool push(SourceInterface *source);
-            SourceInterface *pop();
+            bool push(SampledSourceInterface *source);
+            SampledSourceInterface *pop();
 
-            std::array<std::atomic<SourceInterface *>, 16> mRingBuffer;
+            std::array<std::atomic<SampledSourceInterface *>, 16> mRingBuffer;
             std::atomic<uint32_t> mWriteIndex = 0;
             std::atomic<uint32_t> mReadIndex = 0;
         };
 
         Queue mNewSourceQueue;
-        struct SourceData {
-            SourceInterface *mSource;
-            size_t mOffset = 0;
-        };
-        std::vector<SourceData> mSources;
+        std::vector<SampledSourceInterface *> mSources;
     };
 
-    struct MADGINE_AUDIO_EXPORT ChannelPtr {
-        std::pair<size_t, bool> render(float *output, size_t frameCount, size_t channels, size_t sampleRate, size_t &offset);
-
-        std::shared_ptr<Channel> mPtr;
-    };
+    using ChannelPtr = std::shared_ptr<Channel>;
 
 }
 }

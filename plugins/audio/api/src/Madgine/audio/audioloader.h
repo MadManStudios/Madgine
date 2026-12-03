@@ -3,6 +3,7 @@
 #include "Madgine/resources/resourceloader.h"
 
 #include "audiobuffer.h"
+#include "util/sincresampler.h"
 
 namespace Engine {
 namespace Audio {
@@ -19,6 +20,8 @@ namespace Audio {
             };
         };
 
+        struct ResampledSource;
+
         struct MADGINE_AUDIO_EXPORT Handle : ResourceLoader::Handle {
 
             using ResourceLoader::Handle::Handle;
@@ -27,8 +30,23 @@ namespace Audio {
             {
             }
 
-            std::pair<size_t, bool> render(float *output, size_t frameCount, size_t channels, size_t sampleRate, size_t &offset);
+            ResampledSource sample(uint8_t channels, uint32_t sampleRate);
+        };
 
+        struct SampledSource {
+
+            std::pair<size_t, bool> render(float *output, size_t frameCount);
+
+            Handle mSource;
+            size_t mChannels;
+
+            size_t mOffset = 0;
+        };
+
+        struct MADGINE_AUDIO_EXPORT ResampledSource {
+            std::pair<size_t, bool> render(float *output, size_t frameCount);
+
+            SincResampler<SampledSource> mResampler;
         };
 
         AudioLoader();
@@ -38,4 +56,10 @@ namespace Audio {
     };
 
 }
+
+namespace Serialize {
+    template <>
+    struct Operations<Audio::AudioLoader::Handle> : Operations<Audio::AudioLoader::Base::Handle> { };
+}
+
 }
