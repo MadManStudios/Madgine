@@ -1,6 +1,7 @@
 #pragma once
 
 #include "Meta/reflect/helper/annotations.h"
+#include "Meta/serialize/helper/annotations.h"
 
 #include "Modules/uniquecomponent/uniquecomponentdefine.h"
 
@@ -9,7 +10,6 @@ namespace Scene {
     namespace Entity {
 
         struct EntityComponentListTag {
-
         };
 
         struct EntityComponentListAnnotation {
@@ -30,4 +30,4 @@ namespace Scene {
 }
 }
 
-DECLARE_NAMED_UNIQUE_COMPONENT(Engine::Scene::Entity, EntityComponent, EntityComponentBase, Engine::Scene::Entity::EntityComponentListAnnotation, Engine::Reflect::TypeAnnotation, Engine::Plugins::Constructor<>, Engine::Plugins::CopyConstructor, Engine::Plugins::Destructor<>, Engine::Plugins::Copying<>)
+DECLARE_NAMED_UNIQUE_COMPONENT(Engine::Scene::Entity, EntityComponent, EntityComponentBase, Engine::Scene::Entity::EntityComponentListAnnotation, Engine::Reflect::TypeAnnotation, Engine::Serialize::TypeAnnotation, Engine::Plugins::Constructor<>, Engine::Plugins::CopyConstructor, Engine::Plugins::Destructor<>, Engine::Plugins::Copying<>)

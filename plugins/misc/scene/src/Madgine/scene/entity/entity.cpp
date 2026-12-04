@@ -42,11 +42,11 @@ static void componentInit(std::array<Reflect::Accessor, 32> &accessors)
                 },
                 [](const Reflect::Accessor *self, Reflect::Value &ret, const Reflect::Value &entity, Reflect::ContextPtr context) -> Reflect::Result {
                     uint32_t index = Scene::Entity::EntityComponentRegistry::sComponentsByName().at(self->mName);
-                    return invoke_member(ret, dynamic_scope_cast(*Scene::Entity::EntityComponentRegistry::get(index).mType, [=](Scene::Entity::Entity &entity) { return entity.getComponent(index); }), context, entity);
+                    return invoke_member(ret, dynamic_scope_cast(*Scene::Entity::EntityComponentRegistry::get(index).Reflect::TypeAnnotation::mType, [=](Scene::Entity::Entity &entity) { return entity.getComponent(index); }), context, entity);
                 },
                 nullptr,
                 Reflect::ExtendedType {
-                    Reflect::ExtendedTypeIndex { Reflect::TypeEnum::ScopeValue }, Scene::Entity::EntityComponentRegistry::get(index).mType } };
+                    Reflect::ExtendedTypeIndex { Reflect::TypeEnum::ScopeValue }, Scene::Entity::EntityComponentRegistry::get(index).Reflect::TypeAnnotation::mType } };
             i++;
         }
 #if ENABLE_PLUGINS

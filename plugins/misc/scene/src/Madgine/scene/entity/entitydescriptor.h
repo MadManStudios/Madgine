@@ -1,6 +1,7 @@
 #pragma once
 
 #include "Meta/reflect/ptr.h"
+#include "Meta/serialize/hierarchy/serializableunit.h"
 
 #include "Modules/uniquecomponent/component_index.h"
 
@@ -27,6 +28,7 @@ namespace Scene {
             }
 
             ComponentEntry(const Reflect::Pointer<EntityComponentBase> &component);
+            explicit ComponentEntry(uint32_t type);
 
             ComponentEntry(const ComponentEntry &other);
             ComponentEntry(ComponentEntry &&) = default;
@@ -34,10 +36,29 @@ namespace Scene {
             ComponentEntry &operator=(const ComponentEntry &other);
             ComponentEntry &operator=(ComponentEntry &&) = default;
 
+            template <typename Context>
+            friend Serialize::StreamResult tag_invoke(const Serialize::apply_map_t &, ComponentEntry &e, Serialize::FormattedSerializeStream &in, bool success, Context &&context)
+            {
+                return {};
+            }
+
+            template <typename... Configs, typename Context>
+            friend void tag_invoke(Serialize::set_active_t<Configs...>, ComponentEntry &e, bool active, bool existenceChanged, Context &&)
+            {
+            }
+
             std::unique_ptr<EntityComponentBase, ComponentDeleter> mComponent;
+
+        private:
+            template <typename T, typename... Configs>
+            friend struct Serialize::Operations;
+            Serialize::StreamResult read(Serialize::FormattedSerializeStream &in);
+            void write(Serialize::FormattedSerializeStream &out) const;            
         };
 
         struct EntityDescriptor {
+            SERIALIZABLEUNIT(EntityDescriptor)
+
             template <std::derived_from<EntityComponentBase>... Components>
             EntityDescriptor(Components &&...components)
             {
@@ -51,10 +72,41 @@ namespace Scene {
 
             void apply(Entity &entity) const;
 
+        private:
+            Serialize::StreamResult readComponent(Serialize::FormattedSerializeStream &in, uint32_t &type);
+            const char *writeComponent(Serialize::FormattedSerializeStream &out, const ComponentEntry &p) const;
+            void clearComponents();
+
             std::vector<ComponentEntry> mComponents;
             Behavior::BehaviorList mBehaviors;
         };
 
     }
 }
+
+namespace Serialize {
+
+    template <typename... Configs>
+    struct Operations<Scene::Entity::ComponentEntry, Configs...> {
+
+        template <typename Context>
+        static StreamResult read(Serialize::FormattedSerializeStream &in, Scene::Entity::ComponentEntry &entry, const char *name, Context &&context)
+        {
+            return entry.read(in);
+        }
+
+        template <typename Context>
+        static void write(Serialize::FormattedSerializeStream &out, const Scene::Entity::ComponentEntry &entry, const char *name, Context &&context)
+        {
+            entry.write(out);
+        }
+
+        static StreamResult visitStream(FormattedSerializeStream &in, const char *name, const StreamVisitor &visitor)
+        {
+            throw 0;
+        }
+    };
+
+}
+
 }

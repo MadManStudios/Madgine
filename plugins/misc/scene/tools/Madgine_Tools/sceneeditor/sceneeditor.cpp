@@ -262,7 +262,7 @@ namespace Tools {
                 for (const Scene::Entity::EntityComponentHandle &component : entity->components()) {
 
                     const Traced<Reflect::ScopePtr> &componentPtr = entity.trace([](Scene::Entity::Entity &e, uint32_t type) {
-                        return Reflect::ScopePtr { e.getComponent(type), *Scene::Entity::EntityComponentRegistry::get(type).mType };
+                        return Reflect::ScopePtr { e.getComponent(type), *Scene::Entity::EntityComponentRegistry::get(type).Reflect::TypeAnnotation::mType };
                     },
                         component.mType);
 

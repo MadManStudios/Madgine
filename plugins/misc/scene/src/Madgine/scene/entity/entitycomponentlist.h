@@ -83,11 +83,6 @@ namespace Scene {
                 return &mData;
             }
 
-            Reflect::ScopePtr getTyped(EntityComponentBase &comp) override final
-            {
-                return static_cast<T *>(&comp);
-            }
-
             Serialize::SerializableDataPtr getSerialized(EntityComponentBase &comp) override final
             {
                 return static_cast<T *>(&comp);
@@ -96,11 +91,6 @@ namespace Scene {
             Serialize::SerializableDataConstPtr getSerialized(const EntityComponentBase &comp) const override final
             {
                 return static_cast<const T *>(&comp);
-            }
-
-            const Serialize::SerializeTable *serializeTable() const override final
-            {
-                return &::serializeTable<T>();
             }
 
             void init(EntityComponentBase &comp, Entity &entity) override final

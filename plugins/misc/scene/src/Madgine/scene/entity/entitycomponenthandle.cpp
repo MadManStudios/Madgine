@@ -17,14 +17,12 @@ namespace Scene {
 
         void entityComponentHelperWrite(Serialize::FormattedSerializeStream &out, const EntityComponentHandle &index, const char *name, Serialize::ContextPtr context)
         {
-            const SceneContainer *container = context_get<const SceneContainer>(context);
-            container->sceneMgr().entityComponentList(index.mType).writeState(index.mComponent, out, name, context);
+            Serialize::SerializableDataConstPtr { &index.mComponent, EntityComponentRegistry::get(index.mType).Serialize::TypeAnnotation::mType }.writeState(out, name, false, context);
         }
 
         Serialize::StreamResult entityComponentHelperRead(Serialize::FormattedSerializeStream &in, const EntityComponentHandle &index, const char *name, Serialize::ContextPtr context)
         {
-            SceneContainer *container = context_get<SceneContainer>(context);
-            return container->sceneMgr().entityComponentList(index.mType).readState(index.mComponent, in, name, context);
+            return Serialize::SerializableDataPtr { &index.mComponent, EntityComponentRegistry::get(index.mType).Serialize::TypeAnnotation::mType }.readState(in, name, false, context);
         }
 
         Serialize::StreamResult entityComponentHelperApplyMap(Serialize::FormattedSerializeStream &in, EntityComponentHandle &index, bool success, Serialize::ContextPtr context)
@@ -52,7 +50,7 @@ namespace Scene {
 
         Reflect::ScopePtr EntityComponentHandle::getTyped() const
         {
-            return { &mComponent, *EntityComponentRegistry::get(mType).mType };
+            return { &mComponent, *EntityComponentRegistry::get(mType).Reflect::TypeAnnotation::mType };
         }
 
     }

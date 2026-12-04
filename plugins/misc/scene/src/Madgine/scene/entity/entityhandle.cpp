@@ -85,7 +85,7 @@ static constexpr Serializer sComponentSynchronizer {
                 write(stream, Engine::Scene::Entity::EntityComponentRegistry::sComponentName(payload.mComponentIndex), "name");
             }
 
-            const SerializeTable *type = entity.sceneMgr().entityComponentList(payload.mComponentIndex).serializeTable();
+            const SerializeTable *type = Engine::Scene::Entity::EntityComponentRegistry::get(payload.mComponentIndex).Engine::Serialize::TypeAnnotation::mType;
             uint16_t index = type->getIndex(payload.mOffset);
             type->writeAction(payload.mComponent, index, outStreams, payload.mData);
         });
