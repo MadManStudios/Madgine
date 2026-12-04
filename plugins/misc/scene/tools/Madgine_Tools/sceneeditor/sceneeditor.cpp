@@ -55,7 +55,7 @@ namespace Tools {
     {
         renderToolBar();
 
-        auto guard = sceneMgr().mutex().lock(AccessMode::WRITE);
+        auto guard = sceneMgr().mutex().lock(AccessMode::READ);
         mEntityCache.update();
         renderHierarchy(history);
         Behavior::BehaviorHandle behaviorToAdd = renderDetails(history);
@@ -232,8 +232,7 @@ namespace Tools {
 
         TracedRoot<Scene::Entity::EntityPtr> entityPtr { history, e };
 
-        Execution::access_binding(entityPtr, [&](const Traced<Scene::Entity::Entity &> &_entity) {            
-
+        Execution::access_binding(entityPtr, [&](const Traced<Scene::Entity::Entity &> &_entity) {
             TracedContext<Scene::Entity::Entity &> entity = _entity;
 
             if (ImGui::BeginPopupCompoundContextWindow()) {
@@ -241,10 +240,11 @@ namespace Tools {
                     for (auto [name, index] : Scene::Entity::EntityComponentRegistry::sComponentsByName()) {
                         if (!entity->hasComponent(name)) {
                             if (ImGui::MenuItem(name.data())) {
-                                entity->addComponent(index);
-                                if (name == "Transform") {
-                                    entity->getComponent<Scene::Entity::Transform>()->mPosition = { 0, 0, 0 };
-                                }
+                                sceneMgr().lifetime().attach(sceneMgr().mutex().locked(AccessMode::WRITE, [index, e]() {
+                                    Execution::access_binding(e, [&](Scene::Entity::Entity &entity) {
+                                        entity.addComponent(index);
+                                    });
+                                }));
                             }
                         }
                     }
@@ -278,13 +278,14 @@ namespace Tools {
 
                     if (ImGui::BeginPopupCompoundContextItem()) {
                         if (ImGui::MenuItem((IMGUI_ICON_X " Delete " + std::string { component.name() }).c_str())) {
-                            componentToRemove = component.mType;
+                            sceneMgr().lifetime().attach(sceneMgr().mutex().locked(AccessMode::WRITE, [type { component.mType }, e]() {
+                                Execution::access_binding(e, [&](Scene::Entity::Entity &entity) {
+                                    entity.removeComponent(type);
+                                });
+                            }));
                         }
                         ImGui::EndPopup();
                     }
-                }
-                if (componentToRemove) {
-                    entity->removeComponent(componentToRemove);
                 }
             }
 
