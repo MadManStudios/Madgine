@@ -162,7 +162,9 @@ namespace Tools {
     {
         ImGui::SetWindowFocus("Scene##Scene");
         getTool<LifetimeControl>().start();
-        mSceneMgr->container("Current").copy(container);
+        mSceneMgr->lifetime().attach(mSceneMgr->mutex().locked(AccessMode::WRITE, [this, &container]() {
+            mSceneMgr->container("Current").copy(container);
+        }));        
     }
 
     Scene::SceneManager &SceneTool::sceneMgr()

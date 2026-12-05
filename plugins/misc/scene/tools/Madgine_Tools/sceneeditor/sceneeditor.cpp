@@ -55,7 +55,7 @@ namespace Tools {
     {
         renderToolBar();
 
-        auto guard = sceneMgr().mutex().lock(AccessMode::READ);
+        auto guard = sceneMgr().mutex().lockRead();
         mEntityCache.update();
         renderHierarchy(history);
         Behavior::BehaviorHandle behaviorToAdd = renderDetails(history);

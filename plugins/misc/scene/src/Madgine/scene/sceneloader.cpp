@@ -25,7 +25,9 @@ namespace Scene {
         Serialize::SerializeManager serializeMgr { "SceneLoader" };
         Serialize::FormattedSerializeStream stream { Serialize::Formats::xml(), serializeMgr.wrapStream(res->readAsStream(), true) };
 
-        Serialize::StreamResult result = Serialize::readState(stream, container, "Container");
+        Serialize::StreamResult result = (co_await container.mutex().locked(AccessMode::WRITE, [&]() {
+            return Serialize::readState(stream, container, "Container");
+        })).value();
         if (result.mState != Serialize::StreamState::OK) {
             LOG_ERROR(result);
             co_return false;

@@ -24,13 +24,7 @@ METATABLE_BEGIN(Engine::Scene::SceneContainer)
     READONLY_PROPERTY(entities, entities)
 METATABLE_END(Engine::Scene::SceneContainer)
 
-static Engine::Threading::DataMutex::Lock static_lock(Engine::Serialize::ContextPtr context)
-{
-    return context_get<Engine::Scene::SceneContainer>(context)->mutex().lock(Engine::AccessMode::WRITE);
-}
-
-SERIALIZETABLE_BEGIN(Engine::Scene::SceneContainer,
-    Engine::Serialize::CallableGuard<&static_lock>)
+SERIALIZETABLE_BEGIN(Engine::Scene::SceneContainer)
     FIELD(mEntities,
         Serialize::ParentCreator<&Engine::Scene::SceneContainer::readEntity, &Engine::Scene::SceneContainer::writeEntity>,
         Serialize::RequestPolicy::no_requests)

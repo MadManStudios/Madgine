@@ -12,11 +12,11 @@ namespace Threading {
         struct LockState {
             LockState(DataMutex &mutex, AccessMode mode)
                 : mMutex(mutex)
-                , mMode(mode)
+                , mMode(mode)                
             {
             }
 
-            virtual bool onLockAcquired(bool mayWrite) = 0;
+            virtual void onLockAcquired() = 0;
             virtual void complete() = 0;
             void cancel()
             {
@@ -24,23 +24,16 @@ namespace Threading {
             }
 
             DataMutex &mMutex;
-            AccessMode mMode;
+            AccessMode mMode;            
 
             std::atomic<LockState *> mNext = nullptr;
         };
 
-        struct MODULES_EXPORT Lock : private LockState {
-            Lock(DataMutex &mutex, AccessMode mode);
+        struct MODULES_EXPORT Lock {
+            Lock(DataMutex &mutex);
             ~Lock();
 
-        protected:
-            bool onLockAcquired(bool mayWrite) override;
-            void complete() override;
-
-        private:
-            std::mutex mCvMutex;
-            std::condition_variable mCv;
-            bool mWasTriggered = false;
+            DataMutex &mMutex;
         };
 
         template <typename Rec, typename F>
@@ -55,7 +48,7 @@ namespace Threading {
 
             void start()
             {
-                if (mMutex.lockImpl(this, false)) {
+                if (mMutex.lockImpl(this)) {
                     mMutex.run(this, false);
                 }
             }
@@ -66,19 +59,13 @@ namespace Threading {
                     this->set_done();
             }
 
-            bool onLockAcquired(bool mayWrite) override
+            void onLockAcquired() override
             {
-                if (mMode == AccessMode::WRITE && !mayWrite) {
-                    mMutex.queue(this);
-                    return false;
-                }
-
                 if constexpr (std::same_as<std::invoke_result_t<F>, void>) {
                     mF();
                 } else {
                     construct(mResult, mF());
-                }
-                return true;
+                }                
             }
 
             void complete() override
@@ -126,7 +113,7 @@ namespace Threading {
 
         const std::string &name() const;
 
-        Lock lock(AccessMode mode);
+        Lock lockRead();
 
         template <typename F>
         auto locked(AccessMode mode, F &&f)
@@ -134,18 +121,20 @@ namespace Threading {
             return sender<F> { *this, mode, std::forward<F>(f) };
         }
 
+        bool isWriteLockedByThisThread() const;
+
     protected:
-        bool lockImpl(LockState *state, bool mayWrite);
+        bool lockImpl(LockState *state);
         LockState *unlockImpl(LockState *state);
 
         bool lockRead(LockState *state);
-        bool lockWrite(LockState *state, bool mayWrite);
+        bool lockWrite(LockState *state);
         LockState *unlockRead();
         LockState *unlockWrite();
 
         void run(LockState *state, bool onThread);
         bool cancel(LockState *state);
-        void queue(LockState *state);
+        void queue();
 
     private:
         std::shared_mutex mMutex;
@@ -155,6 +144,8 @@ namespace Threading {
 
         Execution::ConnectionQueue<LockState> mReadQueue;
         Execution::ConnectionQueue<LockState> mWriteQueue;
+
+        std::atomic<std::thread::id> mWriteLockThread;
     };
 
 }
