@@ -320,11 +320,13 @@ Public Member Functions</h2></td></tr>
 <tr class="separator:ad1ac3b41b34503d96b936ff598033d3b"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ae14d878ba5487f7b2bb2840ba6837c34"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="struct_engine_1_1_threading_1_1_data_mutex.html#ae14d878ba5487f7b2bb2840ba6837c34">~DataMutex</a> ()</td></tr>
 <tr class="separator:ae14d878ba5487f7b2bb2840ba6837c34"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a35f3089383bbd247cca6b573fc894c4b"><td class="memItemLeft" align="right" valign="top"><a class="el" href="struct_engine_1_1_threading_1_1_data_mutex_1_1_lock.html">Lock</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="struct_engine_1_1_threading_1_1_data_mutex.html#a35f3089383bbd247cca6b573fc894c4b">lock</a> (<a class="el" href="namespace_engine.html#a37c5cc550995f4f14badf14d520dbad8">AccessMode</a> mode)</td></tr>
-<tr class="separator:a35f3089383bbd247cca6b573fc894c4b"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ac6de9555acb883e8d2afd065403c01cd"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="struct_engine_1_1_threading_1_1_data_mutex.html#ac6de9555acb883e8d2afd065403c01cd">isWriteLockedByThisThread</a> () const</td></tr>
+<tr class="separator:ac6de9555acb883e8d2afd065403c01cd"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:abb6194f50bc206bdf4f0548f57d19aff"><td class="memTemplParams" colspan="2">template&lt;typename F &gt; </td></tr>
 <tr class="memitem:abb6194f50bc206bdf4f0548f57d19aff"><td class="memTemplItemLeft" align="right" valign="top">auto&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="struct_engine_1_1_threading_1_1_data_mutex.html#abb6194f50bc206bdf4f0548f57d19aff">locked</a> (<a class="el" href="namespace_engine.html#a37c5cc550995f4f14badf14d520dbad8">AccessMode</a> mode, F &amp;&amp;f)</td></tr>
 <tr class="separator:abb6194f50bc206bdf4f0548f57d19aff"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a0f7b1b2dccf362d4cb57586a9f89a5c3"><td class="memItemLeft" align="right" valign="top"><a class="el" href="struct_engine_1_1_threading_1_1_data_mutex_1_1_lock.html">Lock</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="struct_engine_1_1_threading_1_1_data_mutex.html#a0f7b1b2dccf362d4cb57586a9f89a5c3">lockRead</a> ()</td></tr>
+<tr class="separator:a0f7b1b2dccf362d4cb57586a9f89a5c3"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:acdd80474e349cd1b53380bd4b5f95eea"><td class="memItemLeft" align="right" valign="top">const std::string &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="struct_engine_1_1_threading_1_1_data_mutex.html#acdd80474e349cd1b53380bd4b5f95eea">name</a> () const</td></tr>
 <tr class="separator:acdd80474e349cd1b53380bd4b5f95eea"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
@@ -332,14 +334,14 @@ Public Member Functions</h2></td></tr>
 Protected Member Functions</h2></td></tr>
 <tr class="memitem:af2bac76ff7483a95f4539b5c973c4093"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="struct_engine_1_1_threading_1_1_data_mutex.html#af2bac76ff7483a95f4539b5c973c4093">cancel</a> (<a class="el" href="struct_engine_1_1_threading_1_1_data_mutex_1_1_lock_state.html">LockState</a> *<a class="el" href="struct_engine_1_1_threading_1_1_data_mutex_1_1state.html">state</a>)</td></tr>
 <tr class="separator:af2bac76ff7483a95f4539b5c973c4093"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a0ff89684d3a71b9cc1225aa9a82e05c5"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="struct_engine_1_1_threading_1_1_data_mutex.html#a0ff89684d3a71b9cc1225aa9a82e05c5">lockImpl</a> (<a class="el" href="struct_engine_1_1_threading_1_1_data_mutex_1_1_lock_state.html">LockState</a> *<a class="el" href="struct_engine_1_1_threading_1_1_data_mutex_1_1state.html">state</a>, bool mayWrite)</td></tr>
-<tr class="separator:a0ff89684d3a71b9cc1225aa9a82e05c5"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a88ab3b772a5003e18bd47ba760aeaa00"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="struct_engine_1_1_threading_1_1_data_mutex.html#a88ab3b772a5003e18bd47ba760aeaa00">lockImpl</a> (<a class="el" href="struct_engine_1_1_threading_1_1_data_mutex_1_1_lock_state.html">LockState</a> *<a class="el" href="struct_engine_1_1_threading_1_1_data_mutex_1_1state.html">state</a>)</td></tr>
+<tr class="separator:a88ab3b772a5003e18bd47ba760aeaa00"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a9c3de6617fec421b7975fd09fd0e325c"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="struct_engine_1_1_threading_1_1_data_mutex.html#a9c3de6617fec421b7975fd09fd0e325c">lockRead</a> (<a class="el" href="struct_engine_1_1_threading_1_1_data_mutex_1_1_lock_state.html">LockState</a> *<a class="el" href="struct_engine_1_1_threading_1_1_data_mutex_1_1state.html">state</a>)</td></tr>
 <tr class="separator:a9c3de6617fec421b7975fd09fd0e325c"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a7c7c14218ba557ed3894c164fd6ce6aa"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="struct_engine_1_1_threading_1_1_data_mutex.html#a7c7c14218ba557ed3894c164fd6ce6aa">lockWrite</a> (<a class="el" href="struct_engine_1_1_threading_1_1_data_mutex_1_1_lock_state.html">LockState</a> *<a class="el" href="struct_engine_1_1_threading_1_1_data_mutex_1_1state.html">state</a>, bool mayWrite)</td></tr>
-<tr class="separator:a7c7c14218ba557ed3894c164fd6ce6aa"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:aa11f274eccafb57338603ef400c52e7b"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classvoid.html">void</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="struct_engine_1_1_threading_1_1_data_mutex.html#aa11f274eccafb57338603ef400c52e7b">queue</a> (<a class="el" href="struct_engine_1_1_threading_1_1_data_mutex_1_1_lock_state.html">LockState</a> *<a class="el" href="struct_engine_1_1_threading_1_1_data_mutex_1_1state.html">state</a>)</td></tr>
-<tr class="separator:aa11f274eccafb57338603ef400c52e7b"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a06434c30f824d03c6c8534f5bdff6763"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="struct_engine_1_1_threading_1_1_data_mutex.html#a06434c30f824d03c6c8534f5bdff6763">lockWrite</a> (<a class="el" href="struct_engine_1_1_threading_1_1_data_mutex_1_1_lock_state.html">LockState</a> *<a class="el" href="struct_engine_1_1_threading_1_1_data_mutex_1_1state.html">state</a>)</td></tr>
+<tr class="separator:a06434c30f824d03c6c8534f5bdff6763"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ae9e5ec5fd551353c0bf4f43bd36c6343"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classvoid.html">void</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="struct_engine_1_1_threading_1_1_data_mutex.html#ae9e5ec5fd551353c0bf4f43bd36c6343">queue</a> ()</td></tr>
+<tr class="separator:ae9e5ec5fd551353c0bf4f43bd36c6343"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a69b77d6c5a9cbbd0166540a58d99d704"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classvoid.html">void</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="struct_engine_1_1_threading_1_1_data_mutex.html#a69b77d6c5a9cbbd0166540a58d99d704">run</a> (<a class="el" href="struct_engine_1_1_threading_1_1_data_mutex_1_1_lock_state.html">LockState</a> *<a class="el" href="struct_engine_1_1_threading_1_1_data_mutex_1_1state.html">state</a>, bool onThread)</td></tr>
 <tr class="separator:a69b77d6c5a9cbbd0166540a58d99d704"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a93d131ef33bd8be94875b83c058ec542"><td class="memItemLeft" align="right" valign="top"><a class="el" href="struct_engine_1_1_threading_1_1_data_mutex_1_1_lock_state.html">LockState</a> *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="struct_engine_1_1_threading_1_1_data_mutex.html#a93d131ef33bd8be94875b83c058ec542">unlockImpl</a> (<a class="el" href="struct_engine_1_1_threading_1_1_data_mutex_1_1_lock_state.html">LockState</a> *<a class="el" href="struct_engine_1_1_threading_1_1_data_mutex_1_1state.html">state</a>)</td></tr>
@@ -413,17 +415,16 @@ Protected Member Functions</h2></td></tr>
 
 </div>
 </div>
-<a id="a35f3089383bbd247cca6b573fc894c4b" name="a35f3089383bbd247cca6b573fc894c4b"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a35f3089383bbd247cca6b573fc894c4b">&#9670;&#160;</a></span>lock()</h2>
+<a id="a0f7b1b2dccf362d4cb57586a9f89a5c3" name="a0f7b1b2dccf362d4cb57586a9f89a5c3"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0f7b1b2dccf362d4cb57586a9f89a5c3">&#9670;&#160;</a></span>lockRead() <span class="overload">[1/2]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname"><a class="el" href="struct_engine_1_1_threading_1_1_data_mutex_1_1_lock.html">DataMutex::Lock</a> Engine::Threading::DataMutex::lock </td>
+          <td class="memname"><a class="el" href="struct_engine_1_1_threading_1_1_data_mutex_1_1_lock.html">DataMutex::Lock</a> Engine::Threading::DataMutex::lockRead </td>
           <td>(</td>
-          <td class="paramtype"><a class="el" href="namespace_engine.html#a37c5cc550995f4f14badf14d520dbad8">AccessMode</a>&#160;</td>
-          <td class="paramname"><em>mode</em></td><td>)</td>
+          <td class="paramname"></td><td>)</td>
           <td></td>
         </tr>
       </table>
@@ -469,8 +470,25 @@ template&lt;typename F &gt; </div>
 
 </div>
 </div>
-<a id="a0ff89684d3a71b9cc1225aa9a82e05c5" name="a0ff89684d3a71b9cc1225aa9a82e05c5"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a0ff89684d3a71b9cc1225aa9a82e05c5">&#9670;&#160;</a></span>lockImpl()</h2>
+<a id="ac6de9555acb883e8d2afd065403c01cd" name="ac6de9555acb883e8d2afd065403c01cd"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac6de9555acb883e8d2afd065403c01cd">&#9670;&#160;</a></span>isWriteLockedByThisThread()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool Engine::Threading::DataMutex::isWriteLockedByThisThread </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a88ab3b772a5003e18bd47ba760aeaa00" name="a88ab3b772a5003e18bd47ba760aeaa00"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a88ab3b772a5003e18bd47ba760aeaa00">&#9670;&#160;</a></span>lockImpl()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -482,18 +500,8 @@ template&lt;typename F &gt; </div>
           <td class="memname">bool Engine::Threading::DataMutex::lockImpl </td>
           <td>(</td>
           <td class="paramtype"><a class="el" href="struct_engine_1_1_threading_1_1_data_mutex_1_1_lock_state.html">LockState</a> *&#160;</td>
-          <td class="paramname"><em>state</em>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
+          <td class="paramname"><em>state</em></td><td>)</td>
           <td></td>
-          <td class="paramtype">bool&#160;</td>
-          <td class="paramname"><em>mayWrite</em>&#160;</td>
-        </tr>
-        <tr>
-          <td></td>
-          <td>)</td>
-          <td></td><td></td>
         </tr>
       </table>
   </td>
@@ -532,7 +540,7 @@ template&lt;typename F &gt; </div>
 </div>
 </div>
 <a id="a9c3de6617fec421b7975fd09fd0e325c" name="a9c3de6617fec421b7975fd09fd0e325c"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a9c3de6617fec421b7975fd09fd0e325c">&#9670;&#160;</a></span>lockRead()</h2>
+<h2 class="memtitle"><span class="permalink"><a href="#a9c3de6617fec421b7975fd09fd0e325c">&#9670;&#160;</a></span>lockRead() <span class="overload">[2/2]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -557,8 +565,8 @@ template&lt;typename F &gt; </div>
 
 </div>
 </div>
-<a id="a7c7c14218ba557ed3894c164fd6ce6aa" name="a7c7c14218ba557ed3894c164fd6ce6aa"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a7c7c14218ba557ed3894c164fd6ce6aa">&#9670;&#160;</a></span>lockWrite()</h2>
+<a id="a06434c30f824d03c6c8534f5bdff6763" name="a06434c30f824d03c6c8534f5bdff6763"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a06434c30f824d03c6c8534f5bdff6763">&#9670;&#160;</a></span>lockWrite()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -570,18 +578,8 @@ template&lt;typename F &gt; </div>
           <td class="memname">bool Engine::Threading::DataMutex::lockWrite </td>
           <td>(</td>
           <td class="paramtype"><a class="el" href="struct_engine_1_1_threading_1_1_data_mutex_1_1_lock_state.html">LockState</a> *&#160;</td>
-          <td class="paramname"><em>state</em>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
+          <td class="paramname"><em>state</em></td><td>)</td>
           <td></td>
-          <td class="paramtype">bool&#160;</td>
-          <td class="paramname"><em>mayWrite</em>&#160;</td>
-        </tr>
-        <tr>
-          <td></td>
-          <td>)</td>
-          <td></td><td></td>
         </tr>
       </table>
   </td>
@@ -705,8 +703,8 @@ template&lt;typename F &gt; </div>
 
 </div>
 </div>
-<a id="aa11f274eccafb57338603ef400c52e7b" name="aa11f274eccafb57338603ef400c52e7b"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#aa11f274eccafb57338603ef400c52e7b">&#9670;&#160;</a></span>queue()</h2>
+<a id="ae9e5ec5fd551353c0bf4f43bd36c6343" name="ae9e5ec5fd551353c0bf4f43bd36c6343"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae9e5ec5fd551353c0bf4f43bd36c6343">&#9670;&#160;</a></span>queue()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -717,8 +715,7 @@ template&lt;typename F &gt; </div>
         <tr>
           <td class="memname"><a class="el" href="classvoid.html">void</a> Engine::Threading::DataMutex::queue </td>
           <td>(</td>
-          <td class="paramtype"><a class="el" href="struct_engine_1_1_threading_1_1_data_mutex_1_1_lock_state.html">LockState</a> *&#160;</td>
-          <td class="paramname"><em>state</em></td><td>)</td>
+          <td class="paramname"></td><td>)</td>
           <td></td>
         </tr>
       </table>
@@ -738,7 +735,7 @@ template&lt;typename F &gt; </div>
 </div><!-- contents -->
 <!-- start footer part -->
 <hr class="footer"/><address class="footer"><small>
-Generated on Thu Dec 3 2026 20:21:15 for Madgine - Doxygen Documentation by&#160;<a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.5
+Generated on Sat Dec 5 2026 13:58:11 for Madgine - Doxygen Documentation by&#160;<a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.5
 </small></address>
 </body>
 </html>

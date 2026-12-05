@@ -295,6 +295,7 @@ $(function() {
   <div class="summary">
 <a href="#pub-methods">Public Member Functions</a> &#124;
 <a href="#pub-attribs">Public Attributes</a> &#124;
+<a href="#friends">Friends</a> &#124;
 <a href="struct_engine_1_1_scene_1_1_entity_1_1_component_entry-members.html">List of all members</a>  </div>
   <div class="headertitle"><div class="title">Engine::Scene::Entity::ComponentEntry Struct Reference</div></div>
 </div><!--header-->
@@ -314,6 +315,8 @@ requires std::derived_from&lt;ComponentType, <a class="el" href="struct_engine_1
 <tr class="separator:ad825c2e442ec1a3647f5350fc5260e6c"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a3b91591509d2c09b3defc9f9067252c0"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="struct_engine_1_1_scene_1_1_entity_1_1_component_entry.html#a3b91591509d2c09b3defc9f9067252c0">ComponentEntry</a> (const <a class="el" href="struct_engine_1_1_reflect_1_1_pointer.html">Reflect::Pointer</a>&lt; <a class="el" href="struct_engine_1_1_scene_1_1_entity_1_1_entity_component_base.html">EntityComponentBase</a> &gt; &amp;component)</td></tr>
 <tr class="separator:a3b91591509d2c09b3defc9f9067252c0"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a6dcecd0ba66acc71df9ca5ae494a6656"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="struct_engine_1_1_scene_1_1_entity_1_1_component_entry.html#a6dcecd0ba66acc71df9ca5ae494a6656">ComponentEntry</a> (uint32_t type)</td></tr>
+<tr class="separator:a6dcecd0ba66acc71df9ca5ae494a6656"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a784097fd32b1f365ab182b4309babbde"><td class="memItemLeft" align="right" valign="top"><a class="el" href="struct_engine_1_1_scene_1_1_entity_1_1_component_entry.html">ComponentEntry</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="struct_engine_1_1_scene_1_1_entity_1_1_component_entry.html#a784097fd32b1f365ab182b4309babbde">operator=</a> (<a class="el" href="struct_engine_1_1_scene_1_1_entity_1_1_component_entry.html">ComponentEntry</a> &amp;&amp;)=default</td></tr>
 <tr class="separator:a784097fd32b1f365ab182b4309babbde"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a2c6c898e36185c17d89b3e63ba4f4829"><td class="memItemLeft" align="right" valign="top"><a class="el" href="struct_engine_1_1_scene_1_1_entity_1_1_component_entry.html">ComponentEntry</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="struct_engine_1_1_scene_1_1_entity_1_1_component_entry.html#a2c6c898e36185c17d89b3e63ba4f4829">operator=</a> (const <a class="el" href="struct_engine_1_1_scene_1_1_entity_1_1_component_entry.html">ComponentEntry</a> &amp;other)</td></tr>
@@ -323,10 +326,22 @@ requires std::derived_from&lt;ComponentType, <a class="el" href="struct_engine_1
 Public Attributes</h2></td></tr>
 <tr class="memitem:acc630844224bf766a4061ff5a0188056"><td class="memItemLeft" align="right" valign="top">std::unique_ptr&lt; <a class="el" href="struct_engine_1_1_scene_1_1_entity_1_1_entity_component_base.html">EntityComponentBase</a>, <a class="el" href="struct_engine_1_1_scene_1_1_entity_1_1_component_deleter.html">ComponentDeleter</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="struct_engine_1_1_scene_1_1_entity_1_1_component_entry.html#acc630844224bf766a4061ff5a0188056">mComponent</a></td></tr>
 <tr class="separator:acc630844224bf766a4061ff5a0188056"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="friends" name="friends"></a>
+Friends</h2></td></tr>
+<tr class="memitem:a47f72a6ee05e849e5e1ba4b3bb237f58"><td class="memTemplParams" colspan="2">template&lt;typename T , typename... Configs&gt; </td></tr>
+<tr class="memitem:a47f72a6ee05e849e5e1ba4b3bb237f58"><td class="memTemplItemLeft" align="right" valign="top">struct&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="struct_engine_1_1_scene_1_1_entity_1_1_component_entry.html#a47f72a6ee05e849e5e1ba4b3bb237f58">Serialize::Operations</a></td></tr>
+<tr class="separator:a47f72a6ee05e849e5e1ba4b3bb237f58"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a89b92fa26f743548b408a7626e6c2efe"><td class="memTemplParams" colspan="2">template&lt;typename Context &gt; </td></tr>
+<tr class="memitem:a89b92fa26f743548b408a7626e6c2efe"><td class="memTemplItemLeft" align="right" valign="top"><a class="el" href="struct_engine_1_1_serialize_1_1_stream_result.html">Serialize::StreamResult</a>&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="struct_engine_1_1_scene_1_1_entity_1_1_component_entry.html#a89b92fa26f743548b408a7626e6c2efe">tag_invoke</a> (const <a class="el" href="struct_engine_1_1_serialize_1_1apply__map__t.html">Serialize::apply_map_t</a> &amp;, <a class="el" href="struct_engine_1_1_scene_1_1_entity_1_1_component_entry.html">ComponentEntry</a> &amp;e, <a class="el" href="struct_engine_1_1_serialize_1_1_formatted_serialize_stream.html">Serialize::FormattedSerializeStream</a> &amp;in, bool success, Context &amp;&amp;context)</td></tr>
+<tr class="separator:a89b92fa26f743548b408a7626e6c2efe"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a609031a58edbc0bd1901c0721e661600"><td class="memTemplParams" colspan="2">template&lt;typename... Configs, typename Context &gt; </td></tr>
+<tr class="memitem:a609031a58edbc0bd1901c0721e661600"><td class="memTemplItemLeft" align="right" valign="top"><a class="el" href="classvoid.html">void</a>&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="struct_engine_1_1_scene_1_1_entity_1_1_component_entry.html#a609031a58edbc0bd1901c0721e661600">tag_invoke</a> (<a class="el" href="struct_engine_1_1_serialize_1_1set__active__t.html">Serialize::set_active_t</a>&lt; Configs... &gt;, <a class="el" href="struct_engine_1_1_scene_1_1_entity_1_1_component_entry.html">ComponentEntry</a> &amp;e, bool active, bool existenceChanged, Context &amp;&amp;)</td></tr>
+<tr class="separator:a609031a58edbc0bd1901c0721e661600"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
 <h2 class="groupheader">Constructor &amp; Destructor Documentation</h2>
 <a id="a203cc30ffc4fd9e4711b4de357a818ec" name="a203cc30ffc4fd9e4711b4de357a818ec"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a203cc30ffc4fd9e4711b4de357a818ec">&#9670;&#160;</a></span>ComponentEntry() <span class="overload">[1/4]</span></h2>
+<h2 class="memtitle"><span class="permalink"><a href="#a203cc30ffc4fd9e4711b4de357a818ec">&#9670;&#160;</a></span>ComponentEntry() <span class="overload">[1/5]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -355,7 +370,7 @@ requires std::derived_from&lt;ComponentType, <a class="el" href="struct_engine_1
 </div>
 </div>
 <a id="a3b91591509d2c09b3defc9f9067252c0" name="a3b91591509d2c09b3defc9f9067252c0"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a3b91591509d2c09b3defc9f9067252c0">&#9670;&#160;</a></span>ComponentEntry() <span class="overload">[2/4]</span></h2>
+<h2 class="memtitle"><span class="permalink"><a href="#a3b91591509d2c09b3defc9f9067252c0">&#9670;&#160;</a></span>ComponentEntry() <span class="overload">[2/5]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -372,8 +387,34 @@ requires std::derived_from&lt;ComponentType, <a class="el" href="struct_engine_1
 
 </div>
 </div>
+<a id="a6dcecd0ba66acc71df9ca5ae494a6656" name="a6dcecd0ba66acc71df9ca5ae494a6656"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6dcecd0ba66acc71df9ca5ae494a6656">&#9670;&#160;</a></span>ComponentEntry() <span class="overload">[3/5]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">Engine::Scene::Entity::ComponentEntry::ComponentEntry </td>
+          <td>(</td>
+          <td class="paramtype">uint32_t&#160;</td>
+          <td class="paramname"><em>type</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">explicit</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
 <a id="ad825c2e442ec1a3647f5350fc5260e6c" name="ad825c2e442ec1a3647f5350fc5260e6c"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ad825c2e442ec1a3647f5350fc5260e6c">&#9670;&#160;</a></span>ComponentEntry() <span class="overload">[3/4]</span></h2>
+<h2 class="memtitle"><span class="permalink"><a href="#ad825c2e442ec1a3647f5350fc5260e6c">&#9670;&#160;</a></span>ComponentEntry() <span class="overload">[4/5]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -391,7 +432,7 @@ requires std::derived_from&lt;ComponentType, <a class="el" href="struct_engine_1
 </div>
 </div>
 <a id="a91df4d1aac141dd26aa4d0b84621b059" name="a91df4d1aac141dd26aa4d0b84621b059"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a91df4d1aac141dd26aa4d0b84621b059">&#9670;&#160;</a></span>ComponentEntry() <span class="overload">[4/4]</span></h2>
+<h2 class="memtitle"><span class="permalink"><a href="#a91df4d1aac141dd26aa4d0b84621b059">&#9670;&#160;</a></span>ComponentEntry() <span class="overload">[5/5]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -461,6 +502,143 @@ requires std::derived_from&lt;ComponentType, <a class="el" href="struct_engine_1
 
 </div>
 </div>
+<h2 class="groupheader">Friends And Related Function Documentation</h2>
+<a id="a47f72a6ee05e849e5e1ba4b3bb237f58" name="a47f72a6ee05e849e5e1ba4b3bb237f58"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a47f72a6ee05e849e5e1ba4b3bb237f58">&#9670;&#160;</a></span>Serialize::Operations</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T , typename... Configs&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">friend struct <a class="el" href="struct_engine_1_1_serialize_1_1_operations.html">Serialize::Operations</a></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">friend</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a89b92fa26f743548b408a7626e6c2efe" name="a89b92fa26f743548b408a7626e6c2efe"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a89b92fa26f743548b408a7626e6c2efe">&#9670;&#160;</a></span>tag_invoke <span class="overload">[1/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename Context &gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="struct_engine_1_1_serialize_1_1_stream_result.html">Serialize::StreamResult</a> tag_invoke </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="struct_engine_1_1_serialize_1_1apply__map__t.html">Serialize::apply_map_t</a> &amp;&#160;</td>
+          <td class="paramname">, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="struct_engine_1_1_scene_1_1_entity_1_1_component_entry.html">ComponentEntry</a> &amp;&#160;</td>
+          <td class="paramname"><em>e</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="struct_engine_1_1_serialize_1_1_formatted_serialize_stream.html">Serialize::FormattedSerializeStream</a> &amp;&#160;</td>
+          <td class="paramname"><em>in</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">bool&#160;</td>
+          <td class="paramname"><em>success</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">Context &amp;&amp;&#160;</td>
+          <td class="paramname"><em>context</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">friend</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a609031a58edbc0bd1901c0721e661600" name="a609031a58edbc0bd1901c0721e661600"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a609031a58edbc0bd1901c0721e661600">&#9670;&#160;</a></span>tag_invoke <span class="overload">[2/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename... Configs, typename Context &gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classvoid.html">void</a> tag_invoke </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="struct_engine_1_1_serialize_1_1set__active__t.html">Serialize::set_active_t</a>&lt; Configs... &gt;&#160;</td>
+          <td class="paramname">, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="struct_engine_1_1_scene_1_1_entity_1_1_component_entry.html">ComponentEntry</a> &amp;&#160;</td>
+          <td class="paramname"><em>e</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">bool&#160;</td>
+          <td class="paramname"><em>active</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">bool&#160;</td>
+          <td class="paramname"><em>existenceChanged</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">Context &amp;&amp;&#160;</td>
+          <td class="paramname">&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">friend</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
 <h2 class="groupheader">Member Data Documentation</h2>
 <a id="acc630844224bf766a4061ff5a0188056" name="acc630844224bf766a4061ff5a0188056"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#acc630844224bf766a4061ff5a0188056">&#9670;&#160;</a></span>mComponent</h2>
@@ -483,7 +661,7 @@ requires std::derived_from&lt;ComponentType, <a class="el" href="struct_engine_1
 </div><!-- contents -->
 <!-- start footer part -->
 <hr class="footer"/><address class="footer"><small>
-Generated on Thu Dec 3 2026 20:21:14 for Madgine - Doxygen Documentation by&#160;<a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.5
+Generated on Sat Dec 5 2026 13:58:10 for Madgine - Doxygen Documentation by&#160;<a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.5
 </small></address>
 </body>
 </html>
