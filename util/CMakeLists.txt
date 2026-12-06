@@ -14,7 +14,7 @@ else()
 	MESSAGE(FATAL_ERROR "Unknown host platform to fetch ShaderGen")
 endif()
 
-set(version v0.0.1)
+set(version v0.0.2)
 
 FetchContent_Declare(
   ShaderGenExt 
@@ -53,7 +53,9 @@ add_library(dxcompiler SHARED IMPORTED GLOBAL)
 set_target_properties(dxcompiler 
 	PROPERTIES
 	IMPORTED_LOCATION ${shadergenext_SOURCE_DIR}/dxcompiler${CMAKE_SHARED_LIBRARY_SUFFIX}
-	IMPORTED_IMPLIB ${shadergenext_SOURCE_DIR}/dxcompiler${CMAKE_IMPORT_LIBRARY_SUFFIX})
+	IMPORTED_IMPLIB ${shadergenext_SOURCE_DIR}/dxcompiler${CMAKE_IMPORT_LIBRARY_SUFFIX} )
+
+target_include_directories(dxcompiler INTERFACE ${shadergenext_SOURCE_DIR})
 
 add_notices(dxcompiler
 	READABLE_NAME DirectXShaderCompiler 
