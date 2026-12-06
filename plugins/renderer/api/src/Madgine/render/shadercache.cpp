@@ -57,13 +57,13 @@ namespace Render {
                 commandLine.push_back(include);
             }
 
-            auto resultStorage = co_await Platform::Process::runAsync(*shaderGenPath, commandLine, 2s);
+            auto resultStorage = co_await Platform::Process::runAsync(*shaderGenPath, commandLine, 20s);
 
             if (!resultStorage.is_value()) {
                 if (resultStorage.is_error()) {
-                    LOG_ERROR("Running ShaderGen failed: " << std::move(resultStorage).error().mError);
+                    LOG_ERROR("Running ShaderGen for " << object << " failed: " << std::move(resultStorage).error().mError);
                 } else {
-                    LOG_ERROR("Running ShaderGen cancelled");
+                    LOG_ERROR("Running ShaderGen for " << object << " cancelled");
                 }
                 co_return false;
             }
