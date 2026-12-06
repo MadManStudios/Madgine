@@ -3,6 +3,7 @@
 #include "textbox.h"
 
 #include "Platform/input/inputevents.h"
+#include "Platform/window/windowapi.h"
 
 #include "Meta/reflect/metatable_impl.h"
 #include "Meta/serialize/serializetable_impl.h"
@@ -23,7 +24,7 @@
 
 #define STB_TEXTEDIT_K(key) (static_cast<uint64_t>(key) << 32)
 
-#define STB_TEXTEDIT_K_SHIFT STB_TEXTEDIT_K(Engine::Platform::Input::Key::Shift)
+#define STB_TEXTEDIT_K_SHIFT 0x10000
 #define STB_TEXTEDIT_K_LEFT STB_TEXTEDIT_K(Engine::Platform::Input::Key::LeftArrow)
 #define STB_TEXTEDIT_K_RIGHT STB_TEXTEDIT_K(Engine::Platform::Input::Key::RightArrow)
 #define STB_TEXTEDIT_K_UP STB_TEXTEDIT_K(Engine::Platform::Input::Key::UpArrow)
@@ -35,7 +36,7 @@
 #define STB_TEXTEDIT_K_TEXTSTART 0x4000
 #define STB_TEXTEDIT_K_TEXTEND 0x8000000
 #define STB_TEXTEDIT_K_DELETE STB_TEXTEDIT_K(Engine::Platform::Input::Key::Delete)
-#define STB_TEXTEDIT_K_BACKSPACE STB_TEXTEDIT_K(Engine::Platform::Input::Key::Backspace) | 8
+#define STB_TEXTEDIT_K_BACKSPACE STB_TEXTEDIT_K(Engine::Platform::Input::Key::Backspace)
 #define STB_TEXTEDIT_K_UNDO 0x1000000
 #define STB_TEXTEDIT_K_REDO 0x2000000
 
@@ -118,23 +119,39 @@ namespace Widgets {
 
     bool Textbox::injectKeyPress(const Platform::Input::KeyPressEvent &arg)
     {
-        if (arg.mScancode == Platform::Input::Key::Control
-            || arg.mScancode == Platform::Input::Key::LeftArrow
+        if (arg.mScancode == Platform::Input::Key::LeftArrow
             || arg.mScancode == Platform::Input::Key::RightArrow
             || arg.mScancode == Platform::Input::Key::UpArrow
             || arg.mScancode == Platform::Input::Key::DownArrow
             || arg.mScancode == Platform::Input::Key::Backspace
             || arg.mScancode == Platform::Input::Key::Delete
             || arg.mScancode == Platform::Input::Key::Space) {
-            uint64_t val = (static_cast<uint64_t>(arg.mScancode) << 32);
+            uint64_t val = (static_cast<uint64_t>(arg.mControlKeys.mAlt) << 42)
+                | (static_cast<uint64_t>(arg.mControlKeys.mCtrl) << 41)
+                | (static_cast<uint64_t>(arg.mControlKeys.mShift) << 40)
+                | (static_cast<uint64_t>(arg.mScancode) << 32);
             stb_textedit_key(this, &mState, val);
+        } else if (arg.mControlKeys.mCtrl && arg.mScancode == Platform::Input::Key::V) {
+            std::string s = Platform::Window::OSWindow::getClipboardString();
+            stb_textedit_paste(this, &mState, s.c_str(), s.size());
+        } else if (arg.mControlKeys.mCtrl && arg.mScancode == Platform::Input::Key::C) {
+            std::string_view s = mText;
+            int start = mState.select_start;
+            int end = mState.select_end;
+            if (start != end) {
+                if (start > end)
+                    std::swap(start, end);
+                s = s.substr(start, end);
+            }
+            Platform::Window::OSWindow::setClipboardString(s);
         }
         return WidgetBase::injectKeyPress(arg);
     }
 
     bool Textbox::injectTextInput(const Platform::Input::TextInputEvent &arg)
     {
-        stb_textedit_key(this, &mState, arg.mText);
+        if (!arg.mControlKeys.mCtrl)
+            stb_textedit_key(this, &mState, arg.mText);
         return true;
     }
 

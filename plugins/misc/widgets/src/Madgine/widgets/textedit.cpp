@@ -36,7 +36,7 @@
 #define STB_TEXTEDIT_K_TEXTSTART 0x4000
 #define STB_TEXTEDIT_K_TEXTEND 0x8000000
 #define STB_TEXTEDIT_K_DELETE STB_TEXTEDIT_K(Engine::Platform::Input::Key::Delete)
-#define STB_TEXTEDIT_K_BACKSPACE STB_TEXTEDIT_K(Engine::Platform::Input::Key::Backspace) | 8
+#define STB_TEXTEDIT_K_BACKSPACE STB_TEXTEDIT_K(Engine::Platform::Input::Key::Backspace)
 #define STB_TEXTEDIT_K_UNDO 0x1000000
 #define STB_TEXTEDIT_K_REDO 0x2000000
 
@@ -214,7 +214,8 @@ namespace Widgets {
 
     bool TextEdit::injectTextInput(const Platform::Input::TextInputEvent &arg)
     {
-        stb_textedit_key(this, &mState, arg.mText);
+        if (!arg.mControlKeys.mCtrl)
+            stb_textedit_key(this, &mState, arg.mText);
         return true;
     }
 
