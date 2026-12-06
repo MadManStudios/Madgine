@@ -416,15 +416,15 @@ namespace Platform {
 
         LRESULT CALLBACK WndProc(HWND hwnd, UINT msg, WPARAM wParam, LPARAM lParam);
 
-        static const char *CreateWindowClass()
+        static LPCWSTR CreateWindowClass()
         {
             SetCursor(LoadCursor(nullptr, IDC_ARROW));
 
             HINSTANCE hInstance = GetModuleHandle(nullptr);
 
             // Register class
-            WNDCLASSEX wcex;
-            wcex.cbSize = sizeof(WNDCLASSEX);
+            WNDCLASSEXW wcex;
+            wcex.cbSize = sizeof(WNDCLASSEXW);
             wcex.style = CS_HREDRAW | CS_VREDRAW | CS_OWNDC;
             wcex.lpfnWndProc = WndProc;
             wcex.cbClsExtra = 0;
@@ -434,9 +434,9 @@ namespace Platform {
             wcex.hCursor = LoadCursor(nullptr, IDC_ARROW);
             wcex.hbrBackground = (HBRUSH)(COLOR_WINDOW + 1);
             wcex.lpszMenuName = nullptr;
-            wcex.lpszClassName = "InterfacesWindowClass";
+            wcex.lpszClassName = L"InterfacesWindowClass";
             wcex.hIconSm = LoadIcon(wcex.hInstance, (LPCTSTR)IDI_APPLICATION);
-            if (!RegisterClassEx(&wcex))
+            if (!RegisterClassExW(&wcex))
                 return nullptr;
             return wcex.lpszClassName;
         }
@@ -445,7 +445,7 @@ namespace Platform {
         {
             HWND handle = (HWND)settings.mHandle;
             if (!handle) {
-                static const char *windowClass = CreateWindowClass();
+                static LPCWSTR windowClass = CreateWindowClass();
 
                 DWORD style = WS_OVERLAPPEDWINDOW;
                 if (settings.mHeadless) {
@@ -462,7 +462,17 @@ namespace Platform {
                     y = settings.mData.mPosition.y;
                 }
 
-                handle = CreateWindow(windowClass, settings.mTitle,
+                std::wstring title;
+                size_t len = strlen(settings.mTitle);
+                if (len > 0) {
+                    int n = MultiByteToWideChar(CP_UTF8, MB_ERR_INVALID_CHARS, settings.mTitle, len, nullptr, 0);
+                    if (n <= 0)
+                        return {}; // invalid UTF-8
+                    title = std::wstring(n, L'\0');
+                    MultiByteToWideChar(CP_UTF8, MB_ERR_INVALID_CHARS, settings.mTitle, len, title.data(), n);
+                }
+
+                handle = CreateWindowW(windowClass, title.c_str(),
                     style,
                     x, y, rc.right - rc.left, rc.bottom - rc.top, nullptr, nullptr, hInstance,
                     nullptr);
@@ -541,7 +551,7 @@ namespace Platform {
             }
             if (handled)
                 return 0;
-            return DefWindowProc(hwnd, msg, wParam, lParam);
+            return DefWindowProcW(hwnd, msg, wParam, lParam);
         }
 
         std::vector<MonitorInfo> listMonitors()
