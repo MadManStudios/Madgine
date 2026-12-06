@@ -22,7 +22,7 @@ namespace Engine {
 namespace Render {
 
     BloomPass::BloomPass(int priority, size_t blurIterations)
-        : mPriority(priority)
+        : FullScreenEffectPass(priority)
         , mBlur(priority - 1, blurIterations)
     {
     }
@@ -43,7 +43,7 @@ namespace Render {
         if (!mPipeline.available())
             return;
 
-        mPipeline->bindResources(target, 2, mInput->texture(mInputIndex)->resourceBlock());
+        mPipeline->bindResources(target, 2, inputTexture()->resourceBlock());
         mPipeline->bindResources(target, 3, target->texture(1)->resourceBlock());
 
         {
@@ -54,16 +54,6 @@ namespace Render {
         }
 
         mPipeline->renderQuad(target);
-    }
-
-    void BloomPass::onTargetResize(const Math::Vector2i &size)
-    {
-        mInput->resize(size);
-    }
-
-    int BloomPass::priority() const
-    {
-        return mPriority;
     }
 
     bool BloomPass::swapFlipFlopTextures(size_t) const
@@ -78,12 +68,7 @@ namespace Render {
 
     void BloomPass::setInput(RenderTarget *input, size_t inputIndex, RenderTarget *blurInput, size_t blurIndex)
     {
-        // The input has to be rendered before this pass
-        if (mInput)
-            removeDependency(mInput);
-        mInput = input;
-        addDependency(input);
-        mInputIndex = inputIndex;
+        FullScreenEffectPass::setInput(input, inputIndex, blurInput, blurIndex);
         mBlur.setInput(blurInput ? blurInput : input, blurIndex);
     }
 

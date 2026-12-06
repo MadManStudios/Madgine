@@ -17,7 +17,7 @@ namespace Engine {
 namespace Render {
 
     BlurPass::BlurPass(int priority, size_t iterations)
-        : mPriority(priority)
+        : FullScreenEffectPass(priority)
         , mIterations(iterations)
     {
     }
@@ -36,26 +36,16 @@ namespace Render {
             auto data = mPipeline->mapParameters<HLSL::BlurData>(0);
             data->clipSpace = target->getClipSpaceMatrix();
             data->horizontal = iteration % 2;
-            data->textureSize = mInput->size();
+            data->textureSize = input()->size();
         }
 
         if (iteration == 0) {
-            mPipeline->bindResources(target, 2, mInput->texture(mInputIndex)->resourceBlock());
+            mPipeline->bindResources(target, 2, inputTexture()->resourceBlock());
         } else {
             mPipeline->bindResources(target, 2, target->texture(1)->resourceBlock());
         }
 
         mPipeline->renderQuad(target);
-    }
-
-    void BlurPass::onTargetResize(const Math::Vector2i &size)
-    {
-        mInput->resize(size);
-    }
-
-    int BlurPass::priority() const
-    {
-        return mPriority;
     }
 
     size_t BlurPass::iterations() const
@@ -76,15 +66,6 @@ namespace Render {
     std::string_view BlurPass::name() const
     {
         return "Blur";
-    }
-
-    void BlurPass::setInput(RenderTarget *input, size_t inputIndex)
-    {
-        if (mInput)
-            removeDependency(mInput);
-        mInput = input;
-        addDependency(input);
-        mInputIndex = inputIndex;
     }
 
 }

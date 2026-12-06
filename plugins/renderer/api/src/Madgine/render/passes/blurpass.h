@@ -1,33 +1,25 @@
 #pragma once
 
-#include "../renderpass.h"
+#include "fullscreeneffectpass.h"
 
 namespace Engine {
 namespace Render {
 
-    struct MADGINE_RENDER_EXPORT BlurPass : RenderPass {
+    struct MADGINE_RENDER_EXPORT BlurPass : FullScreenEffectPass {
 
         BlurPass(int priority, size_t iterations = 10);
 
-        virtual void setup(RenderTarget *target) override;
-        virtual void render(RenderTarget *target, size_t iteration) override;
-        virtual void onTargetResize(const Math::Vector2i &size) override;
+        void setup(RenderTarget *target) override;
+        void render(RenderTarget *target, size_t iteration) override;
 
-        virtual int priority() const override;
-        virtual size_t iterations() const override;
-        virtual bool swapFlipFlopTextures(size_t) const override;
-        virtual size_t targetIndex(size_t) const override;
+        size_t iterations() const override;
+        bool swapFlipFlopTextures(size_t) const override;
+        size_t targetIndex(size_t) const override;
 
-        virtual std::string_view name() const override;
-
-        void setInput(RenderTarget *input, size_t inputIndex = 0);
+        std::string_view name() const override;
 
     private:
-        int mPriority;
         size_t mIterations;
-
-        size_t mInputIndex = 0;
-        RenderTarget *mInput = nullptr;
     };
 
 }
