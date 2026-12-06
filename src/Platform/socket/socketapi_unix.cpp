@@ -129,7 +129,7 @@ namespace Platform {
         return SocketAPIResult::SUCCESS;
     }
 
-    SocketAPIResult Socket::open(int port)
+    SocketAPIResult Socket::open(int port, bool loopbackOnly)
     {
         if (*this)
             return SocketAPIResult::ALREADY_IN_USE;
@@ -139,7 +139,7 @@ namespace Platform {
         addr.sin_family = AF_INET;
         addr.sin_port = htons(port);
 
-        addr.sin_addr.s_addr = htonl(INADDR_ANY);
+        addr.sin_addr.s_addr = htonl(loopbackOnly ? INADDR_LOOPBACK : INADDR_ANY);
 
         int s = ::socket(AF_INET, SOCK_STREAM, IPPROTO_TCP);
         if (s < 0) {

@@ -29,7 +29,7 @@ namespace Platform {
                 close();
         }
 
-        SocketAPIResult open(int port);
+        SocketAPIResult open(int port, bool loopbackOnly = false);
         SocketAPIResult connect(std::string_view url, int portNr);
 
         void close();
