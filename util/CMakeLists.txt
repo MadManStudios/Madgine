@@ -14,9 +14,11 @@ else()
 	MESSAGE(FATAL_ERROR "Unknown host platform to fetch ShaderGen")
 endif()
 
+set(version v0.0.1)
+
 FetchContent_Declare(
   ShaderGenExt 
-  URL https://github.com/MadManStudios/MadgineShadergen/releases/latest/download/${endpoint}.zip
+  URL https://github.com/MadManStudios/MadgineShadergen/releases/download/${version}/${endpoint}.zip
 )
 
 FetchContent_MakeAvailable(ShaderGenExt)
