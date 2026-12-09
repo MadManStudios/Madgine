@@ -162,6 +162,8 @@ namespace Render {
         glBindFramebuffer(GL_FRAMEBUFFER, 0);
         GL_CHECK();
 
+        onResize(size);
+
         return true;
     }
 

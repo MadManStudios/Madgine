@@ -94,6 +94,8 @@ namespace Render {
         mSize = size;
 
         mDepthTexture = std::make_shared<VulkanTexture>(mDepthTexture->type(), false, FORMAT_D24, framebufferSize, mSamples);
+
+        onResize(size);
     }
 
     void VulkanRenderTarget::beginFrame()

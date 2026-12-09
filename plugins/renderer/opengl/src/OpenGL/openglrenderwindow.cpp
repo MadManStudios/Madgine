@@ -134,6 +134,7 @@ namespace Render {
 
     bool OpenGLRenderWindow::resizeImpl(const Math::Vector2i &size)
     {
+        onResize(size);
         return true;
     }
 
