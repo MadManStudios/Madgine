@@ -39,6 +39,8 @@ namespace Scene {
         Execution::IntervalClock<Threading::CustomTimepoint> &simulationClock();
         Execution::IntervalClock<Threading::CustomTimepoint> &animationClock();
 
+        Threading::CustomTimepoint simulationEpoch() const;
+
         SceneContainer &container(std::string_view name);
         auto containers()
         {
@@ -104,6 +106,8 @@ namespace Scene {
         Execution::IntervalClock<Threading::CustomTimepoint> mSimulationClock;
         Execution::IntervalClock<Threading::CustomTimepoint> mAnimationClock;
         Execution::IntervalClock<std::chrono::steady_clock::time_point> mFrameClock;
+
+        Threading::CustomTimepoint mSimulationEpoch;
 
         std::mutex mAnimationMutex;
         std::vector<Entity::AnimationState *> mAnimationStates;

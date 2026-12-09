@@ -197,6 +197,11 @@ namespace Scene {
         return mAnimationClock;
     }
 
+    Threading::CustomTimepoint Engine::Scene::SceneManager::simulationEpoch() const
+    {
+        return mSimulationEpoch;
+    }
+
     SceneContainer &SceneManager::container(std::string_view name)
     {
         return mContainers.try_emplace(std::string { name }, *this).first->second.mContainer;
@@ -216,6 +221,7 @@ namespace Scene {
 
     void SceneManager::startLifetime()
     {
+        mSimulationEpoch = now();
         if (mLifetime.parent()) {
             mApp.lifetime().attach(mLifetime | Behavior::context_set(this));
         } else {
