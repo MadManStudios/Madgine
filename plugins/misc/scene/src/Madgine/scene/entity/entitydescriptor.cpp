@@ -168,6 +168,10 @@ namespace Scene {
             mComponents.clear();
         }
 
+        void EntityDescriptor::addBehavior(Behavior::BehaviorSender behavior)
+        {
+            mBehaviors.addBehavior(std::move(behavior));
+        }
     }
 }
 }

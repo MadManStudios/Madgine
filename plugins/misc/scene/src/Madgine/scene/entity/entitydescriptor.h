@@ -53,22 +53,41 @@ namespace Scene {
             template <typename T, typename... Configs>
             friend struct Serialize::Operations;
             Serialize::StreamResult read(Serialize::FormattedSerializeStream &in);
-            void write(Serialize::FormattedSerializeStream &out) const;            
+            void write(Serialize::FormattedSerializeStream &out) const;
         };
+
+        template <typename T>
+        concept ComponentOrBehavior = std::derived_from<T, EntityComponentBase> || std::same_as<std::decay_t<T>, Behavior::BehaviorSender>;
 
         struct EntityDescriptor {
             SERIALIZABLEUNIT(EntityDescriptor)
 
-            template <std::derived_from<EntityComponentBase>... Components>
-            EntityDescriptor(Components &&...components)
+            template <ComponentOrBehavior... ComponentOrBehavior>
+            EntityDescriptor(ComponentOrBehavior &&...componentOrBehavior)
             {
-                (mComponents.emplace_back(std::forward<Components>(components)), ...);
+                ([&, this]() {
+                    if constexpr (std::derived_from<ComponentOrBehavior, EntityComponentBase>) {
+                        mComponents.emplace_back(std::forward<ComponentOrBehavior>(componentOrBehavior));
+                    } else if constexpr (std::same_as<std::decay_t<ComponentOrBehavior>, Behavior::BehaviorSender>) {
+                        mBehaviors.addBehavior(std::forward<ComponentOrBehavior>(componentOrBehavior));
+                    } else {
+                        static_assert(false);
+                    }
+                }(),
+                    ...);
             }
 
             EntityDescriptor(std::span<const std::variant<Reflect::Pointer<EntityComponentBase>, std::reference_wrapper<Behavior::BehaviorSender>>> inputs);
 
             bool hasComponent(size_t index) const;
             EntityComponentBase *getComponent(size_t index) const;
+            template <std::derived_from<EntityComponentBase> Component>
+            void addComponent(Component &&component)
+            {
+                mComponents.emplace_back(std::forward<Component>(component));
+            }
+
+            void addBehavior(Behavior::BehaviorSender behavior);
 
             void apply(Entity &entity) const;
 
