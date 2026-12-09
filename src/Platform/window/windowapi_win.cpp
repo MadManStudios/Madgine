@@ -174,9 +174,9 @@ namespace Platform {
             Input::ControlKeyState controlKeyState() const
             {
                 return {
-                    (bool)mKeyDown[Input::Key::Shift],
-                    (bool)mKeyDown[Input::Key::Control] && !mKeyDown[Input::Key::RAlt],
-                    (bool)mKeyDown[Input::Key::LAlt]
+                    (bool)mKeyDown[Input::Key::Shift] || (bool)mKeyDown[Input::Key::LShift] || (bool)mKeyDown[Input::Key::RShift],
+                    ((bool)mKeyDown[Input::Key::Control] || (bool)mKeyDown[Input::Key::LControl] || (bool)mKeyDown[Input::Key::RControl]) && !mKeyDown[Input::Key::RAlt],
+                    (bool)mKeyDown[Input::Key::Alt] || (bool)mKeyDown[Input::Key::LAlt]
                 };
             }
 
