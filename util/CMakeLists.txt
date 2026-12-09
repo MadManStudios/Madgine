@@ -6,10 +6,13 @@ set(endpoint)
 
 if (CMAKE_HOST_WIN32)
 	set(endpoint windows-latest)
+	set(hash SHA256=839ad37e8bfcfaadb9a923896eb5314ea5906c313359dcf639cc05e9c1444438)
 elseif ("${CMAKE_HOST_SYSTEM_NAME}" STREQUAL "Darwin")
 	set(endpoint macos-latest)
+	set(hash SHA256=9ed869c7a3034ea3ec4b8031a0741040527cfaa906c9dd19c0c542a59573a8cf)
 elseif ("${CMAKE_HOST_SYSTEM_NAME}" STREQUAL "Linux")
 	set(endpoint ubuntu-latest)
+	set(hash SHA256=47d3b1fc1fc31217942c60c76e9fc9930c28af7cabddf14ed92a268fb3f445ae)
 else()
 	MESSAGE(FATAL_ERROR "Unknown host platform to fetch ShaderGen")
 endif()
@@ -19,6 +22,7 @@ set(version v0.0.2)
 FetchContent_Declare(
   ShaderGenExt 
   URL https://github.com/MadManStudios/MadgineShadergen/releases/download/${version}/${endpoint}.zip
+  URL_HASH ${hash}
 )
 
 FetchContent_MakeAvailable(ShaderGenExt)
