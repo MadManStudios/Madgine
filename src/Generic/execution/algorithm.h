@@ -681,12 +681,12 @@ namespace Execution {
 
     inline constexpr for_each_t for_each;
 
-    struct repeat_t {
+    struct repeat_until_t {
 
-        template <typename Rec, typename Sender>
+        template <typename Rec, typename Sender, typename Pred>
         struct state;
 
-        template <typename Rec, typename Sender>
+        template <typename Rec, typename Sender, typename Pred>
         struct receiver : algorithm_receiver<Rec> {
 
             template <typename... V>
@@ -706,24 +706,29 @@ namespace Execution {
                 mState->set_error(this->mRec, std::forward<R>(result)...);
             }
 
-            state<Rec, Sender> *mState;
+            state<Rec, Sender, Pred> *mState;
         };
         // TODO: Solve exponential template instantiation
-        template <typename Rec, typename Sender>
-        struct state : algorithm_state<Sender, receiver<Rec, Sender>> {
-            using base = algorithm_state<Sender, receiver<Rec, Sender>>;
+        template <typename Rec, typename Sender, typename Pred>
+        struct state : algorithm_state<Sender, receiver<Rec, Sender, Pred>> {
+            using base = algorithm_state<Sender, receiver<Rec, Sender, Pred>>;
 
-            state(Rec &&rec, Sender &&sender)
-                : base(std::forward<Sender>(sender), receiver<Rec, Sender> { { std::forward<Rec>(rec) }, this })
+            state(Rec &&rec, Sender &&sender, Pred &&pred)
+                : base(std::forward<Sender>(sender), receiver<Rec, Sender, Pred> { { std::forward<Rec>(rec) }, this })
+                , mPred(std::forward<Pred>(pred))
             {
             }
 
             ~state() { }
 
             template <typename... V>
-            void set_value(Rec &, V &&...args)
+            void set_value(Rec &rec, V &&...args)
             {
-                this->start();
+                if (mPred(args...)) {
+                    rec.set_value(std::forward<V>(args)...);
+                } else {
+                    this->start();
+                }
             }
 
             friend auto tag_invoke(visit_state_t, state *state, auto &&visitor)
@@ -733,9 +738,11 @@ namespace Execution {
                 visit_state(state ? &state->mState : nullptr, std::forward<decltype(visitor)>(visitor));
                 visitor(State::EndBlock {});
             }
+
+            Pred mPred;
         };
 
-        template <typename Sender>
+        template <typename Sender, typename Pred>
         struct sender : algorithm_sender<Sender> {
 
             template <template <typename...> typename Tuple>
@@ -744,35 +751,53 @@ namespace Execution {
             template <typename Rec>
             friend auto tag_invoke(connect_t, sender &&sender, Rec &&rec)
             {
-                return state<Rec, Sender> { std::forward<Rec>(rec), std::forward<Sender>(sender.mSender) };
+                return state<Rec, Sender, Pred> { std::forward<Rec>(rec), std::forward<Sender>(sender.mSender), std::forward<Pred>(sender.mPred) };
             }
 
             template <typename Rec>
             friend auto tag_invoke(connect_t, sender &sender, Rec &&rec)
             {
-                return state<Rec, Sender &> { std::forward<Rec>(rec), sender.mSender };
+                return state<Rec, Sender &, Pred &> { std::forward<Rec>(rec), sender.mSender, sender.mPred };
             }
+
+            Pred mPred;
         };
 
-        template <typename Sender>
-        friend auto tag_invoke(repeat_t, Sender &&inner)
+        template <typename Sender, typename Pred>
+        friend auto tag_invoke(repeat_until_t, Sender &&inner, Pred &&pred)
         {
-            return sender<Sender> { { {}, std::forward<Sender>(inner) } };
+            return sender<Sender, Pred> { { {}, std::forward<Sender>(inner) }, std::forward<Pred>(pred) };
         }
 
-        template <typename Sender>
-            requires tag_invocable<repeat_t, Sender>
-        auto operator()(Sender &&sender) const
-            noexcept(is_nothrow_tag_invocable_v<repeat_t, Sender>)
-                -> tag_invoke_result_t<repeat_t, Sender>
+        template <typename Sender, typename Pred>
+            requires tag_invocable<repeat_until_t, Sender, Pred>
+        auto operator()(Sender &&sender, Pred &&pred) const
+            noexcept(is_nothrow_tag_invocable_v<repeat_until_t, Sender, Pred>)
+                -> tag_invoke_result_t<repeat_until_t, Sender, Pred>
         {
-            return tag_invoke(*this, std::forward<Sender>(sender));
+            return tag_invoke(*this, std::forward<Sender>(sender), std::forward<Pred>(pred));
+        }
+
+        template <typename Pred>
+        constexpr auto operator()(Pred &&pred) const
+        {
+            return pipable_from_right(*this, std::forward<Pred>(pred));
+        }
+    };
+
+    inline constexpr repeat_until_t repeat_until;
+
+    struct repeat_t {
+        template <typename Sender>
+        auto operator()(Sender &&sender) const
+        {
+            return repeat_until(std::forward<Sender>(sender), [](auto &&...) { return false; });
         }
 
         template <typename Sender>
         friend auto operator|(Sender &&sender, repeat_t r)
         {
-            return tag_invoke(r, std::forward<Sender>(sender));
+            return repeat_until(std::forward<Sender>(sender), [](auto &&...) { return false; });
         }
     };
 
@@ -1699,7 +1724,7 @@ namespace Execution {
                 mReceiver.set_error(R { error }...);
                 this->mRec.set_error(std::forward<R>(error)...);
             }
-            
+
             void set_done()
             {
                 mReceiver.set_done();
