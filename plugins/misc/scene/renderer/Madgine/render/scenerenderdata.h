@@ -32,7 +32,7 @@ namespace Render {
         Math::Vector3 mEmissiveColor = Math::Vector3::ZERO;
 
         // Cached Parent
-        const Scene::Entity::Transform *mParentTransform = nullptr;
+        const Scene::Entity::EntityComponentStorage<Scene::Entity::Transform> *mParentTransform = nullptr;
         EntityRenderData *mParentData = nullptr;
     };
 
@@ -64,7 +64,7 @@ namespace Render {
     protected:
         Threading::TaskQueue &queue(RenderContext *) override;
 
-        void interpolateTransform(EntityRenderData &d, Scene::Entity::Transform &t, Scene::Entity::Entity &e);
+        void interpolateTransform(EntityRenderData &d, const Scene::Entity::EntityComponentStorage<Scene::Entity::Transform> &t, Scene::Entity::Entity &e);
 
         friend struct CameraSceneRenderData;
         void unregisterCamera(Camera &camera);
@@ -75,6 +75,7 @@ namespace Render {
         UniqueResourceBlock mDefaultMaterial;
 
         std::deque<EntityRenderData> mData;
+        std::atomic<size_t> mDataSize = 0;
 
         bool mInterpolate = true;
 
