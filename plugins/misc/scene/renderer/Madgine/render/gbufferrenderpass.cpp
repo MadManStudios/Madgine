@@ -45,7 +45,7 @@ namespace Render {
         Math::Vector2i size = target->renderSpace().mSize;
         float aspectRatio = float(size.x) / size.y;
 
-        mPipeline->mapParameters<HLSL::GBufferPerApplication>(0)->p = target->getClipSpaceMatrix() * mData.mCamera.getProjectionMatrix(aspectRatio);
+        mPipeline->mapParameters<HLSL::GBufferPerApplication>(0)->p = target->getClipSpaceMatrix() * mData.getFrustum(aspectRatio).getProjectionMatrix();
 
         Math::Matrix4 v = mData.getViewMatrix();
 
@@ -99,7 +99,7 @@ namespace Render {
 
     void GBufferRenderPass::debugCameras(CallableView<void(const Camera &, std::string_view)> handler) const
     {
-        handler(mData.mCamera, "GBufferRenderPass");
+        mData.debugCameras(handler);
     }
 
 }

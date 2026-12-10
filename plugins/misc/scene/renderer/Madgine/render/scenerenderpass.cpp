@@ -93,10 +93,10 @@ namespace Render {
         {
             auto perApplication = mPipeline->mapParameters<HLSL::ScenePerApplication>(0);
 
-            perApplication->p = target->getClipSpaceMatrix() * mData.mCamera.getProjectionMatrix(aspectRatio);
+            perApplication->p = target->getClipSpaceMatrix() * mData.getFrustum(aspectRatio).getProjectionMatrix();
         }
 
-        Math::Matrix4 v = mData.mCamera.getViewMatrix();
+        Math::Matrix4 v = mData.getViewMatrix();
 
         {
             auto perFrame = mPipeline->mapParameters<HLSL::LightPerFrame>(1);
@@ -194,7 +194,7 @@ namespace Render {
 
     void SceneRenderPass::debugCameras(CallableView<void(const Camera &, std::string_view)> handler) const
     {
-        handler(mData.mCamera, "SceneRenderPass");
+        mData.debugCameras(handler);
     }
 
 }

@@ -36,6 +36,7 @@ namespace Render {
             transforms.clear();
 
         mViewMatrix = mCamera.getViewMatrix();
+        mFrustum = mCamera.getFrustum(1.0f);
 
         if (mMaxAspectRatio == 0.0f)
             mMaxAspectRatio = 4.0f;
@@ -81,6 +82,18 @@ namespace Render {
     const Math::Matrix4 &CameraSceneRenderData::getViewMatrix() const
     {
         return mViewMatrix;
+    }
+
+    Math::Frustum CameraSceneRenderData::getFrustum(float aspectRatio) const
+    {
+        return {
+            mFrustum.mPosition, mFrustum.mOrientation, mFrustum.mTop, mFrustum.mRight * aspectRatio, mFrustum.mNear, mFrustum.mFar, mFrustum.mOrthographic
+        };
+    }
+
+    void CameraSceneRenderData::debugCameras(CallableView<void(const Camera &, std::string_view)> handler) const
+    {
+        handler(mCamera, mCamera.mName);
     }
 
 }
