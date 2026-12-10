@@ -303,11 +303,16 @@ $(function() {
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public Member Functions</h2></td></tr>
-<tr class="memitem:abb2e678eb06f92b2bdae350e6a6eef65"><td class="memTemplParams" colspan="2">template&lt;std::derived_from&lt; <a class="el" href="struct_engine_1_1_scene_1_1_entity_1_1_entity_component_base.html">EntityComponentBase</a> &gt;... Components&gt; </td></tr>
-<tr class="memitem:abb2e678eb06f92b2bdae350e6a6eef65"><td class="memTemplItemLeft" align="right" valign="top">&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="struct_engine_1_1_scene_1_1_entity_1_1_entity_descriptor.html#abb2e678eb06f92b2bdae350e6a6eef65">EntityDescriptor</a> (Components &amp;&amp;...components)</td></tr>
-<tr class="separator:abb2e678eb06f92b2bdae350e6a6eef65"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:adfcebd1e32f64848bd9558d9bcd7981a"><td class="memTemplParams" colspan="2">template&lt;ComponentOrBehavior... ComponentOrBehavior&gt; </td></tr>
+<tr class="memitem:adfcebd1e32f64848bd9558d9bcd7981a"><td class="memTemplItemLeft" align="right" valign="top">&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="struct_engine_1_1_scene_1_1_entity_1_1_entity_descriptor.html#adfcebd1e32f64848bd9558d9bcd7981a">EntityDescriptor</a> (ComponentOrBehavior &amp;&amp;...componentOrBehavior)</td></tr>
+<tr class="separator:adfcebd1e32f64848bd9558d9bcd7981a"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:abf9c35c6485ba48dad994714c5c8a5b6"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="struct_engine_1_1_scene_1_1_entity_1_1_entity_descriptor.html#abf9c35c6485ba48dad994714c5c8a5b6">EntityDescriptor</a> (std::span&lt; const std::variant&lt; <a class="el" href="struct_engine_1_1_reflect_1_1_pointer.html">Reflect::Pointer</a>&lt; <a class="el" href="struct_engine_1_1_scene_1_1_entity_1_1_entity_component_base.html">EntityComponentBase</a> &gt;, std::reference_wrapper&lt; <a class="el" href="struct_engine_1_1_behavior_1_1_behavior_sender.html">Behavior::BehaviorSender</a> &gt; &gt; &gt; inputs)</td></tr>
 <tr class="separator:abf9c35c6485ba48dad994714c5c8a5b6"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:af0f66855a1a8d8e1e53e38ec7b99e501"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classvoid.html">void</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="struct_engine_1_1_scene_1_1_entity_1_1_entity_descriptor.html#af0f66855a1a8d8e1e53e38ec7b99e501">addBehavior</a> (<a class="el" href="struct_engine_1_1_behavior_1_1_behavior_sender.html">Behavior::BehaviorSender</a> behavior)</td></tr>
+<tr class="separator:af0f66855a1a8d8e1e53e38ec7b99e501"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a67d01b7c20fd794fbd98a11efe9ae1fc"><td class="memTemplParams" colspan="2">template&lt;std::derived_from&lt; <a class="el" href="struct_engine_1_1_scene_1_1_entity_1_1_entity_component_base.html">EntityComponentBase</a> &gt; Component&gt; </td></tr>
+<tr class="memitem:a67d01b7c20fd794fbd98a11efe9ae1fc"><td class="memTemplItemLeft" align="right" valign="top"><a class="el" href="classvoid.html">void</a>&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="struct_engine_1_1_scene_1_1_entity_1_1_entity_descriptor.html#a67d01b7c20fd794fbd98a11efe9ae1fc">addComponent</a> (Component &amp;&amp;component)</td></tr>
+<tr class="separator:a67d01b7c20fd794fbd98a11efe9ae1fc"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:af912e273f2036c7061b8ee18d5ef5d71"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classvoid.html">void</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="struct_engine_1_1_scene_1_1_entity_1_1_entity_descriptor.html#af912e273f2036c7061b8ee18d5ef5d71">apply</a> (<a class="el" href="struct_engine_1_1_scene_1_1_entity_1_1_entity.html">Entity</a> &amp;entity) const</td></tr>
 <tr class="separator:af912e273f2036c7061b8ee18d5ef5d71"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a7e1f814f851a650e791dcf93d246de8e"><td class="memItemLeft" align="right" valign="top"><a class="el" href="struct_engine_1_1_scene_1_1_entity_1_1_entity_component_base.html">EntityComponentBase</a> *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="struct_engine_1_1_scene_1_1_entity_1_1_entity_descriptor.html#a7e1f814f851a650e791dcf93d246de8e">getComponent</a> (size_t index) const</td></tr>
@@ -316,13 +321,13 @@ Public Member Functions</h2></td></tr>
 <tr class="separator:ac642425ba8b66399c66c0b2571765092"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
 <h2 class="groupheader">Constructor &amp; Destructor Documentation</h2>
-<a id="abb2e678eb06f92b2bdae350e6a6eef65" name="abb2e678eb06f92b2bdae350e6a6eef65"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#abb2e678eb06f92b2bdae350e6a6eef65">&#9670;&#160;</a></span>EntityDescriptor() <span class="overload">[1/2]</span></h2>
+<a id="adfcebd1e32f64848bd9558d9bcd7981a" name="adfcebd1e32f64848bd9558d9bcd7981a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#adfcebd1e32f64848bd9558d9bcd7981a">&#9670;&#160;</a></span>EntityDescriptor() <span class="overload">[1/2]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
 <div class="memtemplate">
-template&lt;std::derived_from&lt; <a class="el" href="struct_engine_1_1_scene_1_1_entity_1_1_entity_component_base.html">EntityComponentBase</a> &gt;... Components&gt; </div>
+template&lt;ComponentOrBehavior... ComponentOrBehavior&gt; </div>
 <table class="mlabels">
   <tr>
   <td class="mlabels-left">
@@ -330,8 +335,8 @@ template&lt;std::derived_from&lt; <a class="el" href="struct_engine_1_1_scene_1_
         <tr>
           <td class="memname">Engine::Scene::Entity::EntityDescriptor::EntityDescriptor </td>
           <td>(</td>
-          <td class="paramtype">Components &amp;&amp;...&#160;</td>
-          <td class="paramname"><em>components</em></td><td>)</td>
+          <td class="paramtype">ComponentOrBehavior &amp;&amp;...&#160;</td>
+          <td class="paramname"><em>componentOrBehavior</em></td><td>)</td>
           <td></td>
         </tr>
       </table>
@@ -399,6 +404,52 @@ template&lt;std::derived_from&lt; <a class="el" href="struct_engine_1_1_scene_1_
 
 </div>
 </div>
+<a id="a67d01b7c20fd794fbd98a11efe9ae1fc" name="a67d01b7c20fd794fbd98a11efe9ae1fc"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a67d01b7c20fd794fbd98a11efe9ae1fc">&#9670;&#160;</a></span>addComponent()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;std::derived_from&lt; <a class="el" href="struct_engine_1_1_scene_1_1_entity_1_1_entity_component_base.html">EntityComponentBase</a> &gt; Component&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classvoid.html">void</a> Engine::Scene::Entity::EntityDescriptor::addComponent </td>
+          <td>(</td>
+          <td class="paramtype">Component &amp;&amp;&#160;</td>
+          <td class="paramname"><em>component</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="af0f66855a1a8d8e1e53e38ec7b99e501" name="af0f66855a1a8d8e1e53e38ec7b99e501"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af0f66855a1a8d8e1e53e38ec7b99e501">&#9670;&#160;</a></span>addBehavior()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classvoid.html">void</a> Engine::Scene::Entity::EntityDescriptor::addBehavior </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="struct_engine_1_1_behavior_1_1_behavior_sender.html">Behavior::BehaviorSender</a>&#160;</td>
+          <td class="paramname"><em>behavior</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
 <a id="af912e273f2036c7061b8ee18d5ef5d71" name="af912e273f2036c7061b8ee18d5ef5d71"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#af912e273f2036c7061b8ee18d5ef5d71">&#9670;&#160;</a></span>apply()</h2>
 
@@ -424,7 +475,7 @@ template&lt;std::derived_from&lt; <a class="el" href="struct_engine_1_1_scene_1_
 </div><!-- contents -->
 <!-- start footer part -->
 <hr class="footer"/><address class="footer"><small>
-Generated on Sun Dec 6 2026 23:28:59 for Madgine - Doxygen Documentation by&#160;<a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.5
+Generated on Thu Dec 10 2026 11:09:39 for Madgine - Doxygen Documentation by&#160;<a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.5
 </small></address>
 </body>
 </html>
