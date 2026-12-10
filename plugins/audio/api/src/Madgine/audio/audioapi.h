@@ -9,6 +9,8 @@
 namespace Engine {
 namespace Audio {
 
+    MADGINE_AUDIO_EXPORT ChannelPtr resolveChannel(std::string_view name);
+
     struct MADGINE_AUDIO_EXPORT AudioApi : Core::VirtualRootComponentBase<AudioApi> {
 
         AudioApi(Core::Root &root);
