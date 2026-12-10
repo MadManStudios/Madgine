@@ -43,6 +43,7 @@ namespace Widgets {
     struct WidgetConfig {
         bool acceptsPointerEvents = false;
         bool allowsDragging = false;
+        bool consumesScrollEvents = false;
     };
 
     struct MADGINE_WIDGETS_EXPORT WidgetBase : Reflect::VirtualScope<WidgetBase, Serialize::VirtualData<WidgetBase, Serialize::VirtualSerializableDataBase<Reflect::VirtualScopeBase<>>>> {
@@ -120,6 +121,9 @@ namespace Widgets {
 
         void setAllowsDragging(bool v);
         bool allowsDragging() const;
+
+        void setConsumesScrollEvents(bool v);
+        bool consumesScrollEvents() const;
 
         bool isFocused() const;
         virtual void onFocusLost();
@@ -227,6 +231,7 @@ namespace Widgets {
         float mOpacity = 1.0f;
 
         bool mAcceptsPointerEvents;
+        bool mConsumesScrollEvents;
         bool mAllowsDragging;
 
         PropertyList mProperties;

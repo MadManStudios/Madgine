@@ -104,6 +104,7 @@ namespace Widgets {
         , mParent(parent)
         , mAcceptsPointerEvents(config.acceptsPointerEvents || !parent)
         , mAllowsDragging(config.allowsDragging)
+        , mConsumesScrollEvents(config.consumesScrollEvents)
     {
         mManager.registerWidget(this);
 
@@ -394,6 +395,16 @@ namespace Widgets {
         return mAllowsDragging;
     }
 
+    void WidgetBase::setConsumesScrollEvents(bool v)
+    {
+        mConsumesScrollEvents = v;
+    }
+
+    bool WidgetBase::consumesScrollEvents() const
+    {
+        return mConsumesScrollEvents;
+    }
+
     void WidgetBase::injectPointerClick(const PointerClickEvent &arg)
     {
         mPointerClickSignal.emit(arg);
@@ -437,7 +448,7 @@ namespace Widgets {
     bool WidgetBase::injectAxisEvent(const Platform::Input::AxisEvent &arg)
     {
         mAxisEventSignal.emit(arg);
-        return false;
+        return mConsumesScrollEvents;
     }
 
     bool WidgetBase::injectKeyPress(const Platform::Input::KeyPressEvent &arg)
@@ -557,7 +568,7 @@ namespace Widgets {
     void WidgetBase::render(WidgetsRenderData &renderData)
     {
         float oldAlpha = renderData.alpha();
-        size_t oldLayer = renderData.layer();        
+        size_t oldLayer = renderData.layer();
 
         for (const std::unique_ptr<WidgetBase> &c : mChildren) {
             if (c->mVisible) {
