@@ -45,8 +45,8 @@ namespace Platform {
 
                 void set_done()
                 {
-                    LogDummy out { MessageType::WARNING_TYPE, nullptr, 0, get_log(this->mRec) };
-                    out << "[DONE]";
+                    /* LogDummy out { MessageType::WARNING_TYPE, nullptr, 0, get_log(this->mRec) };
+                    out << "[DONE]";*/
                     this->mRec.set_done();
                 }
             };
