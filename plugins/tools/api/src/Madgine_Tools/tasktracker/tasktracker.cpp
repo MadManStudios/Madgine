@@ -57,7 +57,7 @@ namespace Tools {
             float mouseRatio;
 
             mNextHoveredTracker = nullptr;
-            mNextHoveredId = nullptr;
+            mNextHoveredId = 0;
 
             std::chrono::high_resolution_clock::time_point timeAreaBegin = mStart + std::chrono::nanoseconds { mScroll };
             std::chrono::high_resolution_clock::time_point timeAreaEnd = timeAreaBegin + std::chrono::nanoseconds { static_cast<long long>(1000000000 / mZoom) };
@@ -110,7 +110,7 @@ namespace Tools {
 
                 size_t i = 0;
                 float lastResumeX = 0.0f;
-                void *id = nullptr;
+                size_t id = 0;
 
                 float currentX = 0.0f;
                 while (it != end) {
@@ -132,7 +132,7 @@ namespace Tools {
                         if (lastResumeX != currentX) {
                             plot(currentX, x, ev.mDepth + 1, plotRect, id, (i - 1) % 2);
                         }
-                        id = nullptr;
+                        id = 0;
                         currentX = x;
                         break;
                     case Debug::Tasks::TaskTracker::Event::RETURN:
@@ -189,7 +189,7 @@ namespace Tools {
                 mHoveredAssignTimepoint = mStart;
             } else if (mHoveredId) {
                 ImGui::BeginTooltip();
-                ImGui::Text("%s", mHoveredTracker->getTraceback(mHoveredId).function_name());
+                ImGui::Text("%s", Debug::Tasks::TaskTracker::getTraceback(mHoveredId).function_name());
                 if (ImGui::IsKeyDown(ImGuiMod_Ctrl)) {
                     std::chrono::steady_clock::time_point last = std::chrono::steady_clock::time_point::min();
                     std::lock_guard guard { mHoveredTracker->mMutex };
@@ -216,7 +216,7 @@ namespace Tools {
                             diff = std::chrono::duration_cast<std::chrono::duration<float, std::milli>>(event.mTimePoint - last).count();
                         }
                         last = event.mTimePoint;
-                        ImGui::Text("%s: (%hu) %s, %f ms", type.c_str(), event.mDepth, mHoveredTracker->mTasksInFlight.at(event.mIdentifier).function_name(), diff);
+                        ImGui::Text("%s: (%hu) %s, %f ms", type.c_str(), event.mDepth, Debug::Tasks::TaskTracker::getTraceback(event.mIdentifier).function_name(), diff);
                     }
                 }
                 ImGui::EndTooltip();
@@ -229,7 +229,7 @@ namespace Tools {
                 if (ImGui::TreeNode(name)) {
                     if (ImGui::TreeNode("tasks", "Tasks in Flight")) {
                         std::lock_guard guard { tracker.mMutex };
-                        for (auto &[id, stacktrace] : tracker.tasksInFlight()) {
+                        for (auto &stacktrace : tracker.tasksInFlight()) {
                             ImGui::Text("%s", stacktrace.function_name());
                         }
                         ImGui::TreePop();
@@ -253,7 +253,7 @@ namespace Tools {
                                 type = "SUSPEND";
                                 break;
                             }
-                            ImGui::Text("%s: (%hu) %s", type.c_str(), event.mDepth, event.mIdentifier ? tracker.mTasksInFlight.at(event.mIdentifier).function_name() : "");
+                            ImGui::Text("%s: (%hu) %s", type.c_str(), event.mDepth, event.mIdentifier ? Debug::Tasks::TaskTracker::getTraceback(event.mIdentifier).function_name() : "");
                             if (i++ == 1000)
                                 break;
                         }
@@ -302,7 +302,7 @@ namespace Tools {
     {
     }
 
-    void TaskTracker::plot(float x, float x_end, size_t depth, const Math::Rect2 &plotRect, void *id, size_t colorIndex, bool singleDepth)
+    void TaskTracker::plot(float x, float x_end, size_t depth, const Math::Rect2 &plotRect, size_t id, size_t colorIndex, bool singleDepth)
     {
         if (x == x_end) {
             if (mLastXEnd == x)
@@ -326,7 +326,7 @@ namespace Tools {
         mLastXEnd = x_end;
     }
 
-    void *TaskTracker::plotRecurse(std::deque<Debug::Tasks::TaskTracker::Event>::const_iterator &it, const std::deque<Debug::Tasks::TaskTracker::Event>::const_iterator &end, float &currentX, void *id, size_t depth, const Math::Rect2 &plotRect, size_t selfI)
+    size_t TaskTracker::plotRecurse(std::deque<Debug::Tasks::TaskTracker::Event>::const_iterator &it, const std::deque<Debug::Tasks::TaskTracker::Event>::const_iterator &end, float &currentX, size_t id, size_t depth, const Math::Rect2 &plotRect, size_t selfI)
     {
         float startX = currentX;
         size_t i = 0;
@@ -344,7 +344,7 @@ namespace Tools {
                     plot(currentX, x, depth + 1, plotRect, id, color);
                 }
                 currentX = x;
-                void *innerId = plotRecurse(it, end, currentX, ev.mIdentifier, ev.mDepth, plotRect, i++);
+                size_t innerId = plotRecurse(it, end, currentX, ev.mIdentifier, ev.mDepth, plotRect, i++);
                 assert(!innerId || it == end);
                 break;
             }
@@ -354,7 +354,7 @@ namespace Tools {
                     plot(currentX, x, depth + 1, plotRect, id, color);
                 }
                 currentX = x;
-                return nullptr;
+                return 0;
             case Debug::Tasks::TaskTracker::Event::RETURN:
                 plot(startX, x, depth, plotRect, id, color, startX != currentX);
                 if (startX != currentX) {
@@ -367,10 +367,10 @@ namespace Tools {
                     plot(currentX, x, depth + 1, plotRect, id, color);
                 }
                 currentX = x;
-                void *innerId = plotRecurse(it, end, currentX, ev.mIdentifier, depth + 1, plotRect, i++);
+                size_t innerId = plotRecurse(it, end, currentX, ev.mIdentifier, depth + 1, plotRect, i++);
                 if (!innerId) {
                     plot(startX, currentX, depth, plotRect, id, color, true);
-                    return nullptr;
+                    return 0;
                 }
                 break;
             }

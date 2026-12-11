@@ -7,25 +7,25 @@ namespace Debug {
 
     namespace Tasks {
 
-        MODULES_EXPORT void onAssign(const std::coroutine_handle<> &handle, Threading::TaskQueue *queue, std::source_location location);
-        MODULES_EXPORT void onDestroy(Threading::TaskPromiseBase &promise);
+        MODULES_EXPORT size_t onAssign(std::source_location location);
+        MODULES_EXPORT void onDestroy(size_t id);
 
-        MODULES_EXPORT void onResume(Threading::TaskQueue *queue, void *id, uint16_t depth);
-        MODULES_EXPORT uint16_t onSuspend(Threading::TaskQueue *queue, void *id);
+        MODULES_EXPORT void onResume(size_t id, uint16_t depth);
+        MODULES_EXPORT uint16_t onSuspend(size_t id);
 
-        MODULES_EXPORT void onEnter(const std::coroutine_handle<> &handle, Threading::TaskQueue *queue);
-        MODULES_EXPORT void onReturn(void *id, Threading::TaskQueue *queue);
+        MODULES_EXPORT void onEnter(size_t id);
+        MODULES_EXPORT void onReturn(size_t id);
 
         struct MODULES_EXPORT TaskTracker {
 
-            void onAssign(void *ident, std::source_location location);
-            void onEnter(void *ident, std::chrono::high_resolution_clock::time_point timePoint = std::chrono::high_resolution_clock::now());
-            void onReturn(void *ident, std::chrono::high_resolution_clock::time_point timePoint = std::chrono::high_resolution_clock::now());
-            void onResume(void *ident, uint16_t depth, std::chrono::high_resolution_clock::time_point timePoint = std::chrono::high_resolution_clock::now());
-            uint16_t onSuspend(void *ident, std::chrono::high_resolution_clock::time_point timePoint = std::chrono::high_resolution_clock::now());
-            void onDestroy(void *ident);
+            static size_t onAssign(std::source_location location);
+            void onEnter(size_t id, std::chrono::high_resolution_clock::time_point timePoint = std::chrono::high_resolution_clock::now());
+            void onReturn(size_t id, std::chrono::high_resolution_clock::time_point timePoint = std::chrono::high_resolution_clock::now());
+            void onResume(size_t id, uint16_t depth, std::chrono::high_resolution_clock::time_point timePoint = std::chrono::high_resolution_clock::now());
+            uint16_t onSuspend(size_t id, std::chrono::high_resolution_clock::time_point timePoint = std::chrono::high_resolution_clock::now());
+            static void onDestroy(size_t id);
 
-            const std::source_location &getTraceback(void *ident);
+            static const std::source_location &getTraceback(size_t id);
 
             struct Event {
                 enum Type : uint8_t {
@@ -35,10 +35,10 @@ namespace Debug {
                     SUSPEND
                 } mType;
                 uint16_t mDepth;
-                void *mIdentifier;
+                size_t mIdentifier;
                 std::chrono::high_resolution_clock::time_point mTimePoint = std::chrono::high_resolution_clock::now();
 
-                Event(Type type, void *ident = nullptr, std::chrono::high_resolution_clock::time_point timePoint = std::chrono::high_resolution_clock::now(), uint16_t depth = 0)
+                Event(Type type, size_t ident = 0, std::chrono::high_resolution_clock::time_point timePoint = std::chrono::high_resolution_clock::now(), uint16_t depth = 0)
                     : mType(type)
                     , mIdentifier(ident)
                     , mTimePoint(timePoint)
@@ -48,18 +48,15 @@ namespace Debug {
             };
 
             const std::deque<Event> &events() const;
-            const std::map<void *, std::source_location> tasksInFlight() const;
+            static std::deque<std::source_location> tasksInFlight();
 
             std::mutex mMutex;
 
             std::thread::id mThread;
-
-            std::map<void *, std::source_location> mTasksInFlight;
         private:
             std::deque<Event> mEvents;
             uint16_t mDepth = 0;
             std::stack<uint16_t> mDepthStack;
-            
         };
 
     }

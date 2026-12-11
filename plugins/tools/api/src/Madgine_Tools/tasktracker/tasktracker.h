@@ -24,9 +24,9 @@ namespace Tools {
         Math::Rect2 beginPlot(const char *name);
         void endPlot();
 
-        void plot(float x, float x_end, size_t depth, const Math::Rect2 &plotRect, void *id, size_t colorIndex, bool singleDepth = false);
+        void plot(float x, float x_end, size_t depth, const Math::Rect2 &plotRect, size_t id, size_t colorIndex, bool singleDepth = false);
 
-        void *plotRecurse(std::deque<Debug::Tasks::TaskTracker::Event>::const_iterator &it, const std::deque<Debug::Tasks::TaskTracker::Event>::const_iterator &end, float &startX, void *id, size_t depth, const Math::Rect2 &plotRect, size_t selfI);
+        size_t plotRecurse(std::deque<Debug::Tasks::TaskTracker::Event>::const_iterator &it, const std::deque<Debug::Tasks::TaskTracker::Event>::const_iterator &end, float &startX, size_t id, size_t depth, const Math::Rect2 &plotRect, size_t selfI);
 
         float getEventCoordinate(std::chrono::high_resolution_clock::time_point t, float pixelWidth);
 
@@ -42,9 +42,9 @@ namespace Tools {
 
         std::chrono::high_resolution_clock::time_point mHoveredAssignTimepoint;
         Debug::Tasks::TaskTracker *mHoveredTracker = nullptr;
-        void *mHoveredId = nullptr;
+        size_t mHoveredId = 0;
         Debug::Tasks::TaskTracker *mNextHoveredTracker = nullptr;
-        void *mNextHoveredId = nullptr;
+        size_t mNextHoveredId = 0;
     };
 
 }

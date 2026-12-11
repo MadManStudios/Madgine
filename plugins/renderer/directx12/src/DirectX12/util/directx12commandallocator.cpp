@@ -68,7 +68,7 @@ namespace Render {
 #endif
 
 #if ENABLE_TASK_TRACKING
-        mTracker.onAssign(this, std::source_location::current());
+        mTrackingId = mTracker.onAssign(std::source_location::current());
 #endif
 
         mLastCompletedFenceValue = 5;
@@ -153,8 +153,8 @@ namespace Render {
                         std::chrono::nanoseconds {
                             static_cast<long long>((mData->second - mAllocator->mGPUTimestampOffset) / mAllocator->mGPUFrequency) }
                     };
-                    mAllocator->mTracker.onResume(mAllocator, 0, startTimePoint);
-                    mAllocator->mTracker.onSuspend(mAllocator, endTimePoint);
+                    mAllocator->mTracker.onResume(mAllocator->mTrackingId, 0, startTimePoint);
+                    mAllocator->mTracker.onSuspend(mAllocator->mTrackingId, endTimePoint);
 #    endif
                 }
                 std::pair<uint64_t, uint64_t> *mData;

@@ -35,6 +35,7 @@ namespace Render {
 
 #if ENABLE_TASK_TRACKING
         Debug::Tasks::TaskTracker mTracker;
+        size_t mTrackingId = 0;
 #endif
 
     private:

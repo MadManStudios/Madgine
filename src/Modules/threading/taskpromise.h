@@ -60,21 +60,22 @@ namespace Threading {
             using T = decltype(mAwaiter.await_suspend(std::move(handle)));
 
             if constexpr (std::same_as<T, bool>) {
-                mQueue = handle.queue();
-                mAddress = handle.address();
+#if MODULES_ENABLE_TASK_TRACKING
+                mId = handle.trackingId();
+#endif
                 bool result = mAwaiter.await_suspend(std::move(handle));
 #if MODULES_ENABLE_TASK_TRACKING
                 if (result)
-                    mDepth = Debug::Tasks::onSuspend(mQueue, mAddress);
+                    mDepth = Debug::Tasks::onSuspend(mId);
 #endif
                 return result;
             } else if constexpr (Concepts::InstanceOf<T, std::coroutine_handle>) {
+                mDepth = std::numeric_limits<uint16_t>::max();
                 return mAwaiter.await_suspend(std::move(handle));
             } else {
 #if MODULES_ENABLE_TASK_TRACKING
-                mQueue = handle.queue();
-                mAddress = handle.address();
-                mDepth = Debug::Tasks::onSuspend(mQueue, mAddress);
+                mId = handle.trackingId();
+                mDepth = Debug::Tasks::onSuspend(mId);
 #endif
                 return mAwaiter.await_suspend(std::move(handle));
             }
@@ -84,14 +85,15 @@ namespace Threading {
         {
 #if MODULES_ENABLE_TASK_TRACKING
             if (mDepth != std::numeric_limits<uint16_t>::max())
-                Debug::Tasks::onResume(mQueue, mAddress, mDepth);
+                Debug::Tasks::onResume(mId, mDepth);
 #endif
             return mAwaiter.await_resume();
         }
 
-        TaskQueue *mQueue = nullptr;
-        void *mAddress = nullptr;
+#if MODULES_ENABLE_TASK_TRACKING
+        size_t mId = 0;
         uint16_t mDepth = std::numeric_limits<uint16_t>::max();
+#endif
         Awaiter mAwaiter;
     };
 
@@ -178,6 +180,10 @@ namespace Threading {
 
     public:
         const std::source_location &getSuspensionPoint();
+
+#if MODULES_ENABLE_TASK_TRACKING
+        size_t mTrackingId = 0;
+#endif
     };
 
     template <typename T>

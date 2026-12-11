@@ -94,10 +94,10 @@ namespace Threading {
                 mState = mHandle->get_state();
             }
             mHandle->setQueue(handle.queue());
-            mHandle->then_return(std::move(handle));
 #if MODULES_ENABLE_TASK_TRACKING
-            Debug::Tasks::onEnter(mHandle.get(), mHandle->queue());
+            Debug::Tasks::onEnter(handle.trackingId());
 #endif
+            mHandle->then_return(std::move(handle));
             return mHandle.get();
         }
         T await_resume() noexcept

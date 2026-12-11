@@ -71,5 +71,12 @@ namespace Threading {
         return static_cast<bool>(mHandle);
     }
 
+#if MODULES_ENABLE_TASK_TRACKING
+    size_t TaskHandle::trackingId() const
+    {
+        return mHandle.promise().mTrackingId;
+    }
+#endif
+
 }
 }

@@ -20,7 +20,7 @@ namespace Threading {
         }
         ~TaskHandle();
 
-        void operator()();        
+        void operator()();
         void resume();
 
         std::coroutine_handle<TaskPromiseBase> release();
@@ -32,6 +32,10 @@ namespace Threading {
         void *address() const;
 
         explicit operator bool() const;
+
+#if MODULES_ENABLE_TASK_TRACKING
+        size_t trackingId() const;
+#endif
 
     private:
         std::coroutine_handle<TaskPromiseBase> mHandle;

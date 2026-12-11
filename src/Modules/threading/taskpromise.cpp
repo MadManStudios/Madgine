@@ -21,7 +21,7 @@ namespace Threading {
         if (mQueue) {
             mQueue->unregisterTaskInFlight(this);
 #if ENABLE_TASK_TRACKING
-            Debug::Tasks::onDestroy(*this);
+            Debug::Tasks::onDestroy(mTrackingId);
 #endif
         }
         if (mState)
@@ -59,9 +59,9 @@ namespace Threading {
     void TaskInitialSuspend::await_resume(std::source_location location) noexcept
     {
 #if ENABLE_TASK_TRACKING
-        Debug::Tasks::onAssign(std::coroutine_handle<TaskPromiseBase>::from_promise(*mPromise), mPromise->queue(), std::move(location));
+        mPromise->mTrackingId = Debug::Tasks::onAssign(std::move(location));
         if (!mPromise->mThenReturn)
-            Debug::Tasks::onResume(mPromise->queue(), std::coroutine_handle<TaskPromiseBase>::from_promise(*mPromise).address(), 0);
+            Debug::Tasks::onResume(mPromise->mTrackingId, 0);
 #endif
     }
 
@@ -69,9 +69,9 @@ namespace Threading {
     {
 #if MODULES_ENABLE_TASK_TRACKING
         if (mHandle) {
-            Debug::Tasks::onReturn(mHandle.address(), mPromise->queue());
+            Debug::Tasks::onReturn(mHandle.trackingId());
         } else {
-            uint16_t depth = Debug::Tasks::onSuspend(mPromise->queue(), nullptr);
+            uint16_t depth = Debug::Tasks::onSuspend(mPromise->mTrackingId);
             assert(depth == 0);
         }
 #endif
