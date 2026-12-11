@@ -306,10 +306,10 @@ Classes</h2></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="func-members" name="func-members"></a>
 Functions</h2></td></tr>
-<tr class="memitem:aba3f9dd51905ec5a415f01fa7b5946a0"><td class="memItemLeft" align="right" valign="top">size_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespace_engine_1_1_debug_1_1_tasks.html#aba3f9dd51905ec5a415f01fa7b5946a0">onAssign</a> (std::source_location location)</td></tr>
-<tr class="separator:aba3f9dd51905ec5a415f01fa7b5946a0"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a73c1595d3cac3358dbdd96ebe1e57a00"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classvoid.html">void</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespace_engine_1_1_debug_1_1_tasks.html#a73c1595d3cac3358dbdd96ebe1e57a00">onDestroy</a> (size_t id)</td></tr>
-<tr class="separator:a73c1595d3cac3358dbdd96ebe1e57a00"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a64d173ff8c8e724ed800a2077bb16a1c"><td class="memItemLeft" align="right" valign="top">size_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespace_engine_1_1_debug_1_1_tasks.html#a64d173ff8c8e724ed800a2077bb16a1c">onAssign</a> (<a class="el" href="struct_engine_1_1_threading_1_1_task_queue.html">Threading::TaskQueue</a> *queue, const char *name)</td></tr>
+<tr class="separator:a64d173ff8c8e724ed800a2077bb16a1c"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a7f048dfad5b1bf9111d7b06c332d851c"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classvoid.html">void</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespace_engine_1_1_debug_1_1_tasks.html#a7f048dfad5b1bf9111d7b06c332d851c">onDestroy</a> (<a class="el" href="struct_engine_1_1_threading_1_1_task_queue.html">Threading::TaskQueue</a> *queue, size_t id)</td></tr>
+<tr class="separator:a7f048dfad5b1bf9111d7b06c332d851c"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ad91637fac80e56615716a9cf9a8db51d"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classvoid.html">void</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespace_engine_1_1_debug_1_1_tasks.html#ad91637fac80e56615716a9cf9a8db51d">onEnter</a> (size_t id)</td></tr>
 <tr class="separator:ad91637fac80e56615716a9cf9a8db51d"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:aa5e11d55d76c72af7a645994aa3bfefa"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classvoid.html">void</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespace_engine_1_1_debug_1_1_tasks.html#aa5e11d55d76c72af7a645994aa3bfefa">onResume</a> (size_t id, uint16_t depth)</td></tr>
@@ -320,8 +320,8 @@ Functions</h2></td></tr>
 <tr class="separator:a284fe638993769375b7298a7e3d71114"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
 <h2 class="groupheader">Function Documentation</h2>
-<a id="aba3f9dd51905ec5a415f01fa7b5946a0" name="aba3f9dd51905ec5a415f01fa7b5946a0"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#aba3f9dd51905ec5a415f01fa7b5946a0">&#9670;&#160;</a></span>onAssign()</h2>
+<a id="a64d173ff8c8e724ed800a2077bb16a1c" name="a64d173ff8c8e724ed800a2077bb16a1c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a64d173ff8c8e724ed800a2077bb16a1c">&#9670;&#160;</a></span>onAssign()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -329,9 +329,19 @@ Functions</h2></td></tr>
         <tr>
           <td class="memname">MODULES_EXPORT size_t Engine::Debug::Tasks::onAssign </td>
           <td>(</td>
-          <td class="paramtype">std::source_location&#160;</td>
-          <td class="paramname"><em>location</em></td><td>)</td>
+          <td class="paramtype"><a class="el" href="struct_engine_1_1_threading_1_1_task_queue.html">Threading::TaskQueue</a> *&#160;</td>
+          <td class="paramname"><em>queue</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
           <td></td>
+          <td class="paramtype">const char *&#160;</td>
+          <td class="paramname"><em>name</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
         </tr>
       </table>
 </div><div class="memdoc">
@@ -420,8 +430,8 @@ Functions</h2></td></tr>
 
 </div>
 </div>
-<a id="a73c1595d3cac3358dbdd96ebe1e57a00" name="a73c1595d3cac3358dbdd96ebe1e57a00"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a73c1595d3cac3358dbdd96ebe1e57a00">&#9670;&#160;</a></span>onDestroy()</h2>
+<a id="a7f048dfad5b1bf9111d7b06c332d851c" name="a7f048dfad5b1bf9111d7b06c332d851c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7f048dfad5b1bf9111d7b06c332d851c">&#9670;&#160;</a></span>onDestroy()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -429,9 +439,19 @@ Functions</h2></td></tr>
         <tr>
           <td class="memname">MODULES_EXPORT <a class="el" href="classvoid.html">void</a> Engine::Debug::Tasks::onDestroy </td>
           <td>(</td>
-          <td class="paramtype">size_t&#160;</td>
-          <td class="paramname"><em>id</em></td><td>)</td>
+          <td class="paramtype"><a class="el" href="struct_engine_1_1_threading_1_1_task_queue.html">Threading::TaskQueue</a> *&#160;</td>
+          <td class="paramname"><em>queue</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
           <td></td>
+          <td class="paramtype">size_t&#160;</td>
+          <td class="paramname"><em>id</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
         </tr>
       </table>
 </div><div class="memdoc">
@@ -441,7 +461,7 @@ Functions</h2></td></tr>
 </div><!-- contents -->
 <!-- start footer part -->
 <hr class="footer"/><address class="footer"><small>
-Generated on Fri Dec 11 2026 00:24:04 for Madgine - Doxygen Documentation by&#160;<a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.5
+Generated on Fri Dec 11 2026 14:30:43 for Madgine - Doxygen Documentation by&#160;<a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.5
 </small></address>
 </body>
 </html>

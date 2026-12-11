@@ -313,6 +313,10 @@ Classes</h2></td></tr>
 Public Member Functions</h2></td></tr>
 <tr class="memitem:aa365d7b8e63fadeb056d4aefe7621862"><td class="memItemLeft" align="right" valign="top">const std::deque&lt; <a class="el" href="struct_engine_1_1_debug_1_1_tasks_1_1_task_tracker_1_1_event.html">Event</a> &gt; &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="struct_engine_1_1_debug_1_1_tasks_1_1_task_tracker.html#aa365d7b8e63fadeb056d4aefe7621862">events</a> () const</td></tr>
 <tr class="separator:aa365d7b8e63fadeb056d4aefe7621862"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a6bc38dda18510e0f426a3ec5cad53279"><td class="memItemLeft" align="right" valign="top">size_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="struct_engine_1_1_debug_1_1_tasks_1_1_task_tracker.html#a6bc38dda18510e0f426a3ec5cad53279">onAssign</a> (const char *name)</td></tr>
+<tr class="separator:a6bc38dda18510e0f426a3ec5cad53279"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a90271a07afb434fdc835a7238b429f60"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classvoid.html">void</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="struct_engine_1_1_debug_1_1_tasks_1_1_task_tracker.html#a90271a07afb434fdc835a7238b429f60">onDestroy</a> (size_t id)</td></tr>
+<tr class="separator:a90271a07afb434fdc835a7238b429f60"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a0fe2d6477d6c16b7151905aa1517f619"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classvoid.html">void</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="struct_engine_1_1_debug_1_1_tasks_1_1_task_tracker.html#a0fe2d6477d6c16b7151905aa1517f619">onEnter</a> (size_t id, std::chrono::high_resolution_clock::time_point timePoint=std::chrono::high_resolution_clock::now())</td></tr>
 <tr class="separator:a0fe2d6477d6c16b7151905aa1517f619"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a8e8cda4d0d9dd1235b8c74d648bebeac"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classvoid.html">void</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="struct_engine_1_1_debug_1_1_tasks_1_1_task_tracker.html#a8e8cda4d0d9dd1235b8c74d648bebeac">onResume</a> (size_t id, uint16_t depth, std::chrono::high_resolution_clock::time_point timePoint=std::chrono::high_resolution_clock::now())</td></tr>
@@ -321,17 +325,13 @@ Public Member Functions</h2></td></tr>
 <tr class="separator:a9f0c7d0615bccb23ca0b9c3073f2efc5"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a39cf4a7ec56888d2cd7671ac0d901238"><td class="memItemLeft" align="right" valign="top">uint16_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="struct_engine_1_1_debug_1_1_tasks_1_1_task_tracker.html#a39cf4a7ec56888d2cd7671ac0d901238">onSuspend</a> (size_t id, std::chrono::high_resolution_clock::time_point timePoint=std::chrono::high_resolution_clock::now())</td></tr>
 <tr class="separator:a39cf4a7ec56888d2cd7671ac0d901238"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a4a1bc1dbabfc6b7c4778acfc0580c01a"><td class="memItemLeft" align="right" valign="top">std::set&lt; size_t &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="struct_engine_1_1_debug_1_1_tasks_1_1_task_tracker.html#a4a1bc1dbabfc6b7c4778acfc0580c01a">tasksInFlight</a> ()</td></tr>
+<tr class="separator:a4a1bc1dbabfc6b7c4778acfc0580c01a"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-static-methods" name="pub-static-methods"></a>
 Static Public Member Functions</h2></td></tr>
-<tr class="memitem:a299f784a1b0626d68fdbb011d7f004e1"><td class="memItemLeft" align="right" valign="top">static const std::source_location &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="struct_engine_1_1_debug_1_1_tasks_1_1_task_tracker.html#a299f784a1b0626d68fdbb011d7f004e1">getTraceback</a> (size_t id)</td></tr>
-<tr class="separator:a299f784a1b0626d68fdbb011d7f004e1"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:accb83f96d8ad27a15951a5d29e4a847d"><td class="memItemLeft" align="right" valign="top">static size_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="struct_engine_1_1_debug_1_1_tasks_1_1_task_tracker.html#accb83f96d8ad27a15951a5d29e4a847d">onAssign</a> (std::source_location location)</td></tr>
-<tr class="separator:accb83f96d8ad27a15951a5d29e4a847d"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a90271a07afb434fdc835a7238b429f60"><td class="memItemLeft" align="right" valign="top">static <a class="el" href="classvoid.html">void</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="struct_engine_1_1_debug_1_1_tasks_1_1_task_tracker.html#a90271a07afb434fdc835a7238b429f60">onDestroy</a> (size_t id)</td></tr>
-<tr class="separator:a90271a07afb434fdc835a7238b429f60"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:adb26f8aa51188dd4f14760ae21b8f01d"><td class="memItemLeft" align="right" valign="top">static std::deque&lt; std::source_location &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="struct_engine_1_1_debug_1_1_tasks_1_1_task_tracker.html#adb26f8aa51188dd4f14760ae21b8f01d">tasksInFlight</a> ()</td></tr>
-<tr class="separator:adb26f8aa51188dd4f14760ae21b8f01d"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a5b23481359eb8bac33a77b152930bb4b"><td class="memItemLeft" align="right" valign="top">static const char *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="struct_engine_1_1_debug_1_1_tasks_1_1_task_tracker.html#a5b23481359eb8bac33a77b152930bb4b">getTaskName</a> (size_t id)</td></tr>
+<tr class="separator:a5b23481359eb8bac33a77b152930bb4b"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-attribs" name="pub-attribs"></a>
 Public Attributes</h2></td></tr>
@@ -341,28 +341,20 @@ Public Attributes</h2></td></tr>
 <tr class="separator:a2753b44753287d7c9b8aaa08621f0a30"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
 <h2 class="groupheader">Member Function Documentation</h2>
-<a id="accb83f96d8ad27a15951a5d29e4a847d" name="accb83f96d8ad27a15951a5d29e4a847d"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#accb83f96d8ad27a15951a5d29e4a847d">&#9670;&#160;</a></span>onAssign()</h2>
+<a id="a6bc38dda18510e0f426a3ec5cad53279" name="a6bc38dda18510e0f426a3ec5cad53279"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6bc38dda18510e0f426a3ec5cad53279">&#9670;&#160;</a></span>onAssign()</h2>
 
 <div class="memitem">
 <div class="memproto">
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
       <table class="memname">
         <tr>
           <td class="memname">size_t Engine::Debug::Tasks::TaskTracker::onAssign </td>
           <td>(</td>
-          <td class="paramtype">std::source_location&#160;</td>
-          <td class="paramname"><em>location</em></td><td>)</td>
+          <td class="paramtype">const char *&#160;</td>
+          <td class="paramname"><em>name</em></td><td>)</td>
           <td></td>
         </tr>
       </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel">static</span></span>  </td>
-  </tr>
-</table>
 </div><div class="memdoc">
 
 </div>
@@ -490,9 +482,6 @@ Public Attributes</h2></td></tr>
 
 <div class="memitem">
 <div class="memproto">
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
       <table class="memname">
         <tr>
           <td class="memname"><a class="el" href="classvoid.html">void</a> Engine::Debug::Tasks::TaskTracker::onDestroy </td>
@@ -502,17 +491,12 @@ Public Attributes</h2></td></tr>
           <td></td>
         </tr>
       </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel">static</span></span>  </td>
-  </tr>
-</table>
 </div><div class="memdoc">
 
 </div>
 </div>
-<a id="a299f784a1b0626d68fdbb011d7f004e1" name="a299f784a1b0626d68fdbb011d7f004e1"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a299f784a1b0626d68fdbb011d7f004e1">&#9670;&#160;</a></span>getTraceback()</h2>
+<a id="a5b23481359eb8bac33a77b152930bb4b" name="a5b23481359eb8bac33a77b152930bb4b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5b23481359eb8bac33a77b152930bb4b">&#9670;&#160;</a></span>getTaskName()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -521,7 +505,7 @@ Public Attributes</h2></td></tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">const std::source_location &amp; Engine::Debug::Tasks::TaskTracker::getTraceback </td>
+          <td class="memname">const char * Engine::Debug::Tasks::TaskTracker::getTaskName </td>
           <td>(</td>
           <td class="paramtype">size_t&#160;</td>
           <td class="paramname"><em>id</em></td><td>)</td>
@@ -554,27 +538,19 @@ Public Attributes</h2></td></tr>
 
 </div>
 </div>
-<a id="adb26f8aa51188dd4f14760ae21b8f01d" name="adb26f8aa51188dd4f14760ae21b8f01d"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#adb26f8aa51188dd4f14760ae21b8f01d">&#9670;&#160;</a></span>tasksInFlight()</h2>
+<a id="a4a1bc1dbabfc6b7c4778acfc0580c01a" name="a4a1bc1dbabfc6b7c4778acfc0580c01a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4a1bc1dbabfc6b7c4778acfc0580c01a">&#9670;&#160;</a></span>tasksInFlight()</h2>
 
 <div class="memitem">
 <div class="memproto">
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">std::deque&lt; std::source_location &gt; Engine::Debug::Tasks::TaskTracker::tasksInFlight </td>
+          <td class="memname">std::set&lt; size_t &gt; Engine::Debug::Tasks::TaskTracker::tasksInFlight </td>
           <td>(</td>
           <td class="paramname"></td><td>)</td>
           <td></td>
         </tr>
       </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel">static</span></span>  </td>
-  </tr>
-</table>
 </div><div class="memdoc">
 
 </div>
@@ -615,7 +591,7 @@ Public Attributes</h2></td></tr>
 </div><!-- contents -->
 <!-- start footer part -->
 <hr class="footer"/><address class="footer"><small>
-Generated on Fri Dec 11 2026 00:24:04 for Madgine - Doxygen Documentation by&#160;<a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.5
+Generated on Fri Dec 11 2026 14:30:43 for Madgine - Doxygen Documentation by&#160;<a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.5
 </small></address>
 </body>
 </html>
