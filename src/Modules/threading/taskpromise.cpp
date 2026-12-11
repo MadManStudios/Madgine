@@ -21,7 +21,7 @@ namespace Threading {
         if (mQueue) {
             mQueue->unregisterTaskInFlight(this);
 #if ENABLE_TASK_TRACKING
-            Debug::Tasks::onDestroy(mTrackingId);
+            Debug::Tasks::onDestroy(mQueue, mTrackingId);
 #endif
         }
         if (mState)
@@ -59,7 +59,7 @@ namespace Threading {
     void TaskInitialSuspend::await_resume(std::source_location location) noexcept
     {
 #if ENABLE_TASK_TRACKING
-        mPromise->mTrackingId = Debug::Tasks::onAssign(std::move(location));
+        mPromise->mTrackingId = Debug::Tasks::onAssign(mPromise->mQueue, location.function_name());
         if (!mPromise->mThenReturn)
             Debug::Tasks::onResume(mPromise->mTrackingId, 0);
 #endif

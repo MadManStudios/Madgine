@@ -12,14 +12,16 @@ namespace Debug {
 
         static std::mutex sMutex;
 
-        static std::deque<std::source_location> sTasksInFlight;
+        static std::deque<const char *> sTaskNames;
 
-        size_t TaskTracker::onAssign(std::source_location location)
+        size_t TaskTracker::onAssign(const char *name)
         {
             std::lock_guard guard { sMutex };
 
-            sTasksInFlight.emplace_back(std::move(location));
-            return sTasksInFlight.size();
+            sTaskNames.emplace_back(name);
+            size_t id = sTaskNames.size();
+            mTasksInFlight.insert(id);
+            return id;
         }
 
         void TaskTracker::onEnter(size_t id, std::chrono::high_resolution_clock::time_point timePoint)
@@ -54,16 +56,16 @@ namespace Debug {
 
         void TaskTracker::onDestroy(size_t id)
         {
-            //std::lock_guard guard { mMutex };
+            std::lock_guard guard { mMutex };
             //mEvents.emplace_back(Event::DESTROY, ident);
-            //auto count = mTasksInFlight.erase(ident);
-            //assert(count == 1);
+            auto count = mTasksInFlight.erase(id);
+            assert(count == 1);
         }
 
-        const std::source_location &TaskTracker::getTraceback(size_t id)
+        const char *TaskTracker::getTaskName(size_t id)
         {
             std::lock_guard guard { sMutex };
-            return sTasksInFlight.at(id - 1);
+            return sTaskNames.at(id - 1);
         }
 
         const std::deque<TaskTracker::Event> &TaskTracker::events() const
@@ -71,15 +73,15 @@ namespace Debug {
             return mEvents;
         }
 
-        std::deque<std::source_location> TaskTracker::tasksInFlight()
+        std::set<size_t> TaskTracker::tasksInFlight()
         {
-            std::lock_guard guard { sMutex };
-            return sTasksInFlight;
+            std::lock_guard guard { mMutex };
+            return mTasksInFlight;
         }
 
-        size_t onAssign(std::source_location location)
+        size_t onAssign(Threading::TaskQueue *queue, const char *name)
         {
-            return TaskTracker::onAssign(std::move(location));
+            return queue->mTracker.onAssign(name);
         }
 
         void onEnter(size_t id)
@@ -102,9 +104,9 @@ namespace Debug {
             return Threading::TaskQueue::currentThreadQueue()->mTracker.onSuspend(id);
         }
 
-        void onDestroy(size_t id)
+        void onDestroy(Threading::TaskQueue *queue, size_t id)
         {
-            TaskTracker::onDestroy(id);
+            queue->mTracker.onDestroy(id);
         }
     }
 

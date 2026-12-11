@@ -34,6 +34,18 @@ namespace Render {
         ID3D12CommandQueue *queue();
 
 #if ENABLE_TASK_TRACKING
+        struct TaskTrackerHelper {
+            DirectX12CommandAllocator *mAllocator;
+            ID3D12GraphicsCommandList *mList;
+            size_t mTrackingId;
+            TaskTrackerHelper(DirectX12CommandAllocator *allocator, ID3D12GraphicsCommandList *list, size_t trackingId);
+            ~TaskTrackerHelper();
+        };
+        TaskTrackerHelper trackTask(ID3D12GraphicsCommandList *list, size_t trackingId)
+        {
+            return { this, list, trackingId };
+        }
+
         Debug::Tasks::TaskTracker mTracker;
         size_t mTrackingId = 0;
 #endif
@@ -56,6 +68,9 @@ namespace Render {
         Debug::Profiler::ProcessStats mStats;
         struct PendingStats {
             size_t mIndex;
+#    if ENABLE_TASK_TRACKING
+            std::vector<std::pair<size_t, Debug::Tasks::TaskTracker::Event::Type>> mEvents;
+#    endif
         };
         PendingStats mPendingStats;
 #endif

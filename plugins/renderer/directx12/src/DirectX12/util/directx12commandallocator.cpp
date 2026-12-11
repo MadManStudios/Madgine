@@ -68,7 +68,7 @@ namespace Render {
 #endif
 
 #if ENABLE_TASK_TRACKING
-        mTrackingId = mTracker.onAssign(std::source_location::current());
+        mTrackingId = mTracker.onAssign("Command List");
 #endif
 
         mLastCompletedFenceValue = 5;
@@ -118,7 +118,7 @@ namespace Render {
 
 #if ENABLE_PROFILER
         if (mType != D3D12_COMMAND_LIST_TYPE_COPY) {
-            size_t index = mTimestampHeap->allocate(2);
+            size_t index = mTimestampHeap->allocate(1024);
             list->EndQuery(mTimestampHeap->resource(), D3D12_QUERY_TYPE_TIMESTAMP, index);
             mPendingStats.mIndex = index;
         }
@@ -131,40 +131,59 @@ namespace Render {
     {
 #if ENABLE_PROFILER
         if (mType != D3D12_COMMAND_LIST_TYPE_COPY) {
-            list->EndQuery(mTimestampHeap->resource(), D3D12_QUERY_TYPE_TIMESTAMP, mPendingStats.mIndex + 1);
+            list->EndQuery(mTimestampHeap->resource(), D3D12_QUERY_TYPE_TIMESTAMP, mPendingStats.mIndex + 1 + mPendingStats.mEvents.size());
             struct ProfileHelper {
-                ProfileHelper(std::pair<uint64_t, uint64_t> *data, DirectX12CommandAllocator *allocator)
+                ProfileHelper(uint64_t *data, DirectX12CommandAllocator *allocator, std::vector<std::pair<size_t, Debug::Tasks::TaskTracker::Event::Type>> events)
                     : mData(data)
                     , mAllocator(allocator)
+                    , mEvents(std::move(events))
                 {
                 }
                 ~ProfileHelper()
                 {
-                    uint64_t diff = mData->second - mData->first;
+                    size_t endIndex = 1;
+#    if ENABLE_TASK_TRACKING
+                    auto toTimePoint = [&](size_t index) {
+                        return std::chrono::high_resolution_clock::time_point {
+                            std::chrono::nanoseconds {
+                                static_cast<long long>((mData[index] - mAllocator->mGPUTimestampOffset) / mAllocator->mGPUFrequency) }
+                        };
+                    };
+
+                    mAllocator->mTracker.onResume(mAllocator->mTrackingId, 0, toTimePoint(0));
+
+                    endIndex += mEvents.size();
+                    for (size_t i = 0; i < mEvents.size(); ++i) {
+                        auto &[id, type] = mEvents[i];
+                        switch (type) {
+                        case Debug::Tasks::TaskTracker::Event::ENTER:
+                            mAllocator->mTracker.onEnter(id, toTimePoint(i + 1));
+                            break;
+                        case Debug::Tasks::TaskTracker::Event::RETURN:
+                            mAllocator->mTracker.onReturn(id, toTimePoint(i + 1));
+                            break;
+                        default:
+                            std::terminate();
+                        }
+                    }
+
+                    size_t depth = mAllocator->mTracker.onSuspend(mAllocator->mTrackingId, toTimePoint(endIndex));
+                    assert(depth == 0);
+#    endif
+
+                    uint64_t diff = mData[endIndex] - mData[0];
                     std::chrono::nanoseconds time { static_cast<uint64_t>(diff / mAllocator->mGPUFrequency) };
                     mAllocator->mProfiler.mStats.updateChild(&mAllocator->mStats, mAllocator->mStats.inject(time));
-
-#    if ENABLE_TASK_TRACKING
-                    std::chrono::high_resolution_clock::time_point startTimePoint {
-                        std::chrono::nanoseconds {
-                            static_cast<long long>((mData->first - mAllocator->mGPUTimestampOffset) / mAllocator->mGPUFrequency) }
-                    };
-                    std::chrono::high_resolution_clock::time_point endTimePoint {
-                        std::chrono::nanoseconds {
-                            static_cast<long long>((mData->second - mAllocator->mGPUTimestampOffset) / mAllocator->mGPUFrequency) }
-                    };
-                    mAllocator->mTracker.onResume(mAllocator->mTrackingId, 0, startTimePoint);
-                    mAllocator->mTracker.onSuspend(mAllocator->mTrackingId, endTimePoint);
-#    endif
                 }
-                std::pair<uint64_t, uint64_t> *mData;
+                uint64_t *mData;
                 DirectX12CommandAllocator *mAllocator;
+                std::vector<std::pair<size_t, Debug::Tasks::TaskTracker::Event::Type>> mEvents;
             };
-            void *address = DirectX12RenderContext::getSingleton().mReadbackAllocator.allocate(sizeof(std::pair<uint64_t, uint64_t>)).mAddress;
+            void *address = DirectX12RenderContext::getSingleton().mReadbackAllocator.allocate((mPendingStats.mEvents.size() + 2) * sizeof(uint64_t)).mAddress;
             auto [res, offset] = DirectX12RenderContext::getSingleton().mReadbackMemoryHeap.resolve(address);
-            list->ResolveQueryData(mTimestampHeap->resource(), D3D12_QUERY_TYPE_TIMESTAMP, mPendingStats.mIndex, 2, res, offset);
+            list->ResolveQueryData(mTimestampHeap->resource(), D3D12_QUERY_TYPE_TIMESTAMP, mPendingStats.mIndex, mPendingStats.mEvents.size() + 2, res, offset);
 
-            discardResources.emplace_back(Any::inplace<ProfileHelper>, static_cast<std::pair<uint64_t, uint64_t> *>(address), this);
+            discardResources.emplace_back(Any::inplace<ProfileHelper>, static_cast<uint64_t *>(address), this, std::move(mPendingStats.mEvents));
         }
 #endif
 
@@ -224,6 +243,22 @@ namespace Render {
     {
         return mCommandQueue;
     }
+
+#if ENABLE_TASK_TRACKING
+    DirectX12CommandAllocator::TaskTrackerHelper::TaskTrackerHelper(DirectX12CommandAllocator *allocator, ID3D12GraphicsCommandList *list, size_t trackingId)
+        : mAllocator(allocator)
+        , mList(list)
+        , mTrackingId(trackingId)
+    {        
+        mAllocator->mPendingStats.mEvents.emplace_back(mTrackingId, Debug::Tasks::TaskTracker::Event::ENTER);
+        mList->EndQuery(mAllocator->mTimestampHeap->resource(), D3D12_QUERY_TYPE_TIMESTAMP, mAllocator->mPendingStats.mIndex + mAllocator->mPendingStats.mEvents.size());
+    }
+    DirectX12CommandAllocator::TaskTrackerHelper::~TaskTrackerHelper()
+    {
+        mAllocator->mPendingStats.mEvents.emplace_back(mTrackingId, Debug::Tasks::TaskTracker::Event::RETURN);
+        mList->EndQuery(mAllocator->mTimestampHeap->resource(), D3D12_QUERY_TYPE_TIMESTAMP, mAllocator->mPendingStats.mIndex + mAllocator->mPendingStats.mEvents.size());
+    }
+#endif
 
 }
 }

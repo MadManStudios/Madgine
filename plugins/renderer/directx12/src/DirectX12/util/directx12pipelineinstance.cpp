@@ -25,6 +25,9 @@ namespace Render {
         , mConstantBufferSizes(config.bufferSizes)
         , mDepthChecking(config.depthChecking)
         , mDepthWriting(config.depthWriting)
+#if ENABLE_TASK_TRACKING
+        , mTrackingId(DirectX12RenderContext::getSingleton().graphicsQueue()->mTracker.onAssign(mPipeline.name().data()))
+#endif
     {
         mConstantGPUAddresses.resize(config.bufferSizes.size());
         for (size_t &size : mConstantBufferSizes)
@@ -67,7 +70,7 @@ namespace Render {
 
     void DirectX12PipelineInstance::bindRootSignature(DirectX12RenderTarget *target) const
     {
-        target->mCommandList.bindRootSignature(mPipeline->rootSignature());        
+        target->mCommandList.bindRootSignature(mPipeline->rootSignature());
     }
 
     Memory::WritableByteBuffer DirectX12PipelineInstance::mapParameters(size_t index)
@@ -106,6 +109,9 @@ namespace Render {
 
         assert(elementCount <= mElementCount);
 
+#if ENABLE_TASK_TRACKING
+        auto tracker = DirectX12RenderContext::getSingleton().graphicsQueue()->trackTask(commandList, mTrackingId);
+#endif
         if (mHasIndices) {
             assert(indexOffset);
             commandList->DrawIndexedInstanced(elementCount, 1, indexOffset, vertexOffset, 0);
@@ -122,6 +128,9 @@ namespace Render {
         if (!bind(target, mFormat, mGroupSize))
             return;
 
+#if ENABLE_TASK_TRACKING
+        auto tracker = DirectX12RenderContext::getSingleton().graphicsQueue()->trackTask(commandList, mTrackingId);
+#endif
         if (mHasIndices) {
             commandList->DrawIndexedInstanced(mElementCount, count, 0, 0, 0);
         } else {

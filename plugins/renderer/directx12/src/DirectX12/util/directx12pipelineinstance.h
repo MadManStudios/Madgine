@@ -45,6 +45,10 @@ namespace Render {
         mutable UINT mElementCount;
         mutable VertexFormat mFormat;
         mutable size_t mGroupSize;
+
+#if ENABLE_TASK_TRACKING
+        size_t mTrackingId;
+#endif
     };
 
 }

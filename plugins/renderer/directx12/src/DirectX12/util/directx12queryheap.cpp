@@ -7,7 +7,7 @@
 namespace Engine {
 namespace Render {
 
-    static constexpr size_t sHeapSize = 32;
+    static constexpr size_t sHeapSize = 65536;
 
     DirectX12QueryHeap::DirectX12QueryHeap(D3D12_QUERY_HEAP_TYPE type)
         : mType(type)

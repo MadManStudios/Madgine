@@ -189,7 +189,7 @@ namespace Tools {
                 mHoveredAssignTimepoint = mStart;
             } else if (mHoveredId) {
                 ImGui::BeginTooltip();
-                ImGui::Text("%s", Debug::Tasks::TaskTracker::getTraceback(mHoveredId).function_name());
+                ImGui::Text("%s", Debug::Tasks::TaskTracker::getTaskName(mHoveredId));
                 if (ImGui::IsKeyDown(ImGuiMod_Ctrl)) {
                     std::chrono::steady_clock::time_point last = std::chrono::steady_clock::time_point::min();
                     std::lock_guard guard { mHoveredTracker->mMutex };
@@ -216,7 +216,7 @@ namespace Tools {
                             diff = std::chrono::duration_cast<std::chrono::duration<float, std::milli>>(event.mTimePoint - last).count();
                         }
                         last = event.mTimePoint;
-                        ImGui::Text("%s: (%hu) %s, %f ms", type.c_str(), event.mDepth, Debug::Tasks::TaskTracker::getTraceback(event.mIdentifier).function_name(), diff);
+                        ImGui::Text("%s: (%hu) %s, %f ms", type.c_str(), event.mDepth, Debug::Tasks::TaskTracker::getTaskName(event.mIdentifier), diff);
                     }
                 }
                 ImGui::EndTooltip();
@@ -230,7 +230,7 @@ namespace Tools {
                     if (ImGui::TreeNode("tasks", "Tasks in Flight")) {
                         std::lock_guard guard { tracker.mMutex };
                         for (auto &stacktrace : tracker.tasksInFlight()) {
-                            ImGui::Text("%s", stacktrace.function_name());
+                            ImGui::Text("%s", Debug::Tasks::TaskTracker::getTaskName(stacktrace));
                         }
                         ImGui::TreePop();
                     }
@@ -253,7 +253,7 @@ namespace Tools {
                                 type = "SUSPEND";
                                 break;
                             }
-                            ImGui::Text("%s: (%hu) %s", type.c_str(), event.mDepth, event.mIdentifier ? Debug::Tasks::TaskTracker::getTraceback(event.mIdentifier).function_name() : "");
+                            ImGui::Text("%s: (%hu) %s", type.c_str(), event.mDepth, event.mIdentifier ? Debug::Tasks::TaskTracker::getTaskName(event.mIdentifier) : "");
                             if (i++ == 1000)
                                 break;
                         }
