@@ -180,7 +180,7 @@ cpack_add_component(AnimationLoader
 cpack_add_component(ImageLoader
 	GROUP ResourcesGroup
 	REQUIRED)		
-cpack_add_component(MeshLoader
+cpack_add_component(RenderLoaders
 	GROUP ResourcesGroup
 	REQUIRED)		
 cpack_add_component(SkeletonLoader

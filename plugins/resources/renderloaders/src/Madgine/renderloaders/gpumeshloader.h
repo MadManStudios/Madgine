@@ -9,11 +9,11 @@
 namespace Engine {
 namespace Render {
 
-    struct MADGINE_MESHLOADER_EXPORT GPUMeshLoader : Resources::VirtualResourceLoaderBase<GPUMeshLoader, GPUMeshData, std::list<Placeholder<0>>, Threading::WorkGroupStorage> {
+    struct MADGINE_RENDERLOADERS_EXPORT GPUMeshLoader : Resources::VirtualResourceLoaderBase<GPUMeshLoader, GPUMeshData, std::list<Placeholder<0>>, Threading::WorkGroupStorage> {
 
         using Base = VirtualResourceLoaderBase<GPUMeshLoader, GPUMeshData, std::list<Placeholder<0>>, Threading::WorkGroupStorage>;
 
-        struct MADGINE_MESHLOADER_EXPORT Handle : Base::Handle {
+        struct MADGINE_RENDERLOADERS_EXPORT Handle : Base::Handle {
             using Base::Handle::Handle;
             Handle(Base::Handle handle)
                 : Base::Handle(std::move(handle))

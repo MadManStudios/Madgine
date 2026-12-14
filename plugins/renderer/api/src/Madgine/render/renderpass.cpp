@@ -4,6 +4,8 @@
 
 #include "Generic/containers/safeiterator.h"
 
+#include "Madgine/render/pipelineinstance.h"
+
 #include "Meta/reflect/metatable_impl.h"
 
 #include "renderdata.h"
@@ -15,9 +17,13 @@ METATABLE_END(Engine::Render::RenderPass)
 namespace Engine {
 namespace Render {
 
+    RenderPass::RenderPass() = default;
+    RenderPass::~RenderPass() = default;
+
     void RenderPass::shutdown(RenderTarget *target)
     {
-        mPipeline.reset();
+        mDefaultPipeline.reset();
+        mPipelineInstance.reset();
     }
 
     void RenderPass::preRender(std::vector<Threading::TaskFuture<RenderFuture>> &dependencies, RenderContext *context)
@@ -42,7 +48,7 @@ namespace Render {
     {
         auto it = std::ranges::find(mDependencies, dep);
         assert(it != mDependencies.end());
-        mDependencies.erase(it);        
+        mDependencies.erase(it);
     }
 
     size_t RenderPass::iterations() const
@@ -70,9 +76,15 @@ namespace Render {
         return false;
     }
 
-    void RenderPass::setupImpl(RenderTarget *target, ShaderObjectPtr vs, ShaderObjectPtr ps, std::vector<size_t> bufferSizes, bool depthChecking)
+    void RenderPass::setupImpl(RenderTarget *target, ShaderObjectPtr vs, ShaderObjectPtr ps, bool depthChecking)
     {
-        mPipeline.create({ .vs = vs, .ps = ps, .bufferSizes = std::move(bufferSizes), .depthChecking = depthChecking });
+        PipelineSignature signature = vs->signature();
+        if (ps) {
+            signature = signature.merge(ps->signature());
+        }
+
+        mPipelineInstance = PipelineLoader::getSingleton().createInstance({ .bufferSizes = signature.mBufferSizes, .depthChecking = depthChecking });
+        mDefaultPipeline.loadFromConfig({ .vs = vs, .ps = ps });
     }
 
 }

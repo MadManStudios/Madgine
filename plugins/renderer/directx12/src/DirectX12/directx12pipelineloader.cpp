@@ -2,7 +2,7 @@
 
 #include "directx12pipelineloader.h"
 
-#include "Madgine/codegen/codegen_shader.h"
+#include "Madgine/render/pipelineinstance.h"
 
 #include "Meta/reflect/metatable_impl.h"
 #include "Meta/serialize/serializetable_impl.h"
@@ -20,9 +20,26 @@ namespace Render {
     {
     }
 
-    bool DirectX12PipelineLoader::loadImpl(DirectX12Pipeline &pipeline, const ResourceDataInfo &info)
+    Threading::Task<bool> DirectX12PipelineLoader::loadImpl(DirectX12Pipeline &pipeline, const ResourceDataInfo &info)
     {
-        throw 0;
+        const PipelineConfiguration &config = info.resource()->mConfiguration;
+
+        pipeline.setName(info.resource()->name());
+        DirectX12VertexShaderLoader::Handle vertexShader;
+        PipelineSignature signature = config.vs->signature();
+        if (!co_await vertexShader.load(config.vs)) {
+            LOG_ERROR("Failed to load VS '" << config.vs << "'!");
+            co_return false;
+        }
+        DirectX12PixelShaderLoader::Handle pixelShader;
+        if (config.ps) {
+            signature = signature.merge(config.ps->signature());
+        }
+        if (config.ps && !co_await pixelShader.load(config.ps)) {
+            LOG_ERROR("Failed to load PS '" << config.ps << "'!");
+            co_return false;
+        }
+        co_return pipeline.link(std::move(signature), std::move(vertexShader), std::move(pixelShader));        
     }
 
     void DirectX12PipelineLoader::unloadImpl(DirectX12Pipeline &pipeline)
@@ -30,36 +47,9 @@ namespace Render {
         pipeline.reset();
     }
 
-    Threading::Task<bool> DirectX12PipelineLoader::create(Instance &instance, PipelineConfiguration config)
+    PipelineLoader::Instance DirectX12PipelineLoader::createInstance(InstanceConfiguration config)
     {
-        std::string name = config.vs->name() + "|";
-        if (config.ps)
-            name += config.ps->name();
-
-        Handle pipeline;
-        if (!co_await pipeline.create(name, {}, [config](DirectX12PipelineLoader *loader, DirectX12Pipeline &pipeline, const ResourceDataInfo &info) -> Threading::Task<bool> {
-                pipeline.setName(info.resource()->name());
-                DirectX12VertexShaderLoader::Handle vertexShader;
-                PipelineSignature signature = config.vs->signature();
-                if (!co_await vertexShader.load(config.vs)) {
-                    LOG_ERROR("Failed to load VS '" << config.vs << "'!");
-                    co_return false;
-                }
-                DirectX12PixelShaderLoader::Handle pixelShader;
-                if (config.ps) {
-                    signature = signature.merge(config.ps->signature());
-                }
-                if (config.ps && !co_await pixelShader.load(config.ps)) {
-                    LOG_ERROR("Failed to load PS '" << config.ps << "'!");
-                    co_return false;
-                }
-                co_return pipeline.link(std::move(signature), std::move(vertexShader), std::move(pixelShader));
-            }))
-            co_return false;
-
-        instance = std::make_unique<DirectX12PipelineInstance>(config, std::move(pipeline));
-
-        co_return true;
+        return std::make_unique<DirectX12PipelineInstance>(config);
     }
 
     Threading::TaskQueue &DirectX12PipelineLoader::loadingTaskQueue() const

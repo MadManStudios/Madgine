@@ -50,8 +50,6 @@ namespace Render {
 
         const Platform::ReleasePtr<ID3D12PipelineState> &get(VertexFormat vertexFormat, size_t groupSize, DirectX12RenderTarget *target, bool depthChecking = true, bool depthWriting = true) const;
 
-        // const std::array<std::array<std::array<ReleasePtr<ID3D12PipelineState>, 3>, 3>, 3> *ptr() const;
-
         void reset();
 
         void setName(std::string_view name);
@@ -66,7 +64,7 @@ namespace Render {
 
         std::string mName;
 
-        ID3D12RootSignature *mRootSignature = nullptr;
+        ID3D12RootSignature *mRootSignature = nullptr;        
     };
 
 }

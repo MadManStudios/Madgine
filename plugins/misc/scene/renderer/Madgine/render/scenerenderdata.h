@@ -2,10 +2,10 @@
 
 #include "Modules/threading/customclock.h"
 
-#include "Madgine/meshloader/gpumeshdata.h"
-#include "Madgine/meshloader/gpumeshloader.h"
 #include "Madgine/render/renderdata.h"
 #include "Madgine/render/resourceblock.h"
+#include "Madgine/renderloaders/gpumeshloader.h"
+#include "Madgine/renderloaders/shaderobject.h"
 #include "Madgine/scene/entity/components/transform.h"
 
 namespace Engine {
@@ -27,6 +27,7 @@ namespace Render {
         GPUMeshLoader::Handle mMesh;
         bool mCastShadows = true;
         GPUPtr<Math::Matrix4[]> mBones;
+        TypedShaderObjectPtr<"LightingInput", "FragmentData", type_pack<HLSL::Generic>> mMaterialShader;
         ResourceBlock mResource;
         Math::Vector4 mDiffuseColor { 1.0f, 1.0f, 1.0f, 1.0f };
         Math::Vector3 mEmissiveColor = Math::Vector3::ZERO;
@@ -59,7 +60,6 @@ namespace Render {
         bool interpolating() const;
 
         CameraSceneRenderData &registerCamera(Camera &camera);
-        
 
     protected:
         Threading::TaskQueue &queue(RenderContext *) override;

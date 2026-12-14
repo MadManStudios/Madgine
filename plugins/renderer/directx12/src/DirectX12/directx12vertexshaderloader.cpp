@@ -5,7 +5,8 @@
 #include "Platform/filesystem/fsapi.h"
 #include "Platform/process/processapi.h"
 
-#include "Madgine/render/shadercache.h"
+#include "Madgine/render/pipelineloader.h"
+#include "Madgine/renderloaders/shaderobject.h"
 
 #include "Meta/reflect/metatable_impl.h"
 #include "Meta/serialize/serializetable_impl.h"
@@ -47,7 +48,7 @@ namespace Render {
 #ifndef NDEBUG
             entrypoint = object->entrypoint();
 #endif
-            co_await ShaderCache::generate(p, object, "HLSL", ShaderType::VertexShader);
+            co_await PipelineLoader::generate(p, *object, "HLSL", ShaderType::VertexShader);
         }
 
         if (!Platform::Filesystem::exists(p))
@@ -122,7 +123,7 @@ namespace Render {
 
     Threading::TaskFuture<bool> DirectX12VertexShaderLoader::Handle::load(ShaderObjectPtr object, DirectX12VertexShaderLoader *loader)
     {
-        return Base::Handle::create(object->name(), ShaderCache::directory() / (object->entrypoint() + ".vs_hlsl"), [object](DirectX12VertexShaderLoader *loader, Platform::ReleasePtr<IDxcBlob> &shader, const ResourceDataInfo &info) { return loader->generate(shader, info, object); }, loader);
+        return Base::Handle::create(object->name(), shaderCacheDirectory() / (object->entrypoint() + ".vs_hlsl"), [object](DirectX12VertexShaderLoader *loader, Platform::ReleasePtr<IDxcBlob> &shader, const ResourceDataInfo &info) { return loader->generate(shader, info, object); }, loader);
     }
 }
 }

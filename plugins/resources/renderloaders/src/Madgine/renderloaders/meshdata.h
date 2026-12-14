@@ -12,15 +12,6 @@ namespace Render {
 
     struct MeshData {
 
-        struct Material {
-            std::string mName;
-            std::string mDiffuseName;
-            std::string mEmissiveName;
-            Math::Vector4 mDiffuseColor = Math::Vector4::UNIT_SCALE;
-            // Light emitted by the surface itself (added after lighting, e.g. lamps, displays)
-            Math::Vector3 mEmissiveColor = Math::Vector3::ZERO;
-        };
-
         template <typename VertexType>
         static Math::AABB calculateAABB(const std::vector<VertexType> &vertices)
         {
@@ -39,13 +30,12 @@ namespace Render {
         MeshData() = default;
 
         template <typename VertexType>
-        MeshData(size_t groupSize, std::vector<VertexType> vertices, std::vector<uint32_t> indices = {}, std::vector<Material> materials = {})
+        MeshData(size_t groupSize, std::vector<VertexType> vertices, std::vector<uint32_t> indices = {})
             : mFormat(type_holder<VertexType>)
             , mAABB(calculateAABB(vertices))
             , mGroupSize(groupSize)
             , mVertices(std::move(vertices))
-            , mIndices(std::move(indices))
-            , mMaterials(std::move(materials))
+            , mIndices(std::move(indices))            
         {
         }
 
@@ -54,7 +44,6 @@ namespace Render {
         size_t mGroupSize;
         Memory::ByteBuffer mVertices;
         std::vector<uint32_t> mIndices;
-        std::vector<Material> mMaterials;
     };
 
 }

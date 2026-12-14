@@ -2,7 +2,7 @@
 
 /// @cond
 
-#include "Madgine/meshloaderlib.h"
+#include "Madgine/renderloaderslib.h"
 #include "Madgine/renderlib.h"
 
 #if defined(OpenGL_EXPORTS)

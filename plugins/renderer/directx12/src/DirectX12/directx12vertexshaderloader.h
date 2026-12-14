@@ -2,10 +2,9 @@
 
 #include "Modules/threading/workgroupstorage.h"
 
+#include "Madgine/renderloaders/shaderobject.h"
 #include "Madgine/render/vertexformat.h"
 #include "Madgine/resources/resourceloader.h"
-
-#include "Madgine/render/shadercache.h"
 
 namespace Engine {
 namespace Render {

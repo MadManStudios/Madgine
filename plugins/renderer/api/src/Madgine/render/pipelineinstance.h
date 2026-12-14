@@ -4,7 +4,7 @@
 
 #include "Madgine/render/vertexformat.h"
 
-#include "shaderobject.h"
+#include "Madgine/renderloaders/shaderobject.h"
 
 namespace Engine {
 namespace Render {
@@ -13,16 +13,8 @@ namespace Render {
     struct RenderTarget;
     struct ResourceBlock;
 
-    struct PipelineConfiguration {
-        ShaderObjectPtr vs;
-        ShaderObjectPtr ps;
-        std::vector<size_t> bufferSizes;
-        bool depthChecking = true;
-        bool depthWriting = true;
-    };
-
     struct MADGINE_RENDER_EXPORT PipelineInstance {
-        PipelineInstance(const PipelineConfiguration &config)
+        PipelineInstance(const InstanceConfiguration &config)
         {
         }
         PipelineInstance(const PipelineInstance &) = delete;
@@ -37,15 +29,16 @@ namespace Render {
             return mapParameters(index).cast<T>();
         }
 
-        virtual Memory::WritableByteBuffer mapTempBuffer(size_t space, size_t elementSize, size_t count) const = 0;
+        virtual Memory::WritableByteBuffer mapTempBuffer(size_t elementSize, size_t count) const = 0;
         template <typename T>
             requires std::is_unbounded_array_v<T>
-        Memory::TypedByteBuffer<T> mapTempBuffer(size_t space, size_t count)
+        Memory::TypedByteBuffer<T> mapTempBuffer(size_t count)
         {
-            return mapTempBuffer(space, sizeof(std::remove_extent_t<T>), count).cast<T>();
+            return mapTempBuffer(sizeof(std::remove_extent_t<T>), count).cast<T>();
         }
 
         virtual void bindMesh(RenderTarget *target, const GPUMeshData &mesh) const = 0;
+
         virtual Memory::TypedByteBuffer<uint32_t> mapIndices(RenderTarget *target, size_t count) const = 0;
         virtual Memory::WritableByteBuffer mapVertices(RenderTarget *target, VertexFormat format, size_t count) const = 0;
         template <typename T>
@@ -56,19 +49,11 @@ namespace Render {
         }
         virtual void setGroupSize(size_t groupSize) const = 0;
 
-        virtual void render(RenderTarget *target) const = 0;
-        virtual void renderRange(RenderTarget *target, size_t elementCount, size_t vertexOffset, IndexType<size_t> indexOffset = {}) const = 0;
-        virtual void renderInstanced(RenderTarget *target, size_t count) const = 0;
-        template <typename T>
-        void renderInstanced(RenderTarget *target, T &&instanceData) const
-        {
-            Memory::TypedByteBuffer buffer { std::forward<T>(instanceData) };
-            renderInstanced(target, buffer.elementCount(), std::move(buffer).template cast<const void>());
-        }
+        virtual void render(RenderTarget *target, const Pipeline &pipeline, std::initializer_list<ResourceBlock> resources) const = 0;
+        virtual void renderRange(RenderTarget *target, size_t elementCount, const Pipeline &pipeline, std::initializer_list<ResourceBlock> resources, size_t vertexOffset, IndexType<size_t> indexOffset = {}) const = 0;
+        virtual void renderInstanced(RenderTarget *target, size_t count, const Pipeline &pipeline, std::initializer_list<ResourceBlock> resources) const = 0;
 
-        void renderQuad(RenderTarget *target) const;
-
-        virtual void bindResources(RenderTarget *target, size_t space, ResourceBlock block) const = 0;
+        void renderQuad(RenderTarget *target, const Pipeline &pipeline, std::initializer_list<ResourceBlock> resources) const;
     };
 
 }

@@ -9,25 +9,24 @@ namespace Render {
 
     struct MADGINE_OPENGL_EXPORT OpenGLPipelineInstance : PipelineInstance {
 
-        OpenGLPipelineInstance(const PipelineConfiguration &config, OpenGLPipelineLoader::Handle pipeline);
+        OpenGLPipelineInstance(const InstanceConfiguration &config);
 
         bool bind(VertexFormat format, size_t offset = 0) const;
 
-        virtual Memory::WritableByteBuffer mapParameters(size_t index) override;
-        virtual Memory::WritableByteBuffer mapTempBuffer(size_t space, size_t elementSize, size_t count) const override;
+        Memory::WritableByteBuffer mapParameters(size_t index) override;
+        Memory::WritableByteBuffer mapTempBuffer(size_t elementSize, size_t count) const override;
 
-        virtual void bindMesh(RenderTarget *target, const GPUMeshData &mesh) const override;
-        virtual Memory::WritableByteBuffer mapVertices(RenderTarget *target, VertexFormat format, size_t count) const override;
-        virtual Memory::TypedByteBuffer<uint32_t> mapIndices(RenderTarget *target, size_t count) const override;
-        virtual void setGroupSize(size_t groupSize) const override;
+        void bindMesh(RenderTarget *target, const GPUMeshData &mesh) const override;
+        Memory::WritableByteBuffer mapVertices(RenderTarget *target, VertexFormat format, size_t count) const override;
+        Memory::TypedByteBuffer<uint32_t> mapIndices(RenderTarget *target, size_t count) const override;
+        void setGroupSize(size_t groupSize) const override;
 
-        virtual void render(RenderTarget *target) const override;
-        virtual void renderRange(RenderTarget *target, size_t elementCount, size_t vertexOffset, IndexType<size_t> indexOffset = {}) const override;
-        virtual void renderInstanced(RenderTarget *target, size_t count) const override;
+        void render(RenderTarget *target, const Pipeline &pipeline, std::initializer_list<ResourceBlock> resources) const override;
+        void renderRange(RenderTarget *target, size_t elementCount, const Pipeline &pipeline, std::initializer_list<ResourceBlock> resources, size_t vertexOffset, IndexType<size_t> indexOffset = {}) const override;
+        void renderInstanced(RenderTarget *target, size_t count, const Pipeline &pipeline, std::initializer_list<ResourceBlock> resources) const override;
 
-        virtual void bindResources(RenderTarget *target, size_t space, ResourceBlock block) const override;
+        void bindResources(std::initializer_list<ResourceBlock> resources) const;
 
-        OpenGLPipelineLoader::Handle mPipeline;
         std::vector<size_t> mConstantBufferSizes;
         bool mDepthChecking;
         bool mDepthWriting;

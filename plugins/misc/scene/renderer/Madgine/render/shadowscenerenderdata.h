@@ -1,7 +1,6 @@
 #pragma once
 
-#include "Madgine/meshloader/gpumeshdata.h"
-#include "Madgine/meshloader/gpumeshloader.h"
+#include "Madgine/renderloaders/gpumeshloader.h"
 #include "Madgine/render/ptr.h"
 #include "Madgine/render/renderdata.h"
 

@@ -1,13 +1,14 @@
 #pragma once
 
 #include "Generic/containers/generator.h"
-#include "Generic/execution/signal.h"
 #include "Generic/execution/intervalclock.h"
+#include "Generic/execution/signal.h"
 #include "Generic/projections.h"
 
 #include "Platform/input/inputevents.h"
 
 #include "Meta/math/atlas2.h"
+#include "Meta/math/vector2.h"
 
 #include "Madgine/behavior/context.h"
 #include "Madgine/debug/debuggablelifetime.h"
@@ -112,7 +113,7 @@ namespace Widgets {
         WidgetBase *getHoveredWidgetUp(const Math::Vector2 &pos, WidgetBase *current, bool isPointerEvent);
         WidgetBase *getHoveredWidgetDown(const Math::Vector2 &pos, WidgetBase *current, bool isPointerEvent);
 
-        void updatePointerState();        
+        void updatePointerState();
 
         Serialize::StreamResult readWidget(Serialize::FormattedSerializeStream &in, std::unique_ptr<WidgetBase> &widget, WidgetBase *parent);
         Serialize::StreamResult readWidgetStub(Serialize::FormattedSerializeStream &in, std::unique_ptr<WidgetBase> &widget);

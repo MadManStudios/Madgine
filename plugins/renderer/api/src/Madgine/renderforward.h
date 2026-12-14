@@ -23,13 +23,7 @@ namespace Render {
 
     struct ResourceBlockSignature;
     struct PipelineSignature;
-
-    enum ShaderType {
-        VertexShader,
-        PixelShader
-    };
-
-    struct ShaderObjectBase;
+    struct PipelineInstance;
 
 }
 

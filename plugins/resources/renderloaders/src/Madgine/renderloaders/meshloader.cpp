@@ -1,4 +1,4 @@
-#include "../meshloaderlib.h"
+#include "../renderloaderslib.h"
 
 #include "meshloader.h"
 
@@ -106,7 +106,7 @@ namespace Render {
     }
 
     template <typename V>
-    bool loadVertices(MeshData &mesh, MeshLoader &loader, const aiScene *scene, std::vector<MeshData::Material> materials)
+    bool loadVertices(MeshData &mesh, MeshLoader &loader, const aiScene *scene)
     {
         std::vector<V> vertices;
         std::vector<uint32_t> indices;
@@ -219,7 +219,7 @@ namespace Render {
                 }
             });
 
-        mesh = { 3, std::move(vertices), std::move(indices), std::move(materials) };
+        mesh = { 3, std::move(vertices), std::move(indices) };
         return true;
     }
 
@@ -251,7 +251,7 @@ namespace Render {
             co_return false;
         }
 
-        std::vector<MeshData::Material> materials;
+        /* std::vector<MeshData::Material> materials;
         for (size_t materialIndex = 0; materialIndex < scene->mNumMaterials; ++materialIndex) {
             aiMaterial *mat = scene->mMaterials[materialIndex];
             if (mat->GetName() == aiString { "DefaultMaterial" })
@@ -292,7 +292,7 @@ namespace Render {
                     targetMat.mEmissiveName = Platform::Filesystem::Path { emissiveName }.stem();
                 }
             }
-        }
+        }*/
 
         bool hasSkeleton = false;
         assimpTraverseTree(scene, [&](const aiNode *node) {
@@ -302,25 +302,24 @@ namespace Render {
         });
 
         if (!hasSkeleton) {
-            if (materials.empty()) {
-                co_return loadVertices<Render::Vertex>(mesh, *this, scene, std::move(materials));
-            } else {
+            //if (materials.empty()) {
+                co_return loadVertices<Render::Vertex>(mesh, *this, scene);
+            /*} else {
                 co_return loadVertices<Render::Vertex3>(mesh, *this, scene, std::move(materials));
-            }
+            }*/
         } else {
-            if (materials.empty()) {
-                co_return loadVertices<Render::Vertex4>(mesh, *this, scene, std::move(materials));
-            } else {
+            //if (materials.empty()) {
+                co_return loadVertices<Render::Vertex4>(mesh, *this, scene);
+            /*} else {
                 co_return loadVertices<Render::Vertex5>(mesh, *this, scene, std::move(materials));
-            }
+            }*/
         }
     }
 
     Threading::Task<void> MeshLoader::unloadImpl(MeshData &data)
     {
         data.mGroupSize = 0;
-        data.mIndices.clear();
-        data.mMaterials.clear();
+        data.mIndices.clear();        
         data.mVertices.clear();
         co_return;
     }

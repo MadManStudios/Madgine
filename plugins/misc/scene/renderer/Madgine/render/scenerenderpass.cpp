@@ -5,9 +5,9 @@
 #include "Meta/math/transformation.h"
 
 #include "Madgine/render/camera.h"
+#include "Madgine/render/pipelineinstance.h"
 #include "Madgine/render/rendercontext.h"
 #include "Madgine/render/rendertarget.h"
-#include "Madgine/render/shadercache.h"
 #include "Madgine/scene/entity/components/material.h"
 #include "Madgine/scene/entity/components/mesh.h"
 #include "Madgine/scene/entity/components/pointlight.h"
@@ -29,8 +29,6 @@ METATABLE_BEGIN(Engine::Render::SceneRenderPass)
     MEMBER(mLightLinearFactor)
     MEMBER(mLightSquaredFactor)
 METATABLE_END(Engine::Render::SceneRenderPass)
-
-CACHED_SHADER(HLSL::scene | HLSL::lighting)
 
 namespace Engine {
 namespace Render {
@@ -54,8 +52,8 @@ namespace Render {
         mShadowMap = target->context()->createRenderTexture({ static_cast<int>(ShadowRenderPass::sShadowMapSize), static_cast<int>(ShadowRenderPass::sShadowMapSize) }, { .mName = "ShadowMap", .mType = TextureType_2DMultiSample, .mCreateDepthBufferView = true, .mSamples = 4, .mTextureCount = 0 });
 
         mShadowMap->addRenderPass(&mShadowPass);
-
-        setupImpl(target, HLSL::scene_VS, HLSL::scene | HLSL::lighting, { sizeof(HLSL::ScenePerApplication), sizeof(HLSL::LightPerFrame), sizeof(HLSL::ScenePerObject) });
+        
+        setupImpl(target, HLSL::scene_VS, &(HLSL::default_material | HLSL::lighting));
 
         addDependency(&mData);
         addDependency(mShadowMap.get());
@@ -82,7 +80,7 @@ namespace Render {
 
     void SceneRenderPass::render(Render::RenderTarget *target, size_t iteration)
     {
-        if (!mPipeline.available())
+        if (!mDefaultPipeline.available())
             return;
 
         Math::Vector2i size = target->renderSpace().mSize;
@@ -91,7 +89,7 @@ namespace Render {
         mShadowPass.mAspectRatio = aspectRatio;
 
         {
-            auto perApplication = mPipeline->mapParameters<HLSL::ScenePerApplication>(0);
+            auto perApplication = mPipelineInstance->mapParameters<HLSL::ScenePerApplication>(0);
 
             perApplication->p = target->getClipSpaceMatrix() * mData.getFrustum(aspectRatio).getProjectionMatrix();
         }
@@ -99,7 +97,7 @@ namespace Render {
         Math::Matrix4 v = mData.getViewMatrix();
 
         {
-            auto perFrame = mPipeline->mapParameters<HLSL::LightPerFrame>(1);
+            auto perFrame = mPipelineInstance->mapParameters<HLSL::LightPerFrame>(1);
 
             perFrame->ambient = Math::Vector3 { mScene.mAmbientLightColor };
 
@@ -136,27 +134,29 @@ namespace Render {
             perFrame->pointLightCount = static_cast<int>(i);
         }
 
-        mPipeline->bindResources(target, 3, mShadowResourceBlock);
-
         for (const auto &[key, objects] : mData.get(aspectRatio)) {
             GPUMeshLoader::Handle meshData = key.mMesh;
+            PipelineLoader::Handle materialPipeline;
             ResourceBlock material = key.mMaterial;
 
-            {
-                auto perObject = mPipeline->mapParameters<HLSL::ScenePerObject>(2);
-
-                perObject->hasDistanceField = false;
-
-                perObject->hasTexture = material;
+            if (key.mMaterialShader) {
+                materialPipeline.loadFromConfig({ .vs = HLSL::scene_VS, .ps = &(*key.mMaterialShader | HLSL::lighting) });
+                materialPipeline.setPersistent(true);
             }
 
-            if (material)
-                mPipeline->bindResources(target, 2, material);
-            else
-                mPipeline->bindResources(target, 2, mData.mRenderData.defaultMaterial());
+            if (materialPipeline && !materialPipeline.available()) {
+                materialPipeline = mDefaultPipeline;
+                material = {};
+            }
+            if (!materialPipeline) {
+                materialPipeline = mDefaultPipeline;
+            }
+            if (!material) {
+                material = mData.mRenderData.defaultMaterial();
+            }
 
             {
-                auto instanceData = mPipeline->mapTempBuffer<HLSL::SceneInstanceData[]>(1, objects.size());
+                auto instanceData = mPipelineInstance->mapTempBuffer<HLSL::SceneInstanceData[]>(objects.size());
 
                 std::ranges::transform(objects, instanceData.mData, [&](const EntityRenderData *o) {
                     Math::Matrix4 mv = v * o->mTransformMatrix;
@@ -171,8 +171,8 @@ namespace Render {
                 });
             }
 
-            mPipeline->bindMesh(target, *meshData);
-            mPipeline->renderInstanced(target, objects.size());
+            mPipelineInstance->bindMesh(target, *meshData);
+            mPipelineInstance->renderInstanced(target, objects.size(), *materialPipeline, { material, mShadowResourceBlock });
             // mPipeline->renderMeshInstanced(target, std::move(instanceData), meshData);
         }
     }

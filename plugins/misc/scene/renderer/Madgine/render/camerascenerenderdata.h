@@ -2,10 +2,9 @@
 
 #include "Meta/math/frustum.h"
 
-#include "Madgine/meshloader/gpumeshdata.h"
-#include "Madgine/meshloader/gpumeshloader.h"
-#include "Madgine/render/ptr.h"
 #include "Madgine/render/renderdata.h"
+#include "Madgine/renderloaders/gpumeshloader.h"
+#include "Madgine/renderloaders/shaderobject.h"
 
 namespace Engine {
 namespace Render {
@@ -26,10 +25,11 @@ namespace Render {
 
         struct NonInstancedData {
             GPUMeshLoader::Handle mMesh;
+            Render::TypedShaderObjectPtr<"LightingInput", "FragmentData", type_pack<HLSL::Generic>> mMaterialShader;
             ResourceBlock mMaterial;
             bool mTransparentContent;
 
-            constexpr auto operator<=>(const NonInstancedData &) const = default;
+            auto operator<=>(const NonInstancedData &) const = default;
         };
 
         const std::map<NonInstancedData, std::vector<const EntityRenderData *>> &get(float aspectRatio);

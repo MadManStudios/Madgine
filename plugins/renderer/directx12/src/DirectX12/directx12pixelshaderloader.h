@@ -2,11 +2,8 @@
 
 #include "Modules/threading/workgroupstorage.h"
 
+#include "Madgine/renderloaders/shaderobject.h"
 #include "Madgine/resources/resourceloader.h"
-
-#include "Modules/threading/workgroupstorage.h"
-
-#include "Madgine/render/shadercache.h"
 
 namespace Engine {
 namespace Render {
@@ -24,7 +21,6 @@ namespace Render {
 
             Threading::TaskFuture<bool> load(ShaderObjectPtr object, DirectX12PixelShaderLoader *loader = &DirectX12PixelShaderLoader::getSingleton());
         };
-
 
         Threading::Task<bool> loadImpl(Platform::ReleasePtr<IDxcBlob> &shader, const ResourceDataInfo &info);
         Threading::Task<bool> generate(Platform::ReleasePtr<IDxcBlob> &shader, const ResourceDataInfo &info, ShaderObjectPtr object = {});

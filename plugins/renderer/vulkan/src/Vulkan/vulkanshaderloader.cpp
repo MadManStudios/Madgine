@@ -6,6 +6,8 @@
 
 #include "Modules/uniquecomponent/uniquecomponent.h"
 
+#include "Madgine/render/pipelineloader.h"
+
 #include "Meta/reflect/metatable_impl.h"
 #include "Meta/serialize/serializetable_impl.h"
 
@@ -53,7 +55,7 @@ namespace Render {
         const Platform::Filesystem::Path &p = info.resource()->path();
 
         if (object) {
-            co_await ShaderCache::generate(p, object, "SPIRV", type);
+            co_await PipelineLoader::generate(p, *object, "SPIRV", type);
         }
 
         if (!Platform::Filesystem::exists(p))
@@ -89,7 +91,7 @@ namespace Render {
 
     Threading::TaskFuture<bool> VulkanShaderLoader::Handle::load(ShaderObjectPtr object, ShaderType type, VulkanShaderLoader *loader)
     {
-        return Base::Handle::create(object->name(), ShaderCache::directory() / (object->entrypoint() + ".spirv"), [object, type](VulkanShaderLoader *loader, VulkanShader &shader, const ResourceDataInfo &info) { return loader->generate(shader, info, type, object); }, loader);
+        return Base::Handle::create(object->name(), shaderCacheDirectory() / (object->entrypoint() + ".spirv"), [object, type](VulkanShaderLoader *loader, VulkanShader &shader, const ResourceDataInfo &info) { return loader->generate(shader, info, type, object); }, loader);
     }
 }
 }

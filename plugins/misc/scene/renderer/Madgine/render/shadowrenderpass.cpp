@@ -3,6 +3,7 @@
 #include "shadowrenderpass.h"
 
 #include "Madgine/render/camera.h"
+#include "Madgine/render/pipelineinstance.h"
 #include "Madgine/render/rendercontext.h"
 #include "Madgine/render/rendertarget.h"
 #include "Madgine/scene/entity/components/mesh.h"
@@ -17,7 +18,6 @@
 // #include "Madgine/render/rendercontext.h"
 
 #include "scene_hlsl.h"
-#include "light_hlsl.h"
 
 namespace Engine {
 namespace Render {
@@ -31,7 +31,7 @@ namespace Render {
 
     void ShadowRenderPass::setup(RenderTarget *target)
     {
-        setupImpl(target, HLSL::scene_VS, {}, { sizeof(HLSL::ScenePerApplication), sizeof(HLSL::LightPerFrame), sizeof(HLSL::ScenePerObject) });
+        setupImpl(target, HLSL::scene_VS, {});
 
         addDependency(&mData);
     }
@@ -46,13 +46,13 @@ namespace Render {
     void ShadowRenderPass::render(Render::RenderTarget *target, size_t iteration)
     {
 
-        if (!mPipeline.available())
+        if (!mDefaultPipeline.available())
             return;
 
         updateFrustum(mAspectRatio);
 
         {
-            auto perApplication = mPipeline->mapParameters<HLSL::ScenePerApplication>(0);
+            auto perApplication = mPipelineInstance->mapParameters<HLSL::ScenePerApplication>(0);
 
             perApplication->p = target->getClipSpaceMatrix() * projectionMatrix();
         }
@@ -60,13 +60,6 @@ namespace Render {
         Math::Matrix4 v = viewMatrix();
         // The light frustum already reaches towards the sun as far as casters can throw shadows into the view
         FrustumCuller culler { mLightFrustum };
-
-        {
-            auto perFrame = mPipeline->mapParameters<HLSL::LightPerFrame>(1);
-
-            perFrame->light.light.color = Math::Vector3 { mData.mScene.mSunLightColor };
-            perFrame->light.light.dir = (v * Math::Vector4 { mData.mScene.mSunLightDirection, 0.0f }).xyz();
-        }
 
         for (const std::pair<GPUMeshLoader::Handle const, std::vector<ShadowSceneRenderData::ObjectData>> &instance : mData.mInstances) {
             GPUMeshLoader::Handle meshData = instance.first;
@@ -80,15 +73,7 @@ namespace Render {
                 continue;
 
             {
-                auto perObject = mPipeline->mapParameters<HLSL::ScenePerObject>(2);
-
-                perObject->hasDistanceField = false;
-
-                perObject->hasTexture = false;
-            }
-
-            {
-                auto instanceData = mPipeline->mapTempBuffer<HLSL::SceneInstanceData[]>(1, mVisible.size());
+                auto instanceData = mPipelineInstance->mapTempBuffer<HLSL::SceneInstanceData[]>(mVisible.size());
 
                 std::ranges::transform(mVisible, instanceData.mData, [&](const ShadowSceneRenderData::ObjectData *o) {
                     Math::Matrix4 mv = v * o->mTransform;
@@ -97,14 +82,14 @@ namespace Render {
                         mv.Inverse().Transpose().Transpose(),
                         Math::Vector4 { 0.0f, 0.0f, 0.0f, 0.0f },
                         Math::Vector4 { 0.0f, 0.0f, 0.0f, 0.0f },
-                        //o.mBones
+                        // o.mBones
                     };
                 });
             }
 
-            mPipeline->bindMesh(target, *meshData);
+            mPipelineInstance->bindMesh(target, *meshData);
 
-            mPipeline->renderInstanced(target, mVisible.size());
+            mPipelineInstance->renderInstanced(target, mVisible.size(), *mDefaultPipeline, {});
             // mPipeline->renderMeshInstanced(target, std::move(instanceData), meshData);
         }
     }

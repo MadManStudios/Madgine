@@ -1,7 +1,7 @@
 #pragma once
 
 #include "Madgine/clientlib.h"
-#include "Madgine/meshloaderlib.h"
+#include "Madgine/renderloaderslib.h"
 #include "Madgine_Tools/templateslib.h"
 #include "Madgine_Tools/toolslib.h"
 

@@ -10,11 +10,11 @@
 NAMED_UNIQUECOMPONENT(Material, Engine::Scene::Entity::Material);
 
 METATABLE_BEGIN_BASE(Engine::Scene::Entity::Material, Engine::Scene::Entity::EntityComponentBase)
-    MEMBER(mMaterial)
+    MEMBER(mMaterialShader)
 METATABLE_END(Engine::Scene::Entity::Material)
 
 SERIALIZETABLE_BEGIN(Engine::Scene::Entity::Material)
-    FIELD(mMaterial)
+    //FIELD(mMaterialShader)
 SERIALIZETABLE_END(Engine::Scene::Entity::Material)
 
 namespace Engine {

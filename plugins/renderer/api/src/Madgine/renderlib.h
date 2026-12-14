@@ -5,7 +5,7 @@
 #include "Madgine/codegen/codegenlib.h"
 #include "Madgine/debuglib.h"
 #include "Madgine/imageloaderlib.h"
-#include "Madgine/meshloaderlib.h"
+#include "Madgine/renderloaderslib.h"
 #include "Madgine/serialize/filesystem/filesystemlib.h"
 #include "Madgine/serialize/memory/memorylib.h"
 #include "Meta/metalib.h"

@@ -53,7 +53,7 @@ namespace Render {
             const Math::AABB &aabb = entity.mMesh->mAABB;
 
             if (entity.mBones || culler.visible(aabb, entity.mTransformMatrix))
-                mInstances[NonInstancedData { entity.mMesh, entity.mResource, entity.mDiffuseColor.w < 1.0f }].push_back(&entity);
+                mInstances[NonInstancedData { entity.mMesh, entity.mMaterialShader, entity.mResource, entity.mDiffuseColor.w < 1.0f }].push_back(&entity);
         }
 
         for (auto it = mInstances.begin(); it != mInstances.end();) {

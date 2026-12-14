@@ -4,6 +4,9 @@
 
 #include "Platform/filesystem/fsapi.h"
 
+#include "Madgine/render/pipelineloader.h"
+#include "Madgine/renderloaders/shaderobject.h"
+
 #include "Meta/reflect/metatable_impl.h"
 #include "Meta/serialize/serializetable_impl.h"
 
@@ -47,7 +50,7 @@ namespace Render {
         const Platform::Filesystem::Path &p = info.resource()->path();
 
         if (object) {
-            co_await ShaderCache::generate(p, object, TARGET, type);
+            co_await PipelineLoader::generate(p, *object, TARGET, type);
         }
 
         if (!Platform::Filesystem::exists(p))
@@ -139,7 +142,7 @@ vec3 linearToSrgb(vec3 linearRGB) {
 
     Threading::TaskFuture<bool> OpenGLShaderLoader::Handle::load(ShaderObjectPtr object, ShaderType type, OpenGLShaderLoader *loader)
     {
-        return Base::Handle::create(object->name(), ShaderCache::directory() / (object->entrypoint() + EXTENSION), [object, type](OpenGLShaderLoader *loader, OpenGLShader &shader, const ResourceDataInfo &info) { return loader->generate(shader, info, type, object); }, loader);
+        return Base::Handle::create(object->name(), shaderCacheDirectory() / (object->entrypoint() + EXTENSION), [object, type](OpenGLShaderLoader *loader, OpenGLShader &shader, const ResourceDataInfo &info) { return loader->generate(shader, info, type, object); }, loader);
     }
 }
 }

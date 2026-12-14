@@ -5,6 +5,7 @@
 #include "Meta/math/frustum.h"
 #include "Meta/math/transformation.h"
 
+#include "Madgine/render/pipelineinstance.h"
 #include "Madgine/render/rendercontext.h"
 #include "Madgine/render/rendertarget.h"
 #include "Madgine/scene/entity/components/mesh.h"
@@ -33,7 +34,7 @@ namespace Render {
 
     void PointShadowRenderPass::setup(RenderTarget *target)
     {
-        setupImpl(target, HLSL::pointshadow_VS, HLSL::pointshadow_PS, { sizeof(HLSL::PointShadowPerApplication), 0, 0 });
+        setupImpl(target, HLSL::pointshadow_VS, HLSL::pointshadow_PS);
 
         addDependency(&mData);
     }
@@ -47,7 +48,7 @@ namespace Render {
 
     void PointShadowRenderPass::render(Render::RenderTarget *target, size_t iteration)
     {
-        if (!mPipeline.available())
+        if (!mDefaultPipeline.available())
             return;
 
         // The mIndex-th shadow casting light that is switched on (same selection as SceneRenderPass)
@@ -76,7 +77,7 @@ namespace Render {
         };
 
         {
-            auto perApplication = mPipeline->mapParameters<HLSL::PointShadowPerApplication>(0);
+            auto perApplication = mPipelineInstance->mapParameters<HLSL::PointShadowPerApplication>(0);
 
             perApplication->p = ProjectionMatrix(f);
         }
@@ -85,7 +86,7 @@ namespace Render {
             { 0, 0.70710678f, 0, 0.70710678f }, // +90° around Y
             { 0, -0.70710678f, 0, 0.70710678f }, // -90° around Y
             { -0.70710678f, 0, 0, 0.70710678f }, // -90° around X
-            { 0.70710678f, 0, 0, 0.70710678f }, // +90° around X            
+            { 0.70710678f, 0, 0, 0.70710678f }, // +90° around X
             { 0, 0, 0, 1 }, // Identity
             { 0, 1, 0, 0 } // 180° around Y
         };
@@ -110,7 +111,7 @@ namespace Render {
                 continue;
 
             {
-                auto instanceData = mPipeline->mapTempBuffer<HLSL::PointShadowInstanceData[]>(1, mVisible.size());
+                auto instanceData = mPipelineInstance->mapTempBuffer<HLSL::PointShadowInstanceData[]>(mVisible.size());
 
                 std::ranges::transform(mVisible, instanceData.mData, [&](const ShadowSceneRenderData::ObjectData *o) {
                     Math::Matrix4 mv = v * o->mTransform;
@@ -121,8 +122,8 @@ namespace Render {
                 });
             }
 
-            mPipeline->bindMesh(target, *meshData);
-            mPipeline->renderInstanced(target, mVisible.size());
+            mPipelineInstance->bindMesh(target, *meshData);
+            mPipelineInstance->renderInstanced(target, mVisible.size(), *mDefaultPipeline, {});
         }
     }
 

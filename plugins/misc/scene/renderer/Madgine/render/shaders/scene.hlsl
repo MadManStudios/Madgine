@@ -11,14 +11,6 @@ struct ScenePerApplication
 
 ConstantBuffer<ScenePerApplication> app : register(b0);
 
-struct ScenePerObject
-{
-    bool hasTexture;
-    bool hasDistanceField;
-};
-
-ConstantBuffer<ScenePerObject> object : register(b2);
-
 struct SceneInstanceData
 {
     row_major float4x4 mv;
@@ -26,11 +18,12 @@ struct SceneInstanceData
     float4 diffuseColor;
     float4 specularColor;
     float4 emissiveColor;
-	//ArrayPtr<float4x4> bones;
 };
 
 struct MaterialData
 {
+    bool hasTexture;
+    bool hasDistanceField;
     float shininess;
 };
 
@@ -100,7 +93,7 @@ Texture2D emissiveTex : register(t1, space2);
 
 ConstantBuffer<MaterialData> material : register(b2, space2);
 
-export LightingInput scene(FragmentData IN)
+export LightingInput default_material(FragmentData IN)
 {
     LightingInput lightInput;
     
@@ -111,9 +104,9 @@ export LightingInput scene(FragmentData IN)
 
     lightInput.normal = normalize(IN.normal);
 
-    if (object.hasTexture)
+    if (material.hasTexture)
     {
-        if (object.hasDistanceField)
+        if (material.hasDistanceField)
         {
             float4 sample = diffuseTex.Sample(texSampler, IN.uv);
             float sigDist = median(sample.r, sample.g, sample.b) - 0.5;

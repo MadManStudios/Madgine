@@ -3,9 +3,11 @@
 #include "gbufferrenderpass.h"
 
 #include "Madgine/render/camera.h"
+#include "Madgine/render/pipelineinstance.h"
 #include "Madgine/render/rendertarget.h"
 
 #include "camerascenerenderdata.h"
+#include "scene_hlsl.h"
 #include "gbuffer_hlsl.h"
 #include "scenerenderdata.h"
 
@@ -25,7 +27,7 @@ namespace Render {
 
     void GBufferRenderPass::setup(RenderTarget *target)
     {
-        setupImpl(target, HLSL::gbuffer_VS, HLSL::gbuffer_PS, { sizeof(HLSL::GBufferPerApplication), 0, sizeof(HLSL::GBufferPerObject) });
+        setupImpl(target, HLSL::scene_VS, &(HLSL::default_material | HLSL::gbuffer_encode));
 
         addDependency(&mData);
     }
@@ -39,13 +41,13 @@ namespace Render {
 
     void GBufferRenderPass::render(RenderTarget *target, size_t iteration)
     {
-        if (!mPipeline.available())
+        if (!mDefaultPipeline.available())
             return;
 
         Math::Vector2i size = target->renderSpace().mSize;
         float aspectRatio = float(size.x) / size.y;
 
-        mPipeline->mapParameters<HLSL::GBufferPerApplication>(0)->p = target->getClipSpaceMatrix() * mData.getFrustum(aspectRatio).getProjectionMatrix();
+        mPipelineInstance->mapParameters<HLSL::ScenePerApplication>(0)->p = target->getClipSpaceMatrix() * mData.getFrustum(aspectRatio).getProjectionMatrix();
 
         Math::Matrix4 v = mData.getViewMatrix();
 
@@ -56,19 +58,27 @@ namespace Render {
             if (key.mTransparentContent)
                 continue;
 
-            {
-                auto perObject = mPipeline->mapParameters<HLSL::GBufferPerObject>(2);
-                perObject->hasDistanceField = false;
-                perObject->hasTexture = static_cast<bool>(key.mMaterial);
+            GPUMeshLoader::Handle meshData = key.mMesh;
+            PipelineLoader::Handle materialPipeline;
+            ResourceBlock material = key.mMaterial;
+
+            if (key.mMaterialShader) {
+                materialPipeline.loadFromConfig({ .vs = HLSL::scene_VS, .ps = &(*key.mMaterialShader | HLSL::gbuffer_encode) });
             }
 
-            mPipeline->bindResources(target, 2, key.mMaterial ? key.mMaterial : mData.mRenderData.defaultMaterial());
+            if (materialPipeline && !materialPipeline.available()) {
+                materialPipeline = mDefaultPipeline;
+                material = {};
+            }
+            if (!materialPipeline) {
+                materialPipeline = mDefaultPipeline;
+            }
 
             {
-                auto instanceData = mPipeline->mapTempBuffer<HLSL::GBufferInstanceData[]>(1, objects.size());
+                auto instanceData = mPipelineInstance->mapTempBuffer<HLSL::SceneInstanceData[]>(objects.size());
                 std::ranges::transform(objects, instanceData.mData, [&](const EntityRenderData *o) {
                     Math::Matrix4 mv = v * o->mTransformMatrix;
-                    return HLSL::GBufferInstanceData {
+                    return HLSL::SceneInstanceData {
                         mv.Transpose(),
                         mv.Inverse(),
                         o->mDiffuseColor,
@@ -77,8 +87,8 @@ namespace Render {
                 });
             }
 
-            mPipeline->bindMesh(target, *key.mMesh);
-            mPipeline->renderInstanced(target, objects.size());
+            mPipelineInstance->bindMesh(target, *key.mMesh);
+            mPipelineInstance->renderInstanced(target, objects.size(), *materialPipeline, { material });
         }
     }
 

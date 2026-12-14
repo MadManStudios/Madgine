@@ -1,7 +1,5 @@
 #pragma once
 
-#include "Madgine/meshloader/gpumeshloader.h"
-#include "Madgine/render/pipelineloader.h"
 #include "Madgine/render/renderpass.h"
 
 namespace Engine {

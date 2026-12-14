@@ -2,11 +2,8 @@
 
 #include "Modules/threading/workgroupstorage.h"
 
+#include "Madgine/renderloaders/shaderobject.h"
 #include "Madgine/resources/resourceloader.h"
-
-#include "Modules/threading/workgroupstorage.h"
-
-#include "Madgine/render/shadercache.h"
 
 namespace Engine {
 namespace Render {
@@ -18,7 +15,6 @@ namespace Render {
     struct VulkanShaderLoader : Resources::ResourceLoader<VulkanShaderLoader, VulkanShader, std::list<Placeholder<0>>, Threading::WorkGroupStorage> {
         VulkanShaderLoader();
 
-        
         struct Handle : Base::Handle {
 
             using Base::Handle::Handle;
@@ -29,7 +25,6 @@ namespace Render {
 
             Threading::TaskFuture<bool> load(ShaderObjectPtr object, ShaderType type, VulkanShaderLoader *loader = &VulkanShaderLoader::getSingleton());
         };
-
 
         Threading::Task<bool> loadImpl(VulkanShader &shader, const ResourceDataInfo &info);
         Threading::Task<bool> generate(VulkanShader &shader, const ResourceDataInfo &info, ShaderType type, ShaderObjectPtr object = {});

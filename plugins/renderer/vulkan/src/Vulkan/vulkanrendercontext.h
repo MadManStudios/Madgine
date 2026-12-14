@@ -8,7 +8,7 @@
 
 #include "Madgine/render/rendercontext.h"
 #include "Madgine/render/rendercontextcollector.h"
-#include "Madgine/render/shaderobject.h"
+#include "Madgine/renderloaders/shaderobject.h"
 #include "Madgine/render/vertexformat.h"
 
 #include "util/vulkancommandlist.h"

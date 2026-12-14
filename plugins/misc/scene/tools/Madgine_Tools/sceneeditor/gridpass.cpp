@@ -6,9 +6,10 @@
 
 #include "Meta/math/matrix4.h"
 
-#include "Madgine/meshloader/gpumeshloader.h"
-#include "Madgine/meshloader/meshloader.h"
+#include "Madgine/renderloaders/gpumeshloader.h"
+#include "Madgine/renderloaders/meshloader.h"
 #include "Madgine/render/camera.h"
+#include "Madgine/render/pipelineinstance.h"
 #include "Madgine/render/rendercontext.h"
 #include "Madgine/render/rendertarget.h"
 #include "Madgine/render/vertex.h"
@@ -27,12 +28,12 @@ namespace Tools {
 
     void GridPass::setup(Render::RenderTarget *target)
     {
-        setupImpl(target, HLSL::grid_VS, HLSL::grid_PS, { 0, sizeof(HLSL::GridPerFrame) });        
+        setupImpl(target, HLSL::grid_VS, HLSL::grid_PS);
     }
 
     void GridPass::render(Render::RenderTarget *target, size_t iteration)
     {
-        if (!mPipeline.available())
+        if (!mDefaultPipeline.available())
             return;
         if (!mMesh.available())
             return;
@@ -40,14 +41,14 @@ namespace Tools {
         Math::Vector2i size = target->size();
         float aspectRatio = float(size.x) / size.y;
         {
-            auto parameters = mPipeline->mapParameters<HLSL::GridPerFrame>(1);
+            auto parameters = mPipelineInstance->mapParameters<HLSL::GridPerFrame>(1);
 
             parameters->vp = target->getClipSpaceMatrix() * mCamera->getViewProjectionMatrix(aspectRatio);
             parameters->cameraPos = mCamera->mPosition;
         }
 
-        mPipeline->bindMesh(target, *mMesh);
-        mPipeline->render(target);
+        mPipelineInstance->bindMesh(target, *mMesh);
+        mPipelineInstance->render(target, *mDefaultPipeline, {});
     }
 
     int GridPass::priority() const

@@ -7,7 +7,6 @@
 #include "Meta/math/vector2.h"
 
 #include "Madgine/imageloader/imageloader.h"
-#include "Madgine/render/pipelineloader.h"
 #include "Madgine/render/renderdata.h"
 #include "Madgine/window/mainwindowcomponent.h"
 #include "Madgine/window/mainwindowcomponentcollector.h"

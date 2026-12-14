@@ -41,8 +41,14 @@ namespace Render {
         PipelineSignature mSignature;
     };    
 
-    template <fixed_string R, fixed_string In, typename... ConstantBuffers>
-    using ShaderFileObject = ShaderObject<ShaderFileObjectBase, R, In, ConstantBuffers...>;        
+    template <fixed_string R, fixed_string In, typename ResourceBlockTypePack, typename... ConstantBuffers>
+    struct ShaderFileObject : ShaderObject<ShaderFileObjectBase, R, In, ResourceBlockTypePack, ConstantBuffers...> {
+        ShaderFileObject(const ShaderMetadata& metadata, std::string_view entrypoint, std::vector<ShaderObjectPtr> dependencies, std::initializer_list<ResourceBlockSignature> signatures)
+            : ShaderObject<ShaderFileObjectBase, R, In, ResourceBlockTypePack, ConstantBuffers...>(metadata, entrypoint, std::move(dependencies), { R, In, std::move(signatures), { sizeof_helper<ConstantBuffers>::value... } })
+        {
+
+        }
+    };
 
 }
 }

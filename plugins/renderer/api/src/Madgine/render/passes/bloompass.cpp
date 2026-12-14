@@ -2,15 +2,12 @@
 
 #include "bloompass.h"
 
-#include "Meta/math/matrix4.h"
-
-#include "Madgine/render/texture.h"
+#include "Madgine/render/pipelineinstance.h"
+#include "Madgine/renderloaders/shaderfileobject.h"
 
 #include "Meta/reflect/metatable_impl.h"
 
-#include "../rendercontext.h"
 #include "../rendertarget.h"
-#include "../shaderfileobject.h"
 #include "bloom_hlsl.h"
 
 METATABLE_BEGIN(Engine::Render::BloomPass)
@@ -33,27 +30,24 @@ namespace Render {
 
     void BloomPass::setup(RenderTarget *target)
     {
-        setupImpl(target, HLSL::bloom_VS, HLSL::bloom_PS, { sizeof(HLSL::BloomData) });
+        setupImpl(target, HLSL::bloom_VS, HLSL::bloom_PS);
 
         target->addRenderPass(&mBlur);
     }
 
     void BloomPass::render(RenderTarget *target, size_t iteration)
     {
-        if (!mPipeline.available())
+        if (!mDefaultPipeline.available())
             return;
 
-        mPipeline->bindResources(target, 2, inputTexture()->resourceBlock());
-        mPipeline->bindResources(target, 3, target->texture(1)->resourceBlock());
-
         {
-            auto data = mPipeline->mapParameters<HLSL::BloomData>(0);
+            auto data = mPipelineInstance->mapParameters<HLSL::BloomData>(0);
             data->clipSpace = target->getClipSpaceMatrix();
             data->exposure = mExposure;
             data->bloomIntensity = mBloomIntensity;
         }
 
-        mPipeline->renderQuad(target);
+        mPipelineInstance->renderQuad(target, *mDefaultPipeline, { inputTexture()->resourceBlock(), target->texture(1)->resourceBlock() });
     }
 
     bool BloomPass::swapFlipFlopTextures(size_t) const

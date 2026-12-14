@@ -1,6 +1,6 @@
 #pragma once
 
-#include "Madgine/meshloader/gpumeshloader.h"
+#include "Madgine/renderloaders/gpumeshloader.h"
 #include "Madgine/resources/resourceloader.h"
 
 namespace Engine {

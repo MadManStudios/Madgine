@@ -2,47 +2,70 @@
 
 #include "Modules/threading/workgroupstorage.h"
 
-#include "Madgine/render/vertexformat.h"
 #include "Madgine/resources/virtualresourceloader.h"
 
 #include "pipeline.h"
-#include "pipelineinstance.h"
+#include "Madgine/renderloaders/shaderobject.h"
 
 namespace Engine {
 namespace Render {
 
-    struct MADGINE_RENDER_EXPORT PipelineLoader : Resources::VirtualResourceLoaderBase<PipelineLoader, Pipeline, std::list<Placeholder<0>>, Threading::WorkGroupStorage> {
+    struct PipelineConfiguration {
+        ShaderObjectPtr vs;
+        ShaderObjectPtr ps;
+    };
 
-        using Base = Resources::VirtualResourceLoaderBase<PipelineLoader, Pipeline, std::list<Placeholder<0>>, Threading::WorkGroupStorage>;
+    struct InstanceConfiguration {
+        std::vector<size_t> bufferSizes;
+        bool depthChecking = true;
+        bool depthWriting = true;
+    };
 
-        struct MADGINE_RENDER_EXPORT Instance {
+    struct PipelineLoader;
 
-            Instance() = default;
-            Instance(std::unique_ptr<PipelineInstance> ptr);
+    struct PipelineLoaderInterface : Resources::ResourceLoaderInterface<PipelineLoader, Pipeline, std::list<Placeholder<0>>, Threading::WorkGroupStorage> {
+        using Base = Resources::ResourceLoaderInterface<PipelineLoader, Pipeline, std::list<Placeholder<0>>, Threading::WorkGroupStorage>;
 
-            Instance &operator=(std::unique_ptr<PipelineInstance> ptr);
+        using Base::Base;
 
-            Threading::TaskFuture<bool> create(PipelineConfiguration config, PipelineLoader *loader = &PipelineLoader::getSingleton());
+        struct Resource : Base::Resource {
+            using Base::Resource::Resource;
 
-            void reset();
+            PipelineConfiguration mConfiguration;
+        };
+    };
 
-            bool available() const;
+    struct MADGINE_RENDER_EXPORT PipelineLoader : Resources::VirtualResourceLoaderBase<PipelineLoader, Pipeline, std::list<Placeholder<0>>, Threading::WorkGroupStorage, PipelineLoaderInterface> {
 
-            operator PipelineInstance *() const;
-            PipelineInstance *operator->() const;
+        using Base = Resources::VirtualResourceLoaderBase<PipelineLoader, Pipeline, std::list<Placeholder<0>>, Threading::WorkGroupStorage, PipelineLoaderInterface>;
 
-        private:
-            std::unique_ptr<PipelineInstance> mPtr;
-            Threading::TaskFuture<bool> mState;
+        using Instance = std::unique_ptr<PipelineInstance>;
+
+        struct MADGINE_RENDER_EXPORT Handle : Base::Handle {
+
+            using Base::Handle::Handle;
+            Handle(Base::Handle handle)
+                : Base::Handle(std::move(handle))
+            {
+            }
+
+            using Base::Handle::operator=;
+
+            Threading::TaskFuture<bool> loadFromConfig(PipelineConfiguration config, PipelineLoader *loader = &PipelineLoader::getSingleton());
         };
 
         PipelineLoader();
 
-        virtual Threading::Task<bool> create(Instance &instance, PipelineConfiguration config) = 0;
+        virtual Instance createInstance(InstanceConfiguration config) = 0;
 
         virtual std::string_view extensionForTarget(std::string_view target, ShaderType type) = 0;
 
         Threading::Task<Resources::BakeResult> bakeResources(std::vector<Platform::Filesystem::Path> &resourcesToBake, const Platform::Filesystem::Path &intermediateDir) override;
+
+        using Base::get;
+        static Resource *get(PipelineConfiguration config, PipelineLoader *loader = nullptr);        
+
+        static Threading::Task<bool> generate(const Platform::Filesystem::Path &path, ShaderObjectRef object, std::string_view target, ShaderType type);
 
     private:
     };

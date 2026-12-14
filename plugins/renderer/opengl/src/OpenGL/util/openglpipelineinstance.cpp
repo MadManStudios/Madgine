@@ -6,7 +6,7 @@
 
 #include "Meta/math/matrix4.h"
 
-#include "Madgine/meshloader/gpumeshdata.h"
+#include "Madgine/renderloaders/gpumeshdata.h"
 
 #include "Meta/reflect/metatable_impl.h"
 
@@ -36,9 +36,8 @@ namespace Render {
         GL_TRIANGLES
     };
 
-    OpenGLPipelineInstance::OpenGLPipelineInstance(const PipelineConfiguration &config, OpenGLPipelineLoader::Handle pipeline)
+    OpenGLPipelineInstance::OpenGLPipelineInstance(const InstanceConfiguration &config)
         : PipelineInstance(config)
-        , mPipeline(std::move(pipeline))
         , mConstantBufferSizes(config.bufferSizes)
         , mDepthChecking(config.depthChecking)
         , mDepthWriting(config.depthWriting)
@@ -47,9 +46,6 @@ namespace Render {
 
     bool OpenGLPipelineInstance::bind(VertexFormat format, uintptr_t offset) const
     {
-        glUseProgram(mPipeline->handle());
-        GL_CHECK();
-
         if (mDepthChecking)
             glEnable(GL_DEPTH_TEST);
         else
@@ -112,7 +108,7 @@ namespace Render {
 #endif
     }
 
-    void OpenGLPipelineInstance::render(RenderTarget *target) const
+    void OpenGLPipelineInstance::render(RenderTarget *target, const Pipeline &pipeline, std::initializer_list<ResourceBlock> resources) const
     {
 #if OPENGL_ES
 #    if OPENGL_ES < 31
@@ -130,6 +126,9 @@ namespace Render {
         }
 #endif
 
+        static_cast<const OpenGLPipeline &>(pipeline).bind();
+        bindResources(std::move(resources));
+
         if (mHasIndices) {
             glDrawElements(mMode, mElementCount, GL_UNSIGNED_INT, reinterpret_cast<const void *>(mIndexOffset));
         } else
@@ -143,7 +142,7 @@ namespace Render {
         mHasIndices = false;
     }
 
-    void OpenGLPipelineInstance::renderRange(RenderTarget *target, size_t elementCount, size_t vertexOffset, IndexType<size_t> indexOffset) const
+    void OpenGLPipelineInstance::renderRange(RenderTarget *target, size_t elementCount, const Pipeline &pipeline, std::initializer_list<ResourceBlock> resources, size_t vertexOffset, IndexType<size_t> indexOffset) const
     {
         assert(elementCount <= mElementCount);
 
@@ -165,6 +164,9 @@ namespace Render {
         }
 #endif
 
+        static_cast<const OpenGLPipeline &>(pipeline).bind();
+        bindResources(std::move(resources));
+
         if (mHasIndices) {
             assert(indexOffset);
 #if !OPENGL_ES || OPENGL_ES >= 32
@@ -178,7 +180,7 @@ namespace Render {
         GL_CHECK();
     }
 
-    void OpenGLPipelineInstance::renderInstanced(RenderTarget *target, size_t count) const
+    void OpenGLPipelineInstance::renderInstanced(RenderTarget *target, size_t count, const Pipeline &pipeline, std::initializer_list<ResourceBlock> resources) const
     {
 #if OPENGL_ES
 #    if OPENGL_ES < 31
@@ -196,6 +198,9 @@ namespace Render {
         }
 #endif
 
+        static_cast<const OpenGLPipeline &>(pipeline).bind();
+        bindResources(std::move(resources));
+
         if (mHasIndices) {
             glDrawElementsInstanced(mMode, mElementCount, GL_UNSIGNED_INT, reinterpret_cast<const void *>(mIndexOffset), count);
         } else
@@ -209,7 +214,7 @@ namespace Render {
         mHasIndices = false;
     }
 
-    Memory::WritableByteBuffer OpenGLPipelineInstance::mapTempBuffer(size_t space, size_t elementSize, size_t count) const
+    Memory::WritableByteBuffer OpenGLPipelineInstance::mapTempBuffer(size_t elementSize, size_t count) const
     {
         size_t size = elementSize * count;
 
@@ -217,7 +222,7 @@ namespace Render {
         auto [buffer, offset] = OpenGLRenderContext::getSingleton().mTempMemoryHeap.resolve(block.mAddress);
 
 #if !OPENGL_ES
-        glBindBufferRange(GL_SHADER_STORAGE_BUFFER, 4 * space, buffer, offset, block.mSize);
+        glBindBufferRange(GL_SHADER_STORAGE_BUFFER, 4, buffer, offset, block.mSize);
         GL_CHECK();
 
         return { block.mAddress, block.mSize };
@@ -392,63 +397,68 @@ namespace Render {
         mMode = sModes[groupSize - 1];
     }
 
-    void OpenGLPipelineInstance::bindResources(RenderTarget *target, size_t space, ResourceBlock block) const
+    void OpenGLPipelineInstance::bindResources(std::initializer_list<ResourceBlock> resources) const
     {
-        assert(block);
-        assert(space > 1);
+        size_t space = 2;
+        for (ResourceBlock block : resources) {
 
-        OpenGLResourceBlock<> *textures = block;
-        for (size_t i = 0; i < textures->mSize; ++i) {
-            size_t index = 4 * space + i;
-            std::visit(overloaded {
-                           [=](const ConstTexturePtr &tex) {
-                               glActiveTexture(GL_TEXTURE0 + index);
-                               if (tex)
-                                   glBindTexture(std::static_pointer_cast<const OpenGLTexture>(tex)->target(), std::static_pointer_cast<const OpenGLTexture>(tex)->handle());
-                               else
-                                   glBindTexture(GL_TEXTURE_2D, 0);
+            OpenGLResourceBlock<> *textures = block;
+            for (size_t i = 0; i < textures->mSize; ++i) {
+                size_t index = 4 * space + i;
+                std::visit(overloaded {
+                               [=](const ConstTexturePtr &tex) {
+                                   glActiveTexture(GL_TEXTURE0 + index);
+                                   if (tex)
+                                       glBindTexture(std::static_pointer_cast<const OpenGLTexture>(tex)->target(), std::static_pointer_cast<const OpenGLTexture>(tex)->handle());
+                                   else
+                                       glBindTexture(GL_TEXTURE_2D, 0);
 
-                               GL_CHECK();
+                                   GL_CHECK();
 
 #if OPENGL_ES && OPENGL_ES < 31
-                               GLint location = glGetUniformLocation(mHandle, ("texture" + std::to_string(index)).c_str());
-                               GL_CHECK();
-                               glUseProgram(mHandle);
-                               glUniform1i(location, index);
-                               GL_CHECK();
+                                   GLint location = glGetUniformLocation(mHandle, ("texture" + std::to_string(index)).c_str());
+                                   GL_CHECK();
+                                   glUseProgram(mHandle);
+                                   glUniform1i(location, index);
+                                   GL_CHECK();
 #endif
-                           },
-                           [=](const GPUPtr<void> &ptr) {
-                               auto [buffer, offset] = OpenGLRenderContext::getSingleton().mBufferMemoryHeap.resolve(ptr.get());
+                               },
+                               [=](const GPUPtr<void> &ptr) {
+                                   auto [buffer, offset] = OpenGLRenderContext::getSingleton().mBufferMemoryHeap.resolve(ptr.get());
 
-                               glBindBufferRange(GL_UNIFORM_BUFFER, index, buffer, offset, alignTo(ptr.size(), 16));
-                               GL_CHECK();
+                                   glBindBufferRange(GL_UNIFORM_BUFFER, index, buffer, offset, alignTo(ptr.size(), 16));
+                                   GL_CHECK();
 
 #if OPENGL_ES && OPENGL_ES < 31
-                               GLint location = glGetUniformBlockIndex(mHandle, ("buffer" + std::to_string(index)).c_str());
-                               GL_CHECK();
-                               glUniformBlockBinding(mHandle, location, index);
-                               GL_CHECK();
+                                   GLint location = glGetUniformBlockIndex(mHandle, ("buffer" + std::to_string(index)).c_str());
+                                   GL_CHECK();
+                                   glUniformBlockBinding(mHandle, location, index);
+                                   GL_CHECK();
 #endif
-                           },
-                           [=](const GPUPtr<Void[]> &ptr) {
-                               auto [buffer, offset] = OpenGLRenderContext::getSingleton().mBufferMemoryHeap.resolve(ptr.get());
+                               },
+                               [=](const GPUPtr<Void[]> &ptr) {
+                                   auto [buffer, offset] = OpenGLRenderContext::getSingleton().mBufferMemoryHeap.resolve(ptr.get());
 
 #if OPENGL_ES && OPENGL_ES < 31
-                               glBindBufferRange(GL_UNIFORM_BUFFER, index, buffer, offset, alignTo(ptr.size(), 16));
-                               GL_CHECK();
+                                   glBindBufferRange(GL_UNIFORM_BUFFER, index, buffer, offset, alignTo(ptr.size(), 16));
+                                   GL_CHECK();
 
-                               GLint location = glGetUniformBlockIndex(mHandle, ("buffer" + std::to_string(index)).c_str());
-                               GL_CHECK();
-                               glUniformBlockBinding(mHandle, location, index);
-                               GL_CHECK();
+                                   GLint location = glGetUniformBlockIndex(mHandle, ("buffer" + std::to_string(index)).c_str());
+                                   GL_CHECK();
+                                   glUniformBlockBinding(mHandle, location, index);
+                                   GL_CHECK();
 #else
-                               glBindBufferRange(GL_SHADER_STORAGE_BUFFER, index, buffer, offset, alignTo(ptr.size(), 16));
-                               GL_CHECK();
+                                   glBindBufferRange(GL_SHADER_STORAGE_BUFFER, index, buffer, offset, alignTo(ptr.size(), 16));
+                                   GL_CHECK();
 #endif
-                           } },
-                textures->mResources[i]);
+                               } },
+                    textures->mResources[i]);
+            }
+
+            ++space;
         }
+
+        
     }
 
 }

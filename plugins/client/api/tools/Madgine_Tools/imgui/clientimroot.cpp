@@ -11,6 +11,7 @@
 
 #include "Madgine/imageloader/imageloader.h"
 #include "Madgine/render/fonts/fontloader.h"
+#include "Madgine/render/pipelineinstance.h"
 #include "Madgine/render/rendercontext.h"
 #include "Madgine/render/rendertarget.h"
 #include "Madgine/render/texture.h"
@@ -390,7 +391,7 @@ namespace Tools {
     void ClientImRoot::setup(Render::RenderTarget *target)
     {
         if (mWindow.getRenderWindow() == target) {
-            setupImpl(target, HLSL::imgui_VS, HLSL::imgui_PS, { sizeof(Math::Matrix4) }, false);
+            setupImpl(target, &HLSL::imgui_VS, &HLSL::imgui_PS, false);
         }
 
         MainWindowComponentBase::setup(target);
@@ -432,7 +433,7 @@ namespace Tools {
 
     void ClientImRoot::renderViewport(Render::RenderTarget *target, ImGuiViewport *vp)
     {
-        if (!mPipeline.available())
+        if (!mDefaultPipeline.available())
             return;
 
         ImDrawData *draw_data = vp->DrawData;
@@ -445,7 +446,7 @@ namespace Tools {
         draw_data->ScaleClipRects(ImGui::GetIO().DisplayFramebufferScale);
 
         {
-            auto mvp = mPipeline->mapParameters<Math::Matrix4>(0);
+            auto mvp = mPipelineInstance->mapParameters<Math::Matrix4>(0);
 
             float L = draw_data->DisplayPos.x;
             float R = draw_data->DisplayPos.x + draw_data->DisplaySize.x /* / ImGui::GetIO().DisplayFramebufferScale.x*/;
@@ -465,8 +466,8 @@ namespace Tools {
         }
 
         {
-            auto vertices = mPipeline->mapVertices<Vertex[]>(target, vertexBufferCount);
-            auto indices = mPipeline->mapIndices(target, indexBufferCount);
+            auto vertices = mPipelineInstance->mapVertices<Vertex[]>(target, vertexBufferCount);
+            auto indices = mPipelineInstance->mapIndices(target, indexBufferCount);
 
             Vertex *vertexTarget = vertices.mData;
             uint32_t *indexTarget = indices.mData;
@@ -485,7 +486,7 @@ namespace Tools {
             }
         }
 
-        mPipeline->setGroupSize(3);
+        mPipelineInstance->setGroupSize(3);
 
         int global_vtx_offset = 0;
         int global_idx_offset = 0;
@@ -507,10 +508,9 @@ namespace Tools {
                     if (r.bottomRight().x > r.mTopLeft.x && r.bottomRight().y > r.mTopLeft.y) {
                         ImTextureID tex = pcmd->GetTexID();
                         const Render::Texture *texture = reinterpret_cast<const Render::Texture *>(tex);
-                        mPipeline->bindResources(target, 2, texture->resourceBlock());
 
                         target->setScissorsRect(r);
-                        mPipeline->renderRange(target, pcmd->ElemCount, pcmd->VtxOffset + global_vtx_offset, pcmd->IdxOffset + global_idx_offset);
+                        mPipelineInstance->renderRange(target, pcmd->ElemCount, *mDefaultPipeline, { texture->resourceBlock() }, pcmd->VtxOffset + global_vtx_offset, pcmd->IdxOffset + global_idx_offset);
                     }
                 }
             }
@@ -639,7 +639,7 @@ namespace Tools {
 
     bool ClientImRoot::injectTextInput(const Platform::Input::TextInputEvent &arg)
     {
-        ImGuiIO &io = ImGui::GetIO();        
+        ImGuiIO &io = ImGui::GetIO();
         io.AddInputCharacter(arg.mText);
 
         return io.WantTextInput;

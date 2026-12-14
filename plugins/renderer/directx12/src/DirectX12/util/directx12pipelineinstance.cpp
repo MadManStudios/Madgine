@@ -4,7 +4,7 @@
 
 #include "Generic/align.h"
 
-#include "Madgine/meshloader/gpumeshdata.h"
+#include "Madgine/renderloaders/gpumeshdata.h"
 #include "Madgine/render/constantvalues.h"
 
 #include "../directx12rendercontext.h"
@@ -19,14 +19,13 @@ namespace Render {
         D3D_PRIMITIVE_TOPOLOGY_TRIANGLELIST
     };
 
-    DirectX12PipelineInstance::DirectX12PipelineInstance(const PipelineConfiguration &config, DirectX12PipelineLoader::Handle pipeline)
+    DirectX12PipelineInstance::DirectX12PipelineInstance(const InstanceConfiguration &config)
         : PipelineInstance(config)
-        , mPipeline(std::move(pipeline))
         , mConstantBufferSizes(config.bufferSizes)
         , mDepthChecking(config.depthChecking)
         , mDepthWriting(config.depthWriting)
 #if ENABLE_TASK_TRACKING
-        , mTrackingId(DirectX12RenderContext::getSingleton().graphicsQueue()->mTracker.onAssign(mPipeline.name().data()))
+        , mTrackingId(DirectX12RenderContext::getSingleton().graphicsQueue()->mTracker.onAssign("TODO"))
 #endif
     {
         mConstantGPUAddresses.resize(config.bufferSizes.size());
@@ -34,20 +33,19 @@ namespace Render {
             size = alignTo(size, 256);
     }
 
-    bool DirectX12PipelineInstance::bind(DirectX12RenderTarget *target, VertexFormat vertexFormat, size_t groupSize) const
+    bool DirectX12PipelineInstance::bind(DirectX12RenderTarget *target, VertexFormat vertexFormat, size_t groupSize, const DirectX12Pipeline &dxPipeline, std::initializer_list<ResourceBlock> resources) const
     {
-        bindRootSignature(target);
-
         ID3D12GraphicsCommandList *commandList = target->mCommandList;
 
         size_t samplesBits = sqrt(target->samples());
         assert(samplesBits * samplesBits == target->samples());
 
-        const Platform::ReleasePtr<ID3D12PipelineState> &pipeline = mPipeline->get(vertexFormat, groupSize, target, mDepthChecking, mDepthWriting);
+        const Platform::ReleasePtr<ID3D12PipelineState> &pipeline = dxPipeline.get(vertexFormat, groupSize, target, mDepthChecking, mDepthWriting);
         if (!pipeline) {
             return false;
         }
 
+        target->mCommandList.bindRootSignature(dxPipeline.rootSignature());
         target->mCommandList.setPipelineState(pipeline);
 
         assert(groupSize > 0 && groupSize <= 3);
@@ -57,20 +55,26 @@ namespace Render {
         for (size_t i = 0; i < std::min(size_t { 3 }, mConstantGPUAddresses.size()); ++i) {
             if (mConstantGPUAddresses[i])
                 commandList->SetGraphicsRootConstantBufferView(i, mConstantGPUAddresses[i]);
-        }
-        for (size_t i = 0; i < mTempGPUAddresses.size(); ++i) {
-            if (mTempGPUAddresses[i])
-                commandList->SetGraphicsRootShaderResourceView(4 + i, mTempGPUAddresses[i]);
+        }        
+        if (mTempGPUAddress)
+            commandList->SetGraphicsRootShaderResourceView(4, mTempGPUAddress);
+
+        size_t space = 2;
+        for (ResourceBlock block : resources) {
+            if (block) {
+                DirectX12ResourceBlock<1> *resBlock = block;
+                commandList->SetGraphicsRootDescriptorTable(3 + space, resBlock->mHandle);
+
+                for (size_t i = 0; i < resBlock->mSize; ++i) {
+                    target->mCommandList.attachResource(resBlock->mResources[i]);
+                }
+            }
+            ++space;
         }
 
         DX12_CHECK();
 
         return true;
-    }
-
-    void DirectX12PipelineInstance::bindRootSignature(DirectX12RenderTarget *target) const
-    {
-        target->mCommandList.bindRootSignature(mPipeline->rootSignature());
     }
 
     Memory::WritableByteBuffer DirectX12PipelineInstance::mapParameters(size_t index)
@@ -82,12 +86,12 @@ namespace Render {
         return { block.mAddress, block.mSize };
     }
 
-    void DirectX12PipelineInstance::render(RenderTarget *_target) const
+    void DirectX12PipelineInstance::render(RenderTarget *_target, const Pipeline &pipeline, std::initializer_list<ResourceBlock> resources) const
     {
         DirectX12RenderTarget *target = static_cast<DirectX12RenderTarget *>(_target);
         ID3D12GraphicsCommandList *commandList = target->mCommandList;
 
-        if (!bind(target, mFormat, mGroupSize))
+        if (!bind(target, mFormat, mGroupSize, static_cast<const DirectX12Pipeline &>(pipeline), std::move(resources)))
             return;
 
         if (mHasIndices) {
@@ -99,12 +103,12 @@ namespace Render {
         mHasIndices = false;
     }
 
-    void DirectX12PipelineInstance::renderRange(RenderTarget *_target, size_t elementCount, size_t vertexOffset, IndexType<size_t> indexOffset) const
+    void DirectX12PipelineInstance::renderRange(RenderTarget *_target, size_t elementCount, const Pipeline &pipeline, std::initializer_list<ResourceBlock> resources, size_t vertexOffset, IndexType<size_t> indexOffset) const
     {
         DirectX12RenderTarget *target = static_cast<DirectX12RenderTarget *>(_target);
         ID3D12GraphicsCommandList *commandList = target->mCommandList;
 
-        if (!bind(target, mFormat, mGroupSize))
+        if (!bind(target, mFormat, mGroupSize, static_cast<const DirectX12Pipeline &>(pipeline), std::move(resources)))
             return;
 
         assert(elementCount <= mElementCount);
@@ -120,12 +124,12 @@ namespace Render {
         }
     }
 
-    void DirectX12PipelineInstance::renderInstanced(RenderTarget *_target, size_t count) const
+    void DirectX12PipelineInstance::renderInstanced(RenderTarget *_target, size_t count, const Pipeline &pipeline, std::initializer_list<ResourceBlock> resources) const
     {
         DirectX12RenderTarget *target = static_cast<DirectX12RenderTarget *>(_target);
         ID3D12GraphicsCommandList *commandList = target->mCommandList;
 
-        if (!bind(target, mFormat, mGroupSize))
+        if (!bind(target, mFormat, mGroupSize, static_cast<const DirectX12Pipeline &>(pipeline), std::move(resources)))
             return;
 
 #if ENABLE_TASK_TRACKING
@@ -140,17 +144,13 @@ namespace Render {
         mHasIndices = false;
     }
 
-    Memory::WritableByteBuffer DirectX12PipelineInstance::mapTempBuffer(size_t space, size_t elementSize, size_t count) const
+    Memory::WritableByteBuffer DirectX12PipelineInstance::mapTempBuffer(size_t elementSize, size_t count) const
     {
         size_t size = elementSize * count;
 
-        assert(space >= 1);
-        if (mTempGPUAddresses.size() <= space - 1)
-            mTempGPUAddresses.resize(space);
-
         Memory::Block block = DirectX12RenderContext::getSingleton().mTempAllocator.allocate(alignTo(size, 256));
         auto [res, offset] = DirectX12RenderContext::getSingleton().mTempMemoryHeap.resolve(block.mAddress);
-        mTempGPUAddresses[space - 1] = res->GetGPUVirtualAddress() + offset;
+        mTempGPUAddress = res->GetGPUVirtualAddress() + offset;
 
         return { block.mAddress, block.mSize };
     }
@@ -245,20 +245,6 @@ namespace Render {
     void DirectX12PipelineInstance::setGroupSize(size_t groupSize) const
     {
         mGroupSize = groupSize;
-    }
-
-    void DirectX12PipelineInstance::bindResources(RenderTarget *target, size_t space, ResourceBlock block) const
-    {
-        bindRootSignature(static_cast<DirectX12RenderTarget *>(target));
-
-        assert(space > 1);
-        assert(block);
-        DirectX12ResourceBlock<1> *resBlock = block;
-        static_cast<DirectX12RenderTarget *>(target)->mCommandList->SetGraphicsRootDescriptorTable(3 + space, resBlock->mHandle);
-
-        for (size_t i = 0; i < resBlock->mSize; ++i) {
-            static_cast<DirectX12RenderTarget *>(target)->mCommandList.attachResource(resBlock->mResources[i]);
-        }
     }
 
 }

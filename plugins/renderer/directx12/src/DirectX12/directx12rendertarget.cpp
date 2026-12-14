@@ -4,7 +4,6 @@
 
 #include "Meta/math/rect2i.h"
 
-#include "Madgine/meshloader/meshdata.h"
 #include "Madgine/render/renderpass.h"
 
 #include "directx12rendercontext.h"

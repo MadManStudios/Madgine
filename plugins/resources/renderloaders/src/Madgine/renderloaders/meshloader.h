@@ -7,7 +7,7 @@
 namespace Engine {
 namespace Render {
 
-    struct MADGINE_MESHLOADER_EXPORT MeshLoader : Resources::ResourceLoader<MeshLoader, MeshData> {
+    struct MADGINE_RENDERLOADERS_EXPORT MeshLoader : Resources::ResourceLoader<MeshLoader, MeshData> {
 
         using Base = ResourceLoader<MeshLoader, MeshData>;
 

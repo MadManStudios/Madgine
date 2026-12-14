@@ -8,9 +8,10 @@
 #include "Meta/serialize/helper/typedobjectserialize.h"
 
 #include "Madgine/imageloader/imagedata.h"
-#include "Madgine/meshloader/gpumeshloader.h"
-#include "Madgine/meshloader/meshloader.h"
+#include "Madgine/renderloaders/gpumeshloader.h"
+#include "Madgine/renderloaders/meshloader.h"
 #include "Madgine/render/fonts/fontloader.h"
+#include "Madgine/render/pipelineinstance.h"
 #include "Madgine/render/pipelineloader.h"
 #include "Madgine/render/rendercontext.h"
 #include "Madgine/render/rendertarget.h"
@@ -694,11 +695,11 @@ namespace Widgets {
 
     void WidgetManager::render(Render::RenderTarget *target, const WidgetsRenderData &renderData, const Math::Vector2i &size)
     {
-        if (!mPipeline.available())
+        if (!mDefaultPipeline.available())
             return;
 
         {
-            auto perApp = mPipeline->mapParameters<HLSL::WidgetsPerApplication>(0);
+            auto perApp = mPipelineInstance->mapParameters<HLSL::WidgetsPerApplication>(0);
             perApp->c = target->getClipSpaceMatrix();
             perApp->screenSize = Math::Vector2 { size };
             perApp->distanceFieldScaling = 2.0f / Render::FontLoader::sFontSize * 64.0f;
@@ -713,44 +714,36 @@ namespace Widgets {
                     continue;
 
                 {
-                    auto parameters = mPipeline->mapParameters<HLSL::WidgetsPerObject>(2);
+                    auto parameters = mPipelineInstance->mapParameters<HLSL::WidgetsPerObject>(2);
                     parameters->hasDistanceField = bool(tex.mFlags & TextureFlag_IsDistanceField);
                     parameters->hasTexture = true;
                     parameters->shadowOffset = mShadowOffset / Math::Vector2 { target->size() };
                 }
 
                 {
-                    auto vertices = mPipeline->mapVertices<Vertex[]>(target, vertexData.mTriangleVertices.size());
+                    auto vertices = mPipelineInstance->mapVertices<Vertex[]>(target, vertexData.mTriangleVertices.size());
                     std::ranges::copy(vertexData.mTriangleVertices, vertices.mData);
                 }
 
-                if (tex.mResource)
-                    mPipeline->bindResources(target, 2, tex.mResource);
-                else
-                    mPipeline->bindResources(target, 2, mData->mAtlas.resource());
-
-                mPipeline->setGroupSize(3);
-                mPipeline->render(target);
+                mPipelineInstance->setGroupSize(3);
+                mPipelineInstance->render(target, *mDefaultPipeline, { tex.mResource ? tex.mResource : mData->mAtlas.resource() });
             }
         }
         if (!renderData.lineVertices().empty()) {
             {
-                auto parameters = mPipeline->mapParameters<HLSL::WidgetsPerObject>(2);
+                auto parameters = mPipelineInstance->mapParameters<HLSL::WidgetsPerObject>(2);
                 parameters->hasDistanceField = false;
                 parameters->hasTexture = false;
                 parameters->shadowOffset = { 0, 0 };
             }
 
-            if (mData->mAtlas.resource())
-                mPipeline->bindResources(target, 2, mData->mAtlas.resource());
-
             {
-                auto vertices = mPipeline->mapVertices<Vertex[]>(target, renderData.lineVertices().size());
+                auto vertices = mPipelineInstance->mapVertices<Vertex[]>(target, renderData.lineVertices().size());
                 std::ranges::copy(renderData.lineVertices(), vertices.mData);
             }
 
-            mPipeline->setGroupSize(2);
-            mPipeline->render(target);
+            mPipelineInstance->setGroupSize(2);
+            mPipelineInstance->render(target, *mDefaultPipeline, { mData->mAtlas.resource() });
         }
     }
 
@@ -826,7 +819,7 @@ namespace Widgets {
 
     void WidgetManager::setup(Render::RenderTarget *target)
     {
-        setupImpl(target, HLSL::widgets_VS, HLSL::widgets_PS, { sizeof(HLSL::WidgetsPerApplication), 0, sizeof(HLSL::WidgetsPerObject) }, false);
+        setupImpl(target, HLSL::widgets_VS, HLSL::widgets_PS, false);
     }
 }
 }

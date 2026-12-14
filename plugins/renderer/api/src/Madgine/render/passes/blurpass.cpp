@@ -2,16 +2,11 @@
 
 #include "blurpass.h"
 
-#include "Meta/math/matrix4.h"
+#include "Madgine/render/pipelineinstance.h"
+#include "Madgine/renderloaders/shaderfileobject.h"
 
-#include "Madgine/render/texture.h"
-#include "Madgine/render/texturedescriptor.h"
-
-#include "../shaderfileobject.h"
-#include "blur_hlsl.h"
-
-#include "../rendercontext.h"
 #include "../rendertarget.h"
+#include "blur_hlsl.h"
 
 namespace Engine {
 namespace Render {
@@ -24,28 +19,22 @@ namespace Render {
 
     void BlurPass::setup(RenderTarget *target)
     {
-        setupImpl(target, HLSL::blur_VS, HLSL::blur_PS, { sizeof(HLSL::BlurData) });
+        setupImpl(target, HLSL::blur_VS, HLSL::blur_PS);
     }
 
     void BlurPass::render(RenderTarget *target, size_t iteration)
     {
-        if (!mPipeline.available())
+        if (!mDefaultPipeline.available())
             return;
 
         {
-            auto data = mPipeline->mapParameters<HLSL::BlurData>(0);
+            auto data = mPipelineInstance->mapParameters<HLSL::BlurData>(0);
             data->clipSpace = target->getClipSpaceMatrix();
             data->horizontal = iteration % 2;
             data->textureSize = input()->size();
         }
 
-        if (iteration == 0) {
-            mPipeline->bindResources(target, 2, inputTexture()->resourceBlock());
-        } else {
-            mPipeline->bindResources(target, 2, target->texture(1)->resourceBlock());
-        }
-
-        mPipeline->renderQuad(target);
+        mPipelineInstance->renderQuad(target, *mDefaultPipeline, { iteration == 0 ? inputTexture()->resourceBlock() : target->texture(1)->resourceBlock() });
     }
 
     size_t BlurPass::iterations() const

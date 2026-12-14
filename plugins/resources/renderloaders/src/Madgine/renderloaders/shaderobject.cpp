@@ -1,4 +1,4 @@
-#include "../renderlib.h"
+#include "../renderloaderslib.h"
 
 #include "shaderobject.h"
 
@@ -7,7 +7,10 @@
 
 #include "Madgine/render/ptr.h"
 
-#include "shadercache.h"
+#include "Meta/reflect/metatable_impl.h"
+
+METATABLE_BEGIN(Engine::Render::ShaderObjectBase)
+METATABLE_END(Engine::Render::ShaderObjectBase)
 
 namespace Engine {
 namespace Render {
@@ -17,8 +20,11 @@ namespace Render {
     {
     }
 
-    PipelineSignature::PipelineSignature(std::initializer_list<ResourceBlockSignature> blocks)
-        : mResourceBlocks(blocks)
+    PipelineSignature::PipelineSignature(std::string_view resultType, std::string_view inType, std::initializer_list<ResourceBlockSignature> blocks, std::initializer_list<size_t> bufferSizes)
+        : mInType(inType)
+        , mResultType(resultType)
+        , mResourceBlocks(blocks)
+        , mBufferSizes(bufferSizes)
     {
     }
 
@@ -59,7 +65,9 @@ namespace Render {
 
     PipelineSignature PipelineSignature::merge(const PipelineSignature &other) const
     {
-        PipelineSignature result;
+        assert(mResultType == other.mInType);
+        PipelineSignature result { other.mResultType, mInType, {}, {} };
+
         for (size_t i = 0; i < std::max(mResourceBlocks.size(), other.mResourceBlocks.size()); ++i) {
             if (i >= mResourceBlocks.size()) {
                 result.mResourceBlocks.push_back(other.mResourceBlocks[i]);
@@ -69,17 +77,18 @@ namespace Render {
                 result.mResourceBlocks.push_back(mResourceBlocks[i].merge(other.mResourceBlocks[i]));
             }
         }
+
+        for (size_t i = 0; i < std::max(mBufferSizes.size(), other.mBufferSizes.size()); ++i) {
+            if (i >= mBufferSizes.size()) {
+                result.mBufferSizes.push_back(other.mBufferSizes[i]);
+            } else  {
+                if (i < other.mBufferSizes.size() && other.mBufferSizes[i] != 0 && mBufferSizes[i] != 0 && mBufferSizes[i] != other.mBufferSizes[i])
+                    LOG_WARNING("Conflicting resource block types during merge: " << mBufferSizes[i] << " vs " << other.mBufferSizes[i] << ", using first");
+                result.mBufferSizes.push_back(mBufferSizes[i]);
+            }
+        }
+
         return result;
-    }
-
-    const ShaderObjectBase *ShaderObjectPtr::operator->() const
-    {
-        return mObject.get();
-    }
-
-    ShaderObjectPtr::operator bool() const
-    {
-        return static_cast<bool>(mObject);
     }
 
     std::string ShaderObjectBase::name() const
@@ -89,8 +98,8 @@ namespace Render {
 
     std::ostream &operator<<(std::ostream &out, const ShaderObjectPtr &p)
     {
-        if (p.mObject)
-            out << p.mObject->name();
+        if (p)
+            out << p->name();
         else
             out << "<null>";
         return out;
@@ -106,7 +115,7 @@ namespace Render {
         Platform::Filesystem::Path p = metadata().mPath;
 
         if (p.isRelative()) {
-            p = ShaderCache::directory() / p;
+            p = shaderCacheDirectory() / p;
         }
 
         bool needsToRegenerate = !Platform::Filesystem::exists(p);
@@ -122,7 +131,7 @@ namespace Render {
             std::ofstream of { p };
             if (!of.is_open()) {
                 LOG_ERROR("Failed to open shader file for writing: " << p);
-                if (!Platform::Filesystem::exists(ShaderCache::directory())) {
+                if (!Platform::Filesystem::exists(shaderCacheDirectory())) {
                     LOG_ERROR("note: shadercache folder missing");
                 }
             }
@@ -135,7 +144,7 @@ namespace Render {
         Platform::Filesystem::Path p = metadata().mPath;
 
         if (p.isRelative()) {
-            p = ShaderCache::directory() / p;
+            p = shaderCacheDirectory() / p;
         }
 
         return Platform::Filesystem::exists(p) ? Platform::Filesystem::fileInfo(p).mLastModified : std::chrono::file_clock::time_point::min();
@@ -152,37 +161,77 @@ namespace Render {
         return acc;
     }
 
-    MergedShaderObjectBase::MergedShaderObjectBase(const ShaderObjectPtr &first, const ShaderObjectPtr &second)
-        : ShaderObjectBase({ first, second })
+    ShaderObjectBase::operator ShaderObjectPtr()
     {
-        mMetadata.mPath = first->entrypoint() + "_" + second->entrypoint() + ".hlsl";
-        std::ranges::set_union(first->metadata().mIncludePaths, second->metadata().mIncludePaths, std::back_inserter(mMetadata.mIncludePaths));
+        return this;
     }
 
-    std::string MergedShaderObjectBase::entrypoint() const
+    ShaderObjectRef ShaderObjectBase::merge(ShaderObjectRef other)
+    {
+        return mDerivedShaders.try_emplace(&other, *this, other).first->second;
+    }
+
+    MergedShaderObject::MergedShaderObject(ShaderObjectRef first, ShaderObjectRef second)
+        : ShaderObjectBase({ first, second })
+    {
+        mMetadata.mPath = first.entrypoint() + "_" + second.entrypoint() + ".hlsl";
+        std::ranges::set_union(first.metadata().mIncludePaths, second.metadata().mIncludePaths, std::back_inserter(mMetadata.mIncludePaths));
+    }
+
+    std::string MergedShaderObject::entrypoint() const
     {
         return std::string { mMetadata.mPath.stem() };
     }
 
-    const ShaderMetadata &MergedShaderObjectBase::metadata() const
+    const ShaderMetadata &MergedShaderObject::metadata() const
     {
         return mMetadata;
     }
 
-    PipelineSignature MergedShaderObjectBase::signature() const
+    PipelineSignature MergedShaderObject::signature() const
     {
         return mDependencies[0]->signature().merge(mDependencies[1]->signature());
     }
 
-    void MergedShaderObjectBase::toHLSLImpl(std::ostream &o, std::string_view r, std::string_view in) const
+    void MergedShaderObject::toHLSL(std::ostream &o) const
     {
+        PipelineSignature signature = this->signature();
+
         for (const ShaderObjectPtr &dependency : mDependencies) {
             o << "#include \"" << dependency->metadata().mPath << "\"\n";
         }
         o << "\n";
-        o << r << " " << entrypoint() << "(" << in << " IN) {\n"
+        o << signature.mResultType << " " << entrypoint() << "(" << signature.mInType << " IN) {\n"
           << "    return " << mDependencies[1]->entrypoint() << "(" << mDependencies[0]->entrypoint() << "(IN));\n"
           << "}";
+    }
+
+    ResourceBlock MergedShaderObject::defaultResources(size_t index, RenderContext *context) const
+    {
+        if (ResourceBlock block = mDependencies[0]->defaultResources(index, context))
+            return block;
+        return mDependencies[1]->defaultResources(index, context);
+    }
+
+    static ShaderCache &shaderCacheInternal()
+    {
+        static ShaderCache sCache;
+        return sCache;
+    }
+
+    const ShaderCache &shaderCache()
+    {
+        return shaderCacheInternal();
+    }
+
+    Platform::Filesystem::Path shaderCacheDirectory()
+    {
+        return Platform::Filesystem::shippingPath() / "shadercache";
+    }
+
+    void registerShader(std::string_view name, ShaderObjectRef object)
+    {
+        shaderCacheInternal().mShaders.try_emplace(std::string { name }, object);
     }
 
 }

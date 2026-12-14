@@ -9,31 +9,27 @@ namespace Render {
 
     struct MADGINE_VULKAN_EXPORT VulkanPipelineInstance : PipelineInstance {
 
-        VulkanPipelineInstance(const PipelineConfiguration &config, VulkanPipelineLoader::Handle pipeline);
+        VulkanPipelineInstance(const InstanceConfiguration &config);
         ~VulkanPipelineInstance();
 
-        bool bind(VkCommandBuffer commandList, VertexFormat format, size_t groupSize, size_t samples, VkRenderPass renderpass) const;
+        bool bind(VkCommandBuffer commandList, VertexFormat format, size_t groupSize, const Pipeline &pipeline, size_t samples, VkRenderPass renderpass, std::initializer_list<ResourceBlock> resources) const;
 
         virtual Memory::WritableByteBuffer mapParameters(size_t index) override;
-        virtual Memory::WritableByteBuffer mapTempBuffer(size_t space, size_t elementSize, size_t count) const override;
+        virtual Memory::WritableByteBuffer mapTempBuffer(size_t elementSize, size_t count) const override;
 
         virtual void bindMesh(RenderTarget *target, const GPUMeshData &mesh) const override;
         virtual Memory::WritableByteBuffer mapVertices(RenderTarget *target, VertexFormat format, size_t count) const override;
         virtual Memory::TypedByteBuffer<uint32_t> mapIndices(RenderTarget *target, size_t count) const override;
         virtual void setGroupSize(size_t groupSize) const override;
 
-        virtual void render(RenderTarget *target) const override;
-        virtual void renderRange(RenderTarget *target, size_t elementCount, size_t vertexOffset, IndexType<size_t> indexOffset = {}) const override;
-        virtual void renderInstanced(RenderTarget *target, size_t count) const override;
-
-        virtual void bindResources(RenderTarget *target, size_t space, ResourceBlock block) const override;
+        void render(RenderTarget *target, const Pipeline &pipeline, std::initializer_list<ResourceBlock> resources) const override;
+        void renderRange(RenderTarget *target, size_t elementCount, const Pipeline &pipeline, std::initializer_list<ResourceBlock> resources, size_t vertexOffset, IndexType<size_t> indexOffset = {}) const override;
+        void renderInstanced(RenderTarget *target, size_t count, const Pipeline &pipeline, std::initializer_list<ResourceBlock> resources) const override;
 
     private:
-        VulkanPipelineLoader::Handle mPipeline;
-
         std::vector<size_t> mConstantBufferSizes;
         std::vector<uint32_t> mConstantGPUBufferOffsets;
-        mutable std::vector<VkDescriptorSet> mTempDescriptors;
+        mutable VkDescriptorSet mTempDescriptor = nullptr;
 
         bool mDepthChecking;
         bool mDepthWriting;

@@ -3,17 +3,17 @@
 #include "Modules/threading/taskfuture.h"
 
 #include "Madgine/render/future.h"
-
 #include "pipelineloader.h"
-#include "renderdebuggable.h"
+#include "Madgine/renderloaders/shaderobject.h"
 
-#include "shaderobject.h"
+#include "renderdebuggable.h"
 
 namespace Engine {
 namespace Render {
 
     struct MADGINE_RENDER_EXPORT RenderPass : RenderDebuggable {
-        virtual ~RenderPass() = default;
+        RenderPass();
+        virtual ~RenderPass();
 
         virtual void setup(RenderTarget *target) { }
         virtual void shutdown(RenderTarget *target);
@@ -37,9 +37,10 @@ namespace Render {
         void addDependency(RenderData *dep);
         void removeDependency(RenderData *dep);
 
-        void setupImpl(RenderTarget *target, ShaderObjectPtr vs, ShaderObjectPtr ps, std::vector<size_t> bufferSizes, bool depthChecking = true);
+        void setupImpl(RenderTarget *target, ShaderObjectPtr vs, ShaderObjectPtr ps, bool depthChecking = true);
 
-        PipelineLoader::Instance mPipeline;
+        PipelineLoader::Instance mPipelineInstance;
+        PipelineLoader::Handle mDefaultPipeline;
 
     private:
         std::vector<RenderData *> mDependencies;

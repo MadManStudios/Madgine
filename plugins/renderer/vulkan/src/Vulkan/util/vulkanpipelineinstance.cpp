@@ -2,17 +2,16 @@
 
 #include "vulkanpipelineinstance.h"
 
+#include "Madgine/renderloaders/gpumeshdata.h"
+
 #include "../vulkanrendercontext.h"
 #include "../vulkanrendertarget.h"
-
-#include "Madgine/meshloader/gpumeshdata.h"
 
 namespace Engine {
 namespace Render {
 
-    VulkanPipelineInstance::VulkanPipelineInstance(const PipelineConfiguration &config, VulkanPipelineLoader::Handle pipeline)
-        : PipelineInstance(config)
-        , mPipeline(std::move(pipeline))
+    VulkanPipelineInstance::VulkanPipelineInstance(const InstanceConfiguration &config)
+        : PipelineInstance(config)        
         , mConstantBufferSizes(config.bufferSizes)
         , mDepthChecking(config.depthChecking)
         , mDepthWriting(config.depthWriting)
@@ -72,27 +71,34 @@ namespace Render {
         VK_CHECK(result);
     }
 
-    bool VulkanPipelineInstance::bind(VkCommandBuffer commandList, VertexFormat format, size_t groupSize, size_t samples, VkRenderPass renderpass) const
+    bool VulkanPipelineInstance::bind(VkCommandBuffer commandList, VertexFormat format, size_t groupSize, const Pipeline &_pipeline, size_t samples, VkRenderPass renderpass, std::initializer_list<ResourceBlock> resources) const
     {
-        size_t samplesBits = sqrt(samples);
-        assert(samplesBits * samplesBits == samples);
+        const VulkanPipeline &vkPipeline = static_cast<const VulkanPipeline &>(_pipeline);
 
-        VkPipeline pipeline = mPipeline->ptr()[format][groupSize - 1][samplesBits - 1];
-        if (!pipeline) {
-            pipeline = mPipeline->get(format, groupSize, samples, renderpass, mDepthChecking, mDepthWriting);
-            if (!pipeline)
-                return false;
-        }
+        VkPipeline pipeline = vkPipeline.get(format, groupSize, samples, renderpass, mDepthChecking, mDepthWriting);
+        if (!pipeline)
+            return false;
+
+        VkPipelineLayout layout = vkPipeline.layout();
+
         vkCmdBindPipeline(commandList, VK_PIPELINE_BIND_POINT_GRAPHICS, pipeline);
 
-        
-        vkCmdBindDescriptorSets(commandList, VK_PIPELINE_BIND_POINT_GRAPHICS, mPipeline->layout(), 3, 1, &VulkanRenderContext::getSingleton().mSamplerDescriptorSet, 0, nullptr);
+        vkCmdBindDescriptorSets(commandList, VK_PIPELINE_BIND_POINT_GRAPHICS, layout, 3, 1, &VulkanRenderContext::getSingleton().mSamplerDescriptorSet, 0, nullptr);
 
+        vkCmdBindDescriptorSets(commandList, VK_PIPELINE_BIND_POINT_GRAPHICS, layout, 0, 1, &mUboDescriptorSet, mConstantGPUBufferOffsets.size(), mConstantGPUBufferOffsets.data());
 
-        vkCmdBindDescriptorSets(commandList, VK_PIPELINE_BIND_POINT_GRAPHICS, mPipeline->layout(), 0, 1, &mUboDescriptorSet, mConstantGPUBufferOffsets.size(), mConstantGPUBufferOffsets.data());
+        if (mTempDescriptor)
+            vkCmdBindDescriptorSets(commandList, VK_PIPELINE_BIND_POINT_GRAPHICS, layout, 2, 1, &mTempDescriptor, 0, nullptr);
 
-        if (!mTempDescriptors.empty())
-            vkCmdBindDescriptorSets(commandList, VK_PIPELINE_BIND_POINT_GRAPHICS, mPipeline->layout(), 2, mTempDescriptors.size(), mTempDescriptors.data(), 0, nullptr);
+        VkDescriptorSet set[20];
+        assert(resources.size() < 20);
+
+        std::ranges::transform(resources, set, [](ResourceBlock block) {
+            VulkanResourceBlock<1> *resBlock = block;
+            return resBlock->mHandle;
+        });
+
+        vkCmdBindDescriptorSets(commandList, VK_PIPELINE_BIND_POINT_GRAPHICS, layout, 4, resources.size(), set, 0, nullptr);
 
         return true;
     }
@@ -105,12 +111,12 @@ namespace Render {
         return { block.mAddress, block.mSize };
     }
 
-    void VulkanPipelineInstance::render(RenderTarget *_target) const
+    void VulkanPipelineInstance::render(RenderTarget *_target, const Pipeline &pipeline, std::initializer_list<ResourceBlock> resources) const
     {
         VulkanRenderTarget *target = static_cast<VulkanRenderTarget *>(_target);
         VkCommandBuffer commandList = target->mCommandList;
 
-        if (!bind(commandList, mFormat, mGroupSize, target->samples(), target->mRenderPass))
+        if (!bind(commandList, mFormat, mGroupSize, pipeline, target->samples(), target->mRenderPass, std::move(resources)))
             return;
 
         if (mHasIndices) {
@@ -122,12 +128,12 @@ namespace Render {
         mHasIndices = false;
     }
 
-    void VulkanPipelineInstance::renderRange(RenderTarget *_target, size_t elementCount, size_t vertexOffset, IndexType<size_t> indexOffset) const
+    void VulkanPipelineInstance::renderRange(RenderTarget *_target, size_t elementCount, const Pipeline &pipeline, std::initializer_list<ResourceBlock> resources, size_t vertexOffset, IndexType<size_t> indexOffset) const
     {
         VulkanRenderTarget *target = static_cast<VulkanRenderTarget *>(_target);
         VkCommandBuffer commandList = target->mCommandList;
 
-        if (!bind(commandList, mFormat, mGroupSize, target->samples(), target->mRenderPass))
+        if (!bind(commandList, mFormat, mGroupSize, pipeline, target->samples(), target->mRenderPass, std::move(resources)))
             return;
 
         if (mHasIndices) {
@@ -138,12 +144,12 @@ namespace Render {
         }
     }
 
-    void VulkanPipelineInstance::renderInstanced(RenderTarget *_target, size_t count) const
+    void VulkanPipelineInstance::renderInstanced(RenderTarget *_target, size_t count, const Pipeline &pipeline, std::initializer_list<ResourceBlock> resources) const
     {
         VulkanRenderTarget *target = static_cast<VulkanRenderTarget *>(_target);
         VkCommandBuffer commandList = target->mCommandList;
 
-        if (!bind(commandList, mFormat, mGroupSize, target->samples(), target->mRenderPass))
+        if (!bind(commandList, mFormat, mGroupSize, pipeline, target->samples(), target->mRenderPass, std::move(resources)))
             return;
 
         if (mHasIndices) {
@@ -155,13 +161,9 @@ namespace Render {
         mHasIndices = false;
     }
 
-    Memory::WritableByteBuffer VulkanPipelineInstance::mapTempBuffer(size_t space, size_t elementSize, size_t count) const
+    Memory::WritableByteBuffer VulkanPipelineInstance::mapTempBuffer(size_t elementSize, size_t count) const
     {
         size_t size = elementSize * count;
-
-        assert(space >= 1);
-        if (mTempDescriptors.size() <= space - 1)
-            mTempDescriptors.resize(space);
 
         VkDescriptorSet set = VulkanRenderContext::getSingleton().fetchTempDescriptorSet();
 
@@ -176,7 +178,7 @@ namespace Render {
         VkWriteDescriptorSet descriptorWrite {};
         descriptorWrite.sType = VK_STRUCTURE_TYPE_WRITE_DESCRIPTOR_SET;
         descriptorWrite.dstSet = set;
-        descriptorWrite.dstBinding = space - 1;
+        descriptorWrite.dstBinding = 0;
         descriptorWrite.dstArrayElement = 0;
 
         descriptorWrite.descriptorType = VK_DESCRIPTOR_TYPE_STORAGE_BUFFER;
@@ -188,14 +190,15 @@ namespace Render {
 
         vkUpdateDescriptorSets(GetDevice(), 1, &descriptorWrite, 0, nullptr);
 
-        mTempDescriptors[space - 1] = set;
+        mTempDescriptor = set;
 
         return { block.mAddress, block.mSize };
     }
 
-    void VulkanPipelineInstance::bindMesh(RenderTarget *target, const GPUMeshData &mesh) const
+    void VulkanPipelineInstance::bindMesh(RenderTarget *_target, const GPUMeshData &mesh) const
     {
-        VkCommandBuffer commandList = static_cast<VulkanRenderTarget *>(target)->mCommandList;        
+        VulkanRenderTarget *target = static_cast<VulkanRenderTarget *>(_target);
+        VkCommandBuffer commandList = static_cast<VulkanRenderTarget *>(target)->mCommandList;
 
         mFormat = mesh.mFormat;
         mGroupSize = mesh.mGroupSize;
@@ -258,17 +261,6 @@ namespace Render {
     void VulkanPipelineInstance::setGroupSize(size_t groupSize) const
     {
         mGroupSize = groupSize;
-    }
-
-    void VulkanPipelineInstance::bindResources(RenderTarget *_target, size_t space, ResourceBlock block) const
-    {
-        assert(space > 1);
-        assert(block);
-        VulkanRenderTarget *target = static_cast<VulkanRenderTarget *>(_target);
-        VkCommandBuffer commandList = target->mCommandList;
-        VulkanResourceBlock<1> *resBlock = block;
-        VkDescriptorSet set = resBlock->mHandle;
-        vkCmdBindDescriptorSets(commandList, VK_PIPELINE_BIND_POINT_GRAPHICS, mPipeline->layout(), 2 + space, 1, &set, 0, nullptr);
     }
 
 }

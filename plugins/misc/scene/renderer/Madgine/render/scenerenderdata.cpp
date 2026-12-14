@@ -50,7 +50,6 @@ namespace Render {
                             d.mPreviousTransform = t;
                             d.mLastUpdate = now;
                         }
-
                     });
                 }
             }
@@ -150,22 +149,14 @@ namespace Render {
 
                 Scene::Entity::Material *mat = e.getComponent<Scene::Entity::Material>();
 
-                GPUMeshData::Material *matData = nullptr;
                 if (mat) {
-                    matData = &mat->mMaterial;
-                } else if (m->mMaterial < d.mMesh->mMaterials.size()) {
-                    matData = &d.mMesh->mMaterials[m->mMaterial];
-                }
-
-                d.mResource = {};
-                if (matData) {
-                    if (matData->mResourceBlock)
-                        d.mResource = matData->mResourceBlock->mResourceBlock;
-                    d.mDiffuseColor = matData->mDiffuseColor;
-                    d.mEmissiveColor = matData->mEmissiveColor;
+                    d.mDiffuseColor = Math::Vector4 { mat->mDiffuseColor };
+                    d.mResource = mat->mResourceBlock ? mat->mResourceBlock->mResourceBlock.operator Engine::Render::ResourceBlock() : ResourceBlock {};
+                    d.mMaterialShader = mat->mMaterialShader;
                 } else {
                     d.mDiffuseColor = { 1.0f, 1.0f, 1.0f, 1.0f };
-                    d.mEmissiveColor = Math::Vector3::ZERO;
+                    d.mResource = {};
+                    d.mMaterialShader = {};
                 }
 
                 // TODO
@@ -176,9 +167,11 @@ namespace Render {
     }
 
     void SceneRenderData::setup(RenderContext *context)
-    {
-        HLSL::sceneResourceBlock0 block;
-        block.material./* emplace_back().*/ shininess = 128.0f;
+    {        
+        HLSL::default_materialResourceBlock0 block;
+        block.material.shininess = 128.0f;
+        block.material.hasTexture = false;
+        block.material.hasDistanceField = false;
         mDefaultMaterial = block.toResourceBlock(context).first;
     }
 

@@ -176,11 +176,6 @@ namespace Render {
         return pipeline;
     }
 
-    const std::array<std::array<VulkanPtr<VkPipeline, &vkDestroyPipeline>, 3>, 3> *VulkanPipeline::ptr() const
-    {
-        return mPipelines.data();
-    }
-
     VkPipelineLayout VulkanPipeline::layout() const
     {
         return mLayout;

@@ -6,18 +6,18 @@ set(endpoint)
 
 if (CMAKE_HOST_WIN32)
 	set(endpoint windows-latest)
-	set(hash SHA256=839ad37e8bfcfaadb9a923896eb5314ea5906c313359dcf639cc05e9c1444438)
+	set(hash SHA256=30847af458406efc735c6c04dbf5e624a58ac9ce23825657b81477ddbfe36553)
 elseif ("${CMAKE_HOST_SYSTEM_NAME}" STREQUAL "Darwin")
 	set(endpoint macos-latest)
-	set(hash SHA256=9ed869c7a3034ea3ec4b8031a0741040527cfaa906c9dd19c0c542a59573a8cf)
+	set(hash SHA256=4a7aaf835de4dd0bc2b3420c88e1dbe8c9f4217a4eddc00875d9d2d07937bcf4)
 elseif ("${CMAKE_HOST_SYSTEM_NAME}" STREQUAL "Linux")
 	set(endpoint ubuntu-latest)
-	set(hash SHA256=47d3b1fc1fc31217942c60c76e9fc9930c28af7cabddf14ed92a268fb3f445ae)
+	set(hash SHA256=a4a8115ad5b1e084e1220660fa15ab8ec35a91ffdc8420047c07fdec5330db78)
 else()
 	MESSAGE(FATAL_ERROR "Unknown host platform to fetch ShaderGen")
 endif()
 
-set(version v0.0.2)
+set(version v0.0.3)
 
 FetchContent_Declare(
   ShaderGenExt 
