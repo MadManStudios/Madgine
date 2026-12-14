@@ -20,7 +20,7 @@ namespace Resources {
         }
 
         template <typename C = Base::Ctor>
-        static Base::Resource *getOrCreateManual(std::string_view name, const Platform::Filesystem::Path &path = {}, C &&ctor = {}, T *loader = &getSingleton())
+        static Base::Resource *getOrCreateManual(std::string_view name, const Platform::Filesystem::Path &path = {}, C &&ctor = {}, T *loader = &Base::getSingleton())
         {
             return loader->getOrCreateManualVImpl(name, path, Base::toCtor(std::forward<C>(ctor)));
         }

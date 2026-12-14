@@ -70,7 +70,9 @@ namespace Threading {
 #endif
                 return result;
             } else if constexpr (Concepts::InstanceOf<T, std::coroutine_handle>) {
+#if MODULES_ENABLE_TASK_TRACKING
                 mDepth = std::numeric_limits<uint16_t>::max();
+#endif
                 return mAwaiter.await_suspend(std::move(handle));
             } else {
 #if MODULES_ENABLE_TASK_TRACKING

@@ -1,5 +1,7 @@
 #include "../platformlib.h"
 
+#if WINDOWS
+
 #include <Windows.h>
 
 #include "condition_variable.h"
@@ -119,3 +121,5 @@ namespace Platform {
 
 }
 }
+
+#endif
