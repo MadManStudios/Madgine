@@ -7,16 +7,22 @@
 namespace Engine {
 namespace Resources {
 
-    template <typename T, typename _Data, typename _Container = std::list<Placeholder<0>>, typename _Storage = Threading::GlobalStorage>
-    struct VirtualResourceLoaderBase : ResourceLoaderVirtualBase<T, ResourceLoaderInterface<T, _Data, _Container, _Storage>> {
+    template <typename T, typename _Data, typename _Container = std::list<Placeholder<0>>, typename _Storage = Threading::GlobalStorage, typename _Base = ResourceLoaderInterface<T, _Data, _Container, _Storage>>
+    struct VirtualResourceLoaderBase : ResourceLoaderVirtualBase<T, _Base> {
 
-        using Base = ResourceLoaderInterface<T, _Data, _Container, _Storage>;
+        using Base = _Base;
 
-        using ResourceLoaderVirtualBase<T, ResourceLoaderInterface<T, _Data, _Container, _Storage>>::ResourceLoaderVirtualBase;
+        using ResourceLoaderVirtualBase<T, Base>::ResourceLoaderVirtualBase;
 
         static Base::Resource *get(std::string_view name, T *loader = &Base::getSingleton())
         {
             return loader->getVImpl(name);
+        }
+
+        template <typename C = Base::Ctor>
+        static Base::Resource *getOrCreateManual(std::string_view name, const Platform::Filesystem::Path &path = {}, C &&ctor = {}, T *loader = &getSingleton())
+        {
+            return loader->getOrCreateManualVImpl(name, path, Base::toCtor(std::forward<C>(ctor)));
         }
 
         static typename Base::Handle load(std::string_view name, T *loader = &Base::getSingleton())
@@ -106,6 +112,7 @@ namespace Resources {
         virtual typename Base::Handle loadManualVImpl(std::string_view name, const Platform::Filesystem::Path &path = {}, typename Base::Ctor ctor = {}) = 0;
         virtual typename Base::Handle loadUnnamedVImpl(typename Base::Ctor ctor) = 0;
         virtual typename Base::Resource *getVImpl(std::string_view name) = 0;
+        virtual typename Base::Resource *getOrCreateManualVImpl(std::string_view name, const Platform::Filesystem::Path &path = {}, typename Base::Ctor ctor = {}) = 0;
         virtual typename Base::Handle loadVImpl(std::string_view name) = 0;
         virtual typename Base::Handle loadVImpl(typename Base::Resource *resource) = 0;
         virtual void unloadVImpl(std::unique_ptr<_Data> ptr) = 0;
@@ -137,6 +144,13 @@ namespace Resources {
         typename Base::Resource *getVImpl(std::string_view name) override
         {
             return Self::get(name, static_cast<T *>(this));
+        }
+        typename Base::Resource *getOrCreateManualVImpl(std::string_view name, const Platform::Filesystem::Path &path = {}, typename Base::Ctor ctor = {}) override
+        {
+            if (ctor)
+                return Self::getOrCreateManual(name, path, std::move(ctor), static_cast<T *>(this));
+            else
+                return Self::getOrCreateManual(name, path, {}, static_cast<T *>(this));
         }
         typename Base::OriginalHandle loadVImpl(std::string_view name) override
         {

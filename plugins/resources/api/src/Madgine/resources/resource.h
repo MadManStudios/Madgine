@@ -93,10 +93,10 @@ namespace Resources {
             return std::addressof(mData);
         }
 
-        typename Loader::Data mData;
         typename Loader::ResourceDataInfo mInfo;
         ResourceControl mControl;
         typename Containers::container_traits<typename Loader::DataContainer>::position_handle mHolder;
+        typename Loader::Data mData;
     };
 
     template <typename Loader>
