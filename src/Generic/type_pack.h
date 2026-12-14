@@ -52,7 +52,7 @@ struct type_pack<> {
     template <typename Pack2>
     using concat = Pack2;
     template <size_t n, typename Fill = void>
-    using resize = helpers::resize_helper<n, Fill>;
+    using resize = helpers::resize_helper<n, Fill>::type;
 
     template <template <typename...> typename Filter, typename... Args>
     using filter = type_pack<>;
