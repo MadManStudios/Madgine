@@ -9,9 +9,9 @@
 
 #include "../rendertarget.h"
 #include "bloom_hlsl.h"
+#include "tonemapping_hlsl.h"
 
 METATABLE_BEGIN(Engine::Render::BloomPass)
-    MEMBER(mExposure)
     MEMBER(mBloomIntensity)
 METATABLE_END(Engine::Render::BloomPass)
 
@@ -30,7 +30,7 @@ namespace Render {
 
     void BloomPass::setup(RenderTarget *target)
     {
-        setupImpl(target, HLSL::bloom_VS, HLSL::bloom_PS);
+        setupImpl(target, HLSL::bloom_VS, &(HLSL::bloom_PS | HLSL::tonemapping));
 
         target->addRenderPass(&mBlur);
     }
@@ -43,7 +43,6 @@ namespace Render {
         {
             auto data = mPipelineInstance->mapParameters<HLSL::BloomData>(0);
             data->clipSpace = target->getClipSpaceMatrix();
-            data->exposure = mExposure;
             data->bloomIntensity = mBloomIntensity;
         }
 

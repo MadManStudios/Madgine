@@ -9,7 +9,7 @@ FolderSources(sources "" src)
 		FolderSources(sources Madgine render camera.cpp camera.h pipelineinstance.cpp pipelineinstance.h pipelineloader.cpp pipelineloader.h rendercontext.cpp rendercontext.h renderdata.cpp renderdata.h rendermeshloader.cpp rendermeshloader.h renderpass.cpp renderpass.h rendertarget.cpp rendertarget.h rendercontextcollector.cpp rendercontextcollector.h)	
 			FolderSources(sources render fonts font.cpp font.h fontloader.cpp fontloader.h glyph.cpp glyph.h)
 			FolderSources(sources render passes bloompass.cpp bloompass.h blurpass.cpp blurpass.h fullscreeneffectpass.cpp fullscreeneffectpass.h readbackpass.cpp readbackpass.h)
-				FolderSources(sources passes shaders bloom.hlsl blur.hlsl)
+				FolderSources(sources passes shaders bloom.hlsl blur.hlsl tonemapping.hlsl)
 		
 add_plugin(Render Madgine Core ${sources} PRECOMPILED_HEADER src/Madgine/renderlib.h EXTERNAL_DEPS freetype API_PLUGIN EXCLUSIVE ATLEAST_ONE)
 

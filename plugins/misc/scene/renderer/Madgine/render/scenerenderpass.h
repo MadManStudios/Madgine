@@ -30,6 +30,8 @@ namespace Render {
         float mLightLinearFactor = 4.5f;
         float mLightSquaredFactor = 75.0f;
 
+        float mExposure = 1.0f;
+
     private:
         CameraSceneRenderData &mData;
 

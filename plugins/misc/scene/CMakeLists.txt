@@ -24,7 +24,7 @@ set(sources "")
 FolderSources(sources "" renderer)
 	FolderSources(sources renderer Madgine scenerendererforward.h scenerendererlib.h)
 		FolderSources(sources Madgine render frustumculling.h gbufferrenderpass.cpp gbufferrenderpass.h pointshadowrenderdata.cpp pointshadowrenderdata.h pointshadowrenderpass.cpp pointshadowrenderpass.h scenemainwindowcomponent.cpp scenemainwindowcomponent.h scenerenderdata.cpp scenerenderdata.h scenerenderpass.cpp scenerenderpass.h shadowrenderpass.cpp shadowrenderpass.h shadowscenerenderdata.cpp shadowscenerenderdata.h camerascenerenderdata.cpp camerascenerenderdata.h)
-			FolderSources(sources render shaders gbuffer.hlsl light.hlsl pointshadow.hlsl scene.hlsl utility.hlsl)
+			FolderSources(sources render shaders exposure.hlsl gbuffer.hlsl light.hlsl lighting.hlsl pointshadow.hlsl scene.hlsl utility.hlsl)
 
 add_plugin(SceneRenderer Madgine Misc ${sources} SOURCE_ROOT renderer PRECOMPILED_HEADER renderer/Madgine/scenerendererlib.h NO_DATA)
 

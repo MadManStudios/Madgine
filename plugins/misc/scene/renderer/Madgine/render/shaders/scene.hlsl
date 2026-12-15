@@ -93,6 +93,8 @@ Texture2D emissiveTex : register(t1, space2);
 
 ConstantBuffer<MaterialData> material : register(b2, space2);
 
+SamplerState texSampler : register(s0);
+
 export LightingInput default_material(FragmentData IN)
 {
     LightingInput lightInput;

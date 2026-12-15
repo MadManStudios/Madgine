@@ -2,7 +2,6 @@
 struct BloomData
 {
     float4x4 clipSpace;
-    float exposure;
     float bloomIntensity;
 };
 ConstantBuffer<BloomData> data : register(b0);
@@ -38,36 +37,14 @@ export FragmentData bloom_VS(AppData IN)
 }
 
 
-float3 Uncharted2Tonemap(float3 x)
-{
-    float A = 0.15;
-    float B = 0.50;
-    float C = 0.10;
-    float D = 0.20;
-    float E = 0.02;
-    float F = 0.30;
-
-    return ((x * (A * x + C * B) + D * E) / (x * (A * x + B) + D * F)) - E / F;
-}
-
 
 export float4 bloom_PS(FragmentData IN) : SV_TARGET
-{
-    float W = 11.2;
-
+{   
     float3 hdrColor = input.Sample(texSampler, IN.texCoord).rgb;
     float3 bloomColor = blurred.Sample(texSampler, IN.texCoord).rgb;
     hdrColor += bloomColor * data.bloomIntensity; // additive blending
     // tone mapping
+    
+    return float4(hdrColor, 1.0);
 
-    hdrColor *= data.exposure; // Hardcoded Exposure Adjustment
-
-    float ExposureBias = 2.0;
-    float3 curr = Uncharted2Tonemap(ExposureBias * hdrColor);
-
-    float3 whiteScale = 1.0 / Uncharted2Tonemap(W);
-    float3 color = curr * whiteScale;
-      
-
-    return float4(color, 1.0);
 }

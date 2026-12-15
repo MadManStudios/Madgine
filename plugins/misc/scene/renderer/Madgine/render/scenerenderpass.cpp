@@ -20,14 +20,16 @@
 
 #include "camerascenerenderdata.h"
 #include "frustumculling.h"
-#include "light_hlsl.h"
+#include "lighting_hlsl.h"
 #include "scene_hlsl.h"
+#include "exposure_hlsl.h"
 #include "scenemainwindowcomponent.h"
 
 METATABLE_BEGIN(Engine::Render::SceneRenderPass)
     MEMBER(mLightConstantFactor)
     MEMBER(mLightLinearFactor)
     MEMBER(mLightSquaredFactor)
+    MEMBER(mExposure)
 METATABLE_END(Engine::Render::SceneRenderPass)
 
 namespace Engine {
@@ -53,7 +55,7 @@ namespace Render {
 
         mShadowMap->addRenderPass(&mShadowPass);
         
-        setupImpl(target, HLSL::scene_VS, &(HLSL::default_material | HLSL::lighting));
+        setupImpl(target, HLSL::scene_VS, &(HLSL::default_material | HLSL::lighting | HLSL::exposure));
 
         addDependency(&mData);
         addDependency(mShadowMap.get());
@@ -134,13 +136,18 @@ namespace Render {
             perFrame->pointLightCount = static_cast<int>(i);
         }
 
+        {
+            auto exposureData = mPipelineInstance->mapParameters<HLSL::ExposureData>(2);
+            exposureData->exposure = mExposure;
+        }
+
         for (const auto &[key, objects] : mData.get(aspectRatio)) {
             GPUMeshLoader::Handle meshData = key.mMesh;
             PipelineLoader::Handle materialPipeline;
             ResourceBlock material = key.mMaterial;
 
             if (key.mMaterialShader) {
-                materialPipeline.loadFromConfig({ .vs = HLSL::scene_VS, .ps = &(*key.mMaterialShader | HLSL::lighting) });
+                materialPipeline.loadFromConfig({ .vs = HLSL::scene_VS, .ps = &(*key.mMaterialShader | HLSL::lighting | HLSL::exposure) });
                 materialPipeline.setPersistent(true);
             }
 
