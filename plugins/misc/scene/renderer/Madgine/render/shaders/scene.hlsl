@@ -2,6 +2,7 @@
 #include "light.hlsl"
 #include "Madgine/render/shadinglanguage/memory.hlsl"
 #include "Madgine/render/shadinglanguage/distancefield.hlsl"
+#include "Madgine/render/shadinglanguage/library.hlsl"
 
 
 struct ScenePerApplication
@@ -92,8 +93,6 @@ Texture2D diffuseTex : register(t0, space2);
 Texture2D emissiveTex : register(t1, space2);
 
 ConstantBuffer<MaterialData> material : register(b2, space2);
-
-SamplerState texSampler : register(s0);
 
 export LightingInput default_material(FragmentData IN)
 {

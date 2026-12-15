@@ -1,6 +1,6 @@
 #include "Madgine/render/shadinglanguage/hdr.hlsl"
 #include "light.hlsl"
-
+#include "Madgine/render/shadinglanguage/library.hlsl"
 
 struct LightPerFrame
 {
@@ -15,9 +15,6 @@ struct LightPerFrame
 
 
 ConstantBuffer<LightPerFrame> frame : register(b1);
-
-SamplerState texSampler : register(s0);
-SamplerState clampSampler : register(s1);
 
 Texture2DMS<float> shadowDepthMap : register(t0, space3);
 TextureCube<float> pointShadowDepthMaps0 : register(t1, space3);
