@@ -131,7 +131,7 @@ namespace Render {
     {
 #if ENABLE_PROFILER
         if (mType != D3D12_COMMAND_LIST_TYPE_COPY) {
-            list->EndQuery(mTimestampHeap->resource(), D3D12_QUERY_TYPE_TIMESTAMP, mPendingStats.mIndex + 1 + mPendingStats.mEvents.size());
+
             struct ProfileHelper {
                 ProfileHelper(uint64_t *data, DirectX12CommandAllocator *allocator, std::vector<std::pair<size_t, Debug::Tasks::TaskTracker::Event::Type>> events)
                     : mData(data)
@@ -179,11 +179,20 @@ namespace Render {
                 DirectX12CommandAllocator *mAllocator;
                 std::vector<std::pair<size_t, Debug::Tasks::TaskTracker::Event::Type>> mEvents;
             };
-            void *address = DirectX12RenderContext::getSingleton().mReadbackAllocator.allocate((mPendingStats.mEvents.size() + 2) * sizeof(uint64_t)).mAddress;
-            auto [res, offset] = DirectX12RenderContext::getSingleton().mReadbackMemoryHeap.resolve(address);
-            list->ResolveQueryData(mTimestampHeap->resource(), D3D12_QUERY_TYPE_TIMESTAMP, mPendingStats.mIndex, mPendingStats.mEvents.size() + 2, res, offset);
 
+            size_t eventCount = 0;
+#    if ENABLE_TASK_TRACKING
+            eventCount = mPendingStats.mEvents.size();
+#    endif
+            list->EndQuery(mTimestampHeap->resource(), D3D12_QUERY_TYPE_TIMESTAMP, mPendingStats.mIndex + 1 + eventCount);
+
+            void *address = DirectX12RenderContext::getSingleton().mReadbackAllocator.allocate((eventCount + 2) * sizeof(uint64_t)).mAddress;
+            auto [res, offset] = DirectX12RenderContext::getSingleton().mReadbackMemoryHeap.resolve(address);
+            list->ResolveQueryData(mTimestampHeap->resource(), D3D12_QUERY_TYPE_TIMESTAMP, mPendingStats.mIndex, eventCount + 2, res, offset);
+
+#    if ENABLE_TASK_TRACKING
             discardResources.emplace_back(Any::inplace<ProfileHelper>, static_cast<uint64_t *>(address), this, std::move(mPendingStats.mEvents));
+#    endif
         }
 #endif
 
@@ -249,7 +258,7 @@ namespace Render {
         : mAllocator(allocator)
         , mList(list)
         , mTrackingId(trackingId)
-    {        
+    {
         mAllocator->mPendingStats.mEvents.emplace_back(mTrackingId, Debug::Tasks::TaskTracker::Event::ENTER);
         mList->EndQuery(mAllocator->mTimestampHeap->resource(), D3D12_QUERY_TYPE_TIMESTAMP, mAllocator->mPendingStats.mIndex + mAllocator->mPendingStats.mEvents.size());
     }
