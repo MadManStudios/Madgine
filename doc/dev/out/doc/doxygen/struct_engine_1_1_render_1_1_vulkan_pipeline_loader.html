@@ -161,13 +161,13 @@
 <li class="toctree-l2"><a class="reference internal" href="../../../plugins/renderer/directx12/docs/directx12.html">DirectX12</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../plugins/behavior/handler/docs/handler.html">Handler</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../plugins/resources/imageloader/docs/imageloader.html">ImageLoader</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../../plugins/resources/meshloader/docs/meshloader.html">MeshLoader</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../plugins/behavior/nodegraph/docs/nodegraph.html">NodeGraph</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../plugins/audio/oboe/docs/oboeapi.html">Oboe</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../plugins/renderer/opengl/docs/opengl.html">OpenGL</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../plugins/audio/portaudio/docs/portaudioapi.html">PortAudio</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../plugins/behavior/python3/docs/python3.html">Python3</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../plugins/renderer/api/docs/render.html">Render</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../plugins/resources/renderloaders/docs/renderloaders.html">RenderLoaders</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../plugins/resources/api/docs/resources.html">Resources</a><ul>
 <li class="toctree-l3"><a class="reference internal" href="../../../plugins/resources/api/docs/resources.html#resource-types">Resource-Types</a><ul>
 <li class="toctree-l4"><a class="reference internal" href="../../../plugins/resources/api/docs/resources.html#resourceloader">ResourceLoader</a></li>
@@ -311,12 +311,12 @@ Inheritance diagram for Engine::Render::VulkanPipelineLoader:</div>
 Public Member Functions</h2></td></tr>
 <tr class="memitem:ab1c3d2118acd68a911ddf49ba2fcf6dc"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="struct_engine_1_1_render_1_1_vulkan_pipeline_loader.html#ab1c3d2118acd68a911ddf49ba2fcf6dc">VulkanPipelineLoader</a> ()</td></tr>
 <tr class="separator:ab1c3d2118acd68a911ddf49ba2fcf6dc"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:ae5d86ab531ce728f552af6e5eeecda31"><td class="memItemLeft" align="right" valign="top"><a class="el" href="struct_engine_1_1_threading_1_1_task.html">Threading::Task</a>&lt; bool &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="struct_engine_1_1_render_1_1_vulkan_pipeline_loader.html#ae5d86ab531ce728f552af6e5eeecda31">create</a> (Instance &amp;instance, <a class="el" href="struct_engine_1_1_render_1_1_pipeline_configuration.html">PipelineConfiguration</a> config) override</td></tr>
-<tr class="separator:ae5d86ab531ce728f552af6e5eeecda31"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ab89602728f92733ac8a26543c16bf98f"><td class="memItemLeft" align="right" valign="top">Instance&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="struct_engine_1_1_render_1_1_vulkan_pipeline_loader.html#ab89602728f92733ac8a26543c16bf98f">createInstance</a> (<a class="el" href="struct_engine_1_1_render_1_1_instance_configuration.html">InstanceConfiguration</a> config) override</td></tr>
+<tr class="separator:ab89602728f92733ac8a26543c16bf98f"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:af1e299484609f7a67cde8ecaf339afff"><td class="memItemLeft" align="right" valign="top">std::string_view&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="struct_engine_1_1_render_1_1_vulkan_pipeline_loader.html#af1e299484609f7a67cde8ecaf339afff">extensionForTarget</a> (std::string_view target, <a class="el" href="namespace_engine_1_1_render.html#aca15bb3bf29d2afc8394dca2a093a6d4">ShaderType</a> type) override</td></tr>
 <tr class="separator:af1e299484609f7a67cde8ecaf339afff"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a169e846a889cab3f4e06b8def72f493e"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="struct_engine_1_1_render_1_1_vulkan_pipeline_loader.html#a169e846a889cab3f4e06b8def72f493e">loadImpl</a> (<a class="el" href="struct_engine_1_1_render_1_1_vulkan_pipeline.html">VulkanPipeline</a> &amp;program, const ResourceDataInfo &amp;info)</td></tr>
-<tr class="separator:a169e846a889cab3f4e06b8def72f493e"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a707fbfeb496bfb6576bf5a668e939e84"><td class="memItemLeft" align="right" valign="top"><a class="el" href="struct_engine_1_1_threading_1_1_task.html">Threading::Task</a>&lt; bool &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="struct_engine_1_1_render_1_1_vulkan_pipeline_loader.html#a707fbfeb496bfb6576bf5a668e939e84">loadImpl</a> (<a class="el" href="struct_engine_1_1_render_1_1_vulkan_pipeline.html">VulkanPipeline</a> &amp;program, const ResourceDataInfo &amp;info)</td></tr>
+<tr class="separator:a707fbfeb496bfb6576bf5a668e939e84"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:abb014e0eb07124492e2d1c2cccfee778"><td class="memItemLeft" align="right" valign="top">virtual <a class="el" href="struct_engine_1_1_threading_1_1_task_queue.html">Threading::TaskQueue</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="struct_engine_1_1_render_1_1_vulkan_pipeline_loader.html#abb014e0eb07124492e2d1c2cccfee778">loadingTaskQueue</a> () const override</td></tr>
 <tr class="separator:abb014e0eb07124492e2d1c2cccfee778"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a553f5445954c84ae185493936169824f"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classvoid.html">void</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="struct_engine_1_1_render_1_1_vulkan_pipeline_loader.html#a553f5445954c84ae185493936169824f">unloadImpl</a> (<a class="el" href="struct_engine_1_1_render_1_1_vulkan_pipeline.html">VulkanPipeline</a> &amp;program)</td></tr>
@@ -328,6 +328,8 @@ Public Member Functions</h2></td></tr>
 <tr class="separator:a0688a279f37c4026108706860a116653 inherit pub_methods_struct_engine_1_1_resources_1_1_virtual_resource_loader_impl"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a75b0f3361ae3e2880a38ca6a9ac500aa inherit pub_methods_struct_engine_1_1_resources_1_1_virtual_resource_loader_impl"><td class="memItemLeft" align="right" valign="top">Base::ResourceDataInfo *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="struct_engine_1_1_resources_1_1_virtual_resource_loader_impl.html#a75b0f3361ae3e2880a38ca6a9ac500aa">getInfoVImpl</a> (const typename Base::OriginalHandle &amp;handle) override</td></tr>
 <tr class="separator:a75b0f3361ae3e2880a38ca6a9ac500aa inherit pub_methods_struct_engine_1_1_resources_1_1_virtual_resource_loader_impl"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a34e48e78b0edfe4015cf63d617ec37e9 inherit pub_methods_struct_engine_1_1_resources_1_1_virtual_resource_loader_impl"><td class="memItemLeft" align="right" valign="top">Base::Resource *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="struct_engine_1_1_resources_1_1_virtual_resource_loader_impl.html#a34e48e78b0edfe4015cf63d617ec37e9">getOrCreateManualVImpl</a> (std::string_view name, const <a class="el" href="struct_engine_1_1_platform_1_1_filesystem_1_1_path.html">Platform::Filesystem::Path</a> &amp;path={}, typename Base::Ctor ctor={}) override</td></tr>
+<tr class="separator:a34e48e78b0edfe4015cf63d617ec37e9 inherit pub_methods_struct_engine_1_1_resources_1_1_virtual_resource_loader_impl"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a7d639d0b68094bc150ec38b110e3aca4 inherit pub_methods_struct_engine_1_1_resources_1_1_virtual_resource_loader_impl"><td class="memItemLeft" align="right" valign="top">Base::Resource *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="struct_engine_1_1_resources_1_1_virtual_resource_loader_impl.html#a7d639d0b68094bc150ec38b110e3aca4">getVImpl</a> (std::string_view name) override</td></tr>
 <tr class="separator:a7d639d0b68094bc150ec38b110e3aca4 inherit pub_methods_struct_engine_1_1_resources_1_1_virtual_resource_loader_impl"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:add886cd964650e13f51ccecb447fcf6d inherit pub_methods_struct_engine_1_1_resources_1_1_virtual_resource_loader_impl"><td class="memItemLeft" align="right" valign="top">Base::OriginalHandle&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="struct_engine_1_1_resources_1_1_virtual_resource_loader_impl.html#add886cd964650e13f51ccecb447fcf6d">loadManualVImpl</a> (std::string_view name, const <a class="el" href="struct_engine_1_1_platform_1_1_filesystem_1_1_path.html">Platform::Filesystem::Path</a> &amp;path={}, typename Base::Ctor ctor={}) override</td></tr>
@@ -382,14 +384,14 @@ Additional Inherited Members</h2></td></tr>
 </div>
 </div>
 <h2 class="groupheader">Member Function Documentation</h2>
-<a id="a169e846a889cab3f4e06b8def72f493e" name="a169e846a889cab3f4e06b8def72f493e"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a169e846a889cab3f4e06b8def72f493e">&#9670;&#160;</a></span>loadImpl()</h2>
+<a id="a707fbfeb496bfb6576bf5a668e939e84" name="a707fbfeb496bfb6576bf5a668e939e84"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a707fbfeb496bfb6576bf5a668e939e84">&#9670;&#160;</a></span>loadImpl()</h2>
 
 <div class="memitem">
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">bool Engine::Render::VulkanPipelineLoader::loadImpl </td>
+          <td class="memname"><a class="el" href="struct_engine_1_1_threading_1_1_task.html">Threading::Task</a>&lt; bool &gt; Engine::Render::VulkanPipelineLoader::loadImpl </td>
           <td>(</td>
           <td class="paramtype"><a class="el" href="struct_engine_1_1_render_1_1_vulkan_pipeline.html">VulkanPipeline</a> &amp;&#160;</td>
           <td class="paramname"><em>program</em>, </td>
@@ -428,8 +430,8 @@ Additional Inherited Members</h2></td></tr>
 
 </div>
 </div>
-<a id="ae5d86ab531ce728f552af6e5eeecda31" name="ae5d86ab531ce728f552af6e5eeecda31"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ae5d86ab531ce728f552af6e5eeecda31">&#9670;&#160;</a></span>create()</h2>
+<a id="ab89602728f92733ac8a26543c16bf98f" name="ab89602728f92733ac8a26543c16bf98f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab89602728f92733ac8a26543c16bf98f">&#9670;&#160;</a></span>createInstance()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -438,21 +440,11 @@ Additional Inherited Members</h2></td></tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname"><a class="el" href="struct_engine_1_1_threading_1_1_task.html">Threading::Task</a>&lt; bool &gt; Engine::Render::VulkanPipelineLoader::create </td>
+          <td class="memname"><a class="el" href="struct_engine_1_1_render_1_1_pipeline_loader.html#a66f991d70d98b6d083ff3d3b74df8cab">PipelineLoader::Instance</a> Engine::Render::VulkanPipelineLoader::createInstance </td>
           <td>(</td>
-          <td class="paramtype">Instance &amp;&#160;</td>
-          <td class="paramname"><em>instance</em>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
+          <td class="paramtype"><a class="el" href="struct_engine_1_1_render_1_1_instance_configuration.html">InstanceConfiguration</a>&#160;</td>
+          <td class="paramname"><em>config</em></td><td>)</td>
           <td></td>
-          <td class="paramtype"><a class="el" href="struct_engine_1_1_render_1_1_pipeline_configuration.html">PipelineConfiguration</a>&#160;</td>
-          <td class="paramname"><em>config</em>&#160;</td>
-        </tr>
-        <tr>
-          <td></td>
-          <td>)</td>
-          <td></td><td></td>
         </tr>
       </table>
   </td>
@@ -532,7 +524,7 @@ Additional Inherited Members</h2></td></tr>
 </div><!-- contents -->
 <!-- start footer part -->
 <hr class="footer"/><address class="footer"><small>
-Generated on Fri Dec 11 2026 14:30:44 for Madgine - Doxygen Documentation by&#160;<a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.5
+Generated on Tue Dec 15 2026 10:38:06 for Madgine - Doxygen Documentation by&#160;<a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.5
 </small></address>
 </body>
 </html>

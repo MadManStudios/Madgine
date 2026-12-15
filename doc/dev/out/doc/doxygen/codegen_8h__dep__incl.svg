@@ -46,7 +46,7 @@ if (edges && edges.length) {
         </defs>
 
 <script type="text/javascript">
-var viewWidth = 1314;
+var viewWidth = 502;
 var viewHeight = 170;
 var sectionId = 'dynsection-1';
 </script>
@@ -116,17 +116,17 @@ var sectionId = 'dynsection-1';
 <g id="node7" class="node">
 <title>Node7</title>
 <g id="a_node7"><a xlink:href="codegen__shader_8h.html" target="_top" xlink:title=" ">
-<polygon fill="white" stroke="#666666" points="844,-96 734,-96 734,-66 844,-66 844,-96"/>
-<text text-anchor="start" x="742" y="-84" font-family="Helvetica,sans-Serif" font-size="10.00">src/Madgine/codegen</text>
-<text text-anchor="middle" x="789" y="-73" font-family="Helvetica,sans-Serif" font-size="10.00">/codegen_shader.h</text>
+<polygon fill="white" stroke="#666666" points="494,-96 384,-96 384,-66 494,-66 494,-96"/>
+<text text-anchor="start" x="392" y="-84" font-family="Helvetica,sans-Serif" font-size="10.00">src/Madgine/codegen</text>
+<text text-anchor="middle" x="439" y="-73" font-family="Helvetica,sans-Serif" font-size="10.00">/codegen_shader.h</text>
 </a>
 </g>
 </g>
 <!-- Node1&#45;&gt;Node7 -->
 <g id="edge6" class="edge">
 <title>Node1&#45;&gt;Node7</title>
-<path fill="none" stroke="#63b8ff" d="M313.86,-138.11C422.01,-125.33 633.33,-100.38 733.62,-88.54"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="313.48,-134.63 303.96,-139.27 314.3,-141.58 313.48,-134.63"/>
+<path fill="none" stroke="#63b8ff" d="M300.8,-128.07C330.78,-118.07 367.62,-105.79 395.72,-96.43"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="299.9,-124.68 291.52,-131.16 302.12,-131.32 299.9,-124.68"/>
 </g>
 <!-- Node4 -->
 <g id="node4" class="node">
@@ -163,82 +163,18 @@ var sectionId = 'dynsection-1';
 <!-- Node8 -->
 <g id="node8" class="node">
 <title>Node8</title>
-<g id="a_node8"><a xlink:href="pipelineloader_8cpp.html" target="_top" xlink:title=" ">
-<polygon fill="white" stroke="#666666" points="567.5,-30 384.5,-30 384.5,0 567.5,0 567.5,-30"/>
-<text text-anchor="start" x="392.5" y="-18" font-family="Helvetica,sans-Serif" font-size="10.00">plugins/renderer/api</text>
-<text text-anchor="middle" x="476" y="-7" font-family="Helvetica,sans-Serif" font-size="10.00">/src/Madgine/render/pipelineloader.cpp</text>
+<g id="a_node8"><a xlink:href="codegen__shader_8cpp.html" target="_top" xlink:title=" ">
+<polygon fill="white" stroke="#666666" points="494,-30 384,-30 384,0 494,0 494,-30"/>
+<text text-anchor="start" x="392" y="-18" font-family="Helvetica,sans-Serif" font-size="10.00">src/Madgine/codegen</text>
+<text text-anchor="middle" x="439" y="-7" font-family="Helvetica,sans-Serif" font-size="10.00">/codegen_shader.cpp</text>
 </a>
 </g>
 </g>
 <!-- Node7&#45;&gt;Node8 -->
 <g id="edge7" class="edge">
 <title>Node7&#45;&gt;Node8</title>
-<path fill="none" stroke="#63b8ff" d="M722.74,-66.45C671.13,-55.9 599.65,-41.28 546.9,-30.5"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="721.78,-69.83 732.28,-68.4 723.18,-62.97 721.78,-69.83"/>
-</g>
-<!-- Node9 -->
-<g id="node9" class="node">
-<title>Node9</title>
-<g id="a_node9"><a xlink:href="directx12pipelineloader_8cpp.html" target="_top" xlink:title=" ">
-<polygon fill="white" stroke="#666666" points="784,-30 586,-30 586,0 784,0 784,-30"/>
-<text text-anchor="start" x="594" y="-18" font-family="Helvetica,sans-Serif" font-size="10.00">plugins/renderer/directx12</text>
-<text text-anchor="middle" x="685" y="-7" font-family="Helvetica,sans-Serif" font-size="10.00">/src/DirectX12/directx12pipelineloader.cpp</text>
-</a>
-</g>
-</g>
-<!-- Node7&#45;&gt;Node9 -->
-<g id="edge8" class="edge">
-<title>Node7&#45;&gt;Node9</title>
-<path fill="none" stroke="#63b8ff" d="M755.91,-59.64C740.4,-50.09 722.3,-38.95 708.26,-30.31"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="754.02,-62.58 764.37,-64.84 757.69,-56.62 754.02,-62.58"/>
-</g>
-<!-- Node10 -->
-<g id="node10" class="node">
-<title>Node10</title>
-<g id="a_node10"><a xlink:href="openglpipelineloader_8cpp.html" target="_top" xlink:title=" ">
-<polygon fill="white" stroke="#666666" points="984,-30 802,-30 802,0 984,0 984,-30"/>
-<text text-anchor="start" x="810" y="-18" font-family="Helvetica,sans-Serif" font-size="10.00">plugins/renderer/opengl</text>
-<text text-anchor="middle" x="893" y="-7" font-family="Helvetica,sans-Serif" font-size="10.00">/src/OpenGL/openglpipelineloader.cpp</text>
-</a>
-</g>
-</g>
-<!-- Node7&#45;&gt;Node10 -->
-<g id="edge9" class="edge">
-<title>Node7&#45;&gt;Node10</title>
-<path fill="none" stroke="#63b8ff" d="M822.09,-59.64C837.6,-50.09 855.7,-38.95 869.74,-30.31"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="820.31,-56.62 813.63,-64.84 823.98,-62.58 820.31,-56.62"/>
-</g>
-<!-- Node11 -->
-<g id="node11" class="node">
-<title>Node11</title>
-<g id="a_node11"><a xlink:href="vulkanpipelineloader_8cpp.html" target="_top" xlink:title=" ">
-<polygon fill="white" stroke="#666666" points="1177.5,-30 1002.5,-30 1002.5,0 1177.5,0 1177.5,-30"/>
-<text text-anchor="start" x="1010.5" y="-18" font-family="Helvetica,sans-Serif" font-size="10.00">plugins/renderer/vulkan</text>
-<text text-anchor="middle" x="1090" y="-7" font-family="Helvetica,sans-Serif" font-size="10.00">/src/Vulkan/vulkanpipelineloader.cpp</text>
-</a>
-</g>
-</g>
-<!-- Node7&#45;&gt;Node11 -->
-<g id="edge10" class="edge">
-<title>Node7&#45;&gt;Node11</title>
-<path fill="none" stroke="#63b8ff" d="M855.42,-65.88C904.86,-55.37 972.13,-41.06 1021.95,-30.47"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="854.74,-62.44 845.69,-67.95 856.2,-69.29 854.74,-62.44"/>
-</g>
-<!-- Node12 -->
-<g id="node12" class="node">
-<title>Node12</title>
-<g id="a_node12"><a xlink:href="codegen__shader_8cpp.html" target="_top" xlink:title=" ">
-<polygon fill="white" stroke="#666666" points="1306,-30 1196,-30 1196,0 1306,0 1306,-30"/>
-<text text-anchor="start" x="1204" y="-18" font-family="Helvetica,sans-Serif" font-size="10.00">src/Madgine/codegen</text>
-<text text-anchor="middle" x="1251" y="-7" font-family="Helvetica,sans-Serif" font-size="10.00">/codegen_shader.cpp</text>
-</a>
-</g>
-</g>
-<!-- Node7&#45;&gt;Node12 -->
-<g id="edge11" class="edge">
-<title>Node7&#45;&gt;Node12</title>
-<path fill="none" stroke="#63b8ff" d="M855.55,-73.5C934.81,-65.33 1071.05,-49.92 1187,-30 1189.8,-29.52 1192.67,-29 1195.56,-28.45"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="855.38,-70 845.78,-74.5 856.09,-76.96 855.38,-70"/>
+<path fill="none" stroke="#63b8ff" d="M439,-54.39C439,-46.13 439,-37.28 439,-30.16"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="435.5,-54.28 439,-64.28 442.5,-54.28 435.5,-54.28"/>
 </g>
 </g>
 </svg>

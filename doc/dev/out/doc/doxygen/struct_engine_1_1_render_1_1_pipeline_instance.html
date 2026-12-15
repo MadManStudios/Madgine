@@ -161,13 +161,13 @@
 <li class="toctree-l2"><a class="reference internal" href="../../../plugins/renderer/directx12/docs/directx12.html">DirectX12</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../plugins/behavior/handler/docs/handler.html">Handler</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../plugins/resources/imageloader/docs/imageloader.html">ImageLoader</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../../plugins/resources/meshloader/docs/meshloader.html">MeshLoader</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../plugins/behavior/nodegraph/docs/nodegraph.html">NodeGraph</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../plugins/audio/oboe/docs/oboeapi.html">Oboe</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../plugins/renderer/opengl/docs/opengl.html">OpenGL</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../plugins/audio/portaudio/docs/portaudioapi.html">PortAudio</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../plugins/behavior/python3/docs/python3.html">Python3</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../plugins/renderer/api/docs/render.html">Render</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../plugins/resources/renderloaders/docs/renderloaders.html">RenderLoaders</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../plugins/resources/api/docs/resources.html">Resources</a><ul>
 <li class="toctree-l3"><a class="reference internal" href="../../../plugins/resources/api/docs/resources.html#resource-types">Resource-Types</a><ul>
 <li class="toctree-l4"><a class="reference internal" href="../../../plugins/resources/api/docs/resources.html#resourceloader">ResourceLoader</a></li>
@@ -309,16 +309,14 @@ Inheritance diagram for Engine::Render::PipelineInstance:</div>
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public Member Functions</h2></td></tr>
-<tr class="memitem:aa0515ce5588c00978877c2cac3ec3996"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="struct_engine_1_1_render_1_1_pipeline_instance.html#aa0515ce5588c00978877c2cac3ec3996">PipelineInstance</a> (const <a class="el" href="struct_engine_1_1_render_1_1_pipeline_configuration.html">PipelineConfiguration</a> &amp;config)</td></tr>
-<tr class="separator:aa0515ce5588c00978877c2cac3ec3996"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a44aea5a3b63a1047fa06c7e24e0b039c"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="struct_engine_1_1_render_1_1_pipeline_instance.html#a44aea5a3b63a1047fa06c7e24e0b039c">PipelineInstance</a> (const <a class="el" href="struct_engine_1_1_render_1_1_instance_configuration.html">InstanceConfiguration</a> &amp;config)</td></tr>
+<tr class="separator:a44aea5a3b63a1047fa06c7e24e0b039c"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a8f499a4113e3e946abf8590ff377d049"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="struct_engine_1_1_render_1_1_pipeline_instance.html#a8f499a4113e3e946abf8590ff377d049">PipelineInstance</a> (const <a class="el" href="struct_engine_1_1_render_1_1_pipeline_instance.html">PipelineInstance</a> &amp;)=delete</td></tr>
 <tr class="separator:a8f499a4113e3e946abf8590ff377d049"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:abcab5d84a2a893aa841727b116080002"><td class="memItemLeft" align="right" valign="top">virtual&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="struct_engine_1_1_render_1_1_pipeline_instance.html#abcab5d84a2a893aa841727b116080002">~PipelineInstance</a> ()=default</td></tr>
 <tr class="separator:abcab5d84a2a893aa841727b116080002"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:af53e81b55a50ead5b9e157a0e2a3f68c"><td class="memItemLeft" align="right" valign="top">virtual <a class="el" href="classvoid.html">void</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="struct_engine_1_1_render_1_1_pipeline_instance.html#af53e81b55a50ead5b9e157a0e2a3f68c">bindMesh</a> (<a class="el" href="struct_engine_1_1_render_1_1_render_target.html">RenderTarget</a> *target, const <a class="el" href="struct_engine_1_1_render_1_1_g_p_u_mesh_data.html">GPUMeshData</a> &amp;mesh) const =0</td></tr>
 <tr class="separator:af53e81b55a50ead5b9e157a0e2a3f68c"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a4040de642c5e24338c74c7c8928f4094"><td class="memItemLeft" align="right" valign="top">virtual <a class="el" href="classvoid.html">void</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="struct_engine_1_1_render_1_1_pipeline_instance.html#a4040de642c5e24338c74c7c8928f4094">bindResources</a> (<a class="el" href="struct_engine_1_1_render_1_1_render_target.html">RenderTarget</a> *target, size_t space, <a class="el" href="struct_engine_1_1_render_1_1_resource_block.html">ResourceBlock</a> block) const =0</td></tr>
-<tr class="separator:a4040de642c5e24338c74c7c8928f4094"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a00a5cd1828a11d178c52a2a69bda657b"><td class="memItemLeft" align="right" valign="top">virtual <a class="el" href="struct_engine_1_1_memory_1_1_typed_byte_buffer.html">Memory::TypedByteBuffer</a>&lt; uint32_t &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="struct_engine_1_1_render_1_1_pipeline_instance.html#a00a5cd1828a11d178c52a2a69bda657b">mapIndices</a> (<a class="el" href="struct_engine_1_1_render_1_1_render_target.html">RenderTarget</a> *target, size_t count) const =0</td></tr>
 <tr class="separator:a00a5cd1828a11d178c52a2a69bda657b"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:acb025ef5e249cadd36056480b56ead9f"><td class="memTemplParams" colspan="2">template&lt;typename T &gt; </td></tr>
@@ -326,12 +324,12 @@ Public Member Functions</h2></td></tr>
 <tr class="separator:acb025ef5e249cadd36056480b56ead9f"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ab9ef9c4570ffaeef0c5edaf0e4fdf027"><td class="memItemLeft" align="right" valign="top">virtual <a class="el" href="namespace_engine_1_1_memory.html#aa4fadc0dae2c692ec3843d66a7e28217">Memory::WritableByteBuffer</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="struct_engine_1_1_render_1_1_pipeline_instance.html#ab9ef9c4570ffaeef0c5edaf0e4fdf027">mapParameters</a> (size_t index)=0</td></tr>
 <tr class="separator:ab9ef9c4570ffaeef0c5edaf0e4fdf027"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a9f43e3e85b6b35bc457ab3ca61d5dd5e"><td class="memTemplParams" colspan="2">template&lt;typename T &gt; <br />
+<tr class="memitem:aca0af693a42e0fae2d0a86f6bde3d067"><td class="memTemplParams" colspan="2">template&lt;typename T &gt; <br />
 requires std::is_unbounded_array_v&lt;T&gt;</td></tr>
-<tr class="memitem:a9f43e3e85b6b35bc457ab3ca61d5dd5e"><td class="memTemplItemLeft" align="right" valign="top"><a class="el" href="struct_engine_1_1_memory_1_1_typed_byte_buffer.html">Memory::TypedByteBuffer</a>&lt; T &gt;&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="struct_engine_1_1_render_1_1_pipeline_instance.html#a9f43e3e85b6b35bc457ab3ca61d5dd5e">mapTempBuffer</a> (size_t space, size_t count)</td></tr>
-<tr class="separator:a9f43e3e85b6b35bc457ab3ca61d5dd5e"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:af358ba16f05a27c199e2b983828a3e32"><td class="memItemLeft" align="right" valign="top">virtual <a class="el" href="namespace_engine_1_1_memory.html#aa4fadc0dae2c692ec3843d66a7e28217">Memory::WritableByteBuffer</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="struct_engine_1_1_render_1_1_pipeline_instance.html#af358ba16f05a27c199e2b983828a3e32">mapTempBuffer</a> (size_t space, size_t elementSize, size_t count) const =0</td></tr>
-<tr class="separator:af358ba16f05a27c199e2b983828a3e32"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aca0af693a42e0fae2d0a86f6bde3d067"><td class="memTemplItemLeft" align="right" valign="top"><a class="el" href="struct_engine_1_1_memory_1_1_typed_byte_buffer.html">Memory::TypedByteBuffer</a>&lt; T &gt;&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="struct_engine_1_1_render_1_1_pipeline_instance.html#aca0af693a42e0fae2d0a86f6bde3d067">mapTempBuffer</a> (size_t count)</td></tr>
+<tr class="separator:aca0af693a42e0fae2d0a86f6bde3d067"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a9f085368a5e1e04e5df3e752eda352ed"><td class="memItemLeft" align="right" valign="top">virtual <a class="el" href="namespace_engine_1_1_memory.html#aa4fadc0dae2c692ec3843d66a7e28217">Memory::WritableByteBuffer</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="struct_engine_1_1_render_1_1_pipeline_instance.html#a9f085368a5e1e04e5df3e752eda352ed">mapTempBuffer</a> (size_t elementSize, size_t count) const =0</td></tr>
+<tr class="separator:a9f085368a5e1e04e5df3e752eda352ed"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:adf40bf733b76a584bb9b42f8eaf2dccd"><td class="memTemplParams" colspan="2">template&lt;typename T &gt; <br />
 requires std::is_unbounded_array_v&lt;T&gt;</td></tr>
 <tr class="memitem:adf40bf733b76a584bb9b42f8eaf2dccd"><td class="memTemplItemLeft" align="right" valign="top"><a class="el" href="struct_engine_1_1_memory_1_1_typed_byte_buffer.html">Memory::TypedByteBuffer</a>&lt; T &gt;&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="struct_engine_1_1_render_1_1_pipeline_instance.html#adf40bf733b76a584bb9b42f8eaf2dccd">mapVertices</a> (<a class="el" href="struct_engine_1_1_render_1_1_render_target.html">RenderTarget</a> *target, size_t count)</td></tr>
@@ -340,23 +338,20 @@ requires std::is_unbounded_array_v&lt;T&gt;</td></tr>
 <tr class="separator:ad21058619e3c7706ce4dabd64d580ae1"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ae98742817831f3253f4ff3330164bedb"><td class="memItemLeft" align="right" valign="top"><a class="el" href="struct_engine_1_1_render_1_1_pipeline_instance.html">PipelineInstance</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="struct_engine_1_1_render_1_1_pipeline_instance.html#ae98742817831f3253f4ff3330164bedb">operator=</a> (const <a class="el" href="struct_engine_1_1_render_1_1_pipeline_instance.html">PipelineInstance</a> &amp;)=delete</td></tr>
 <tr class="separator:ae98742817831f3253f4ff3330164bedb"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:accb9d959382d4edd3057d75ba876a61b"><td class="memItemLeft" align="right" valign="top">virtual <a class="el" href="classvoid.html">void</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="struct_engine_1_1_render_1_1_pipeline_instance.html#accb9d959382d4edd3057d75ba876a61b">render</a> (<a class="el" href="struct_engine_1_1_render_1_1_render_target.html">RenderTarget</a> *target) const =0</td></tr>
-<tr class="separator:accb9d959382d4edd3057d75ba876a61b"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:aa96e882c469d6588ab6840fc85f82265"><td class="memItemLeft" align="right" valign="top">virtual <a class="el" href="classvoid.html">void</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="struct_engine_1_1_render_1_1_pipeline_instance.html#aa96e882c469d6588ab6840fc85f82265">renderInstanced</a> (<a class="el" href="struct_engine_1_1_render_1_1_render_target.html">RenderTarget</a> *target, size_t count) const =0</td></tr>
-<tr class="separator:aa96e882c469d6588ab6840fc85f82265"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a6e3c1bd0aec46703751751263096ad87"><td class="memTemplParams" colspan="2">template&lt;typename T &gt; </td></tr>
-<tr class="memitem:a6e3c1bd0aec46703751751263096ad87"><td class="memTemplItemLeft" align="right" valign="top"><a class="el" href="classvoid.html">void</a>&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="struct_engine_1_1_render_1_1_pipeline_instance.html#a6e3c1bd0aec46703751751263096ad87">renderInstanced</a> (<a class="el" href="struct_engine_1_1_render_1_1_render_target.html">RenderTarget</a> *target, T &amp;&amp;instanceData) const</td></tr>
-<tr class="separator:a6e3c1bd0aec46703751751263096ad87"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:ac153ac0cb8f0dc87370f55689b5efe0b"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classvoid.html">void</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="struct_engine_1_1_render_1_1_pipeline_instance.html#ac153ac0cb8f0dc87370f55689b5efe0b">renderQuad</a> (<a class="el" href="struct_engine_1_1_render_1_1_render_target.html">RenderTarget</a> *target) const</td></tr>
-<tr class="separator:ac153ac0cb8f0dc87370f55689b5efe0b"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:ac37037ffdc285b791432ee4456546107"><td class="memItemLeft" align="right" valign="top">virtual <a class="el" href="classvoid.html">void</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="struct_engine_1_1_render_1_1_pipeline_instance.html#ac37037ffdc285b791432ee4456546107">renderRange</a> (<a class="el" href="struct_engine_1_1_render_1_1_render_target.html">RenderTarget</a> *target, size_t elementCount, size_t vertexOffset, <a class="el" href="struct_engine_1_1_index_type.html">IndexType</a>&lt; size_t &gt; indexOffset={}) const =0</td></tr>
-<tr class="separator:ac37037ffdc285b791432ee4456546107"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a57e97c5162c39332a31df00a5740f446"><td class="memItemLeft" align="right" valign="top">virtual <a class="el" href="classvoid.html">void</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="struct_engine_1_1_render_1_1_pipeline_instance.html#a57e97c5162c39332a31df00a5740f446">render</a> (<a class="el" href="struct_engine_1_1_render_1_1_render_target.html">RenderTarget</a> *target, const <a class="el" href="struct_engine_1_1_render_1_1_pipeline.html">Pipeline</a> &amp;pipeline, std::initializer_list&lt; <a class="el" href="struct_engine_1_1_render_1_1_resource_block.html">ResourceBlock</a> &gt; resources) const =0</td></tr>
+<tr class="separator:a57e97c5162c39332a31df00a5740f446"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a98947a599779baf5d931b1a68abbc918"><td class="memItemLeft" align="right" valign="top">virtual <a class="el" href="classvoid.html">void</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="struct_engine_1_1_render_1_1_pipeline_instance.html#a98947a599779baf5d931b1a68abbc918">renderInstanced</a> (<a class="el" href="struct_engine_1_1_render_1_1_render_target.html">RenderTarget</a> *target, size_t count, const <a class="el" href="struct_engine_1_1_render_1_1_pipeline.html">Pipeline</a> &amp;pipeline, std::initializer_list&lt; <a class="el" href="struct_engine_1_1_render_1_1_resource_block.html">ResourceBlock</a> &gt; resources) const =0</td></tr>
+<tr class="separator:a98947a599779baf5d931b1a68abbc918"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a95b7bea3f0fc31f06595af63267deccc"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classvoid.html">void</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="struct_engine_1_1_render_1_1_pipeline_instance.html#a95b7bea3f0fc31f06595af63267deccc">renderQuad</a> (<a class="el" href="struct_engine_1_1_render_1_1_render_target.html">RenderTarget</a> *target, const <a class="el" href="struct_engine_1_1_render_1_1_pipeline.html">Pipeline</a> &amp;pipeline, std::initializer_list&lt; <a class="el" href="struct_engine_1_1_render_1_1_resource_block.html">ResourceBlock</a> &gt; resources) const</td></tr>
+<tr class="separator:a95b7bea3f0fc31f06595af63267deccc"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a1c586eefe603a62f18314f28dcf8f76f"><td class="memItemLeft" align="right" valign="top">virtual <a class="el" href="classvoid.html">void</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="struct_engine_1_1_render_1_1_pipeline_instance.html#a1c586eefe603a62f18314f28dcf8f76f">renderRange</a> (<a class="el" href="struct_engine_1_1_render_1_1_render_target.html">RenderTarget</a> *target, size_t elementCount, const <a class="el" href="struct_engine_1_1_render_1_1_pipeline.html">Pipeline</a> &amp;pipeline, std::initializer_list&lt; <a class="el" href="struct_engine_1_1_render_1_1_resource_block.html">ResourceBlock</a> &gt; resources, size_t vertexOffset, <a class="el" href="struct_engine_1_1_index_type.html">IndexType</a>&lt; size_t &gt; indexOffset={}) const =0</td></tr>
+<tr class="separator:a1c586eefe603a62f18314f28dcf8f76f"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a3c7f0219f35e86df37f24c063f4ebac7"><td class="memItemLeft" align="right" valign="top">virtual <a class="el" href="classvoid.html">void</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="struct_engine_1_1_render_1_1_pipeline_instance.html#a3c7f0219f35e86df37f24c063f4ebac7">setGroupSize</a> (size_t groupSize) const =0</td></tr>
 <tr class="separator:a3c7f0219f35e86df37f24c063f4ebac7"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
 <h2 class="groupheader">Constructor &amp; Destructor Documentation</h2>
-<a id="aa0515ce5588c00978877c2cac3ec3996" name="aa0515ce5588c00978877c2cac3ec3996"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#aa0515ce5588c00978877c2cac3ec3996">&#9670;&#160;</a></span>PipelineInstance() <span class="overload">[1/2]</span></h2>
+<a id="a44aea5a3b63a1047fa06c7e24e0b039c" name="a44aea5a3b63a1047fa06c7e24e0b039c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a44aea5a3b63a1047fa06c7e24e0b039c">&#9670;&#160;</a></span>PipelineInstance() <span class="overload">[1/2]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -367,7 +362,7 @@ requires std::is_unbounded_array_v&lt;T&gt;</td></tr>
         <tr>
           <td class="memname">Engine::Render::PipelineInstance::PipelineInstance </td>
           <td>(</td>
-          <td class="paramtype">const <a class="el" href="struct_engine_1_1_render_1_1_pipeline_configuration.html">PipelineConfiguration</a> &amp;&#160;</td>
+          <td class="paramtype">const <a class="el" href="struct_engine_1_1_render_1_1_instance_configuration.html">InstanceConfiguration</a> &amp;&#160;</td>
           <td class="paramname"><em>config</em></td><td>)</td>
           <td></td>
         </tr>
@@ -515,8 +510,8 @@ template&lt;typename T &gt; </div>
 
 </div>
 </div>
-<a id="af358ba16f05a27c199e2b983828a3e32" name="af358ba16f05a27c199e2b983828a3e32"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#af358ba16f05a27c199e2b983828a3e32">&#9670;&#160;</a></span>mapTempBuffer() <span class="overload">[1/2]</span></h2>
+<a id="a9f085368a5e1e04e5df3e752eda352ed" name="a9f085368a5e1e04e5df3e752eda352ed"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9f085368a5e1e04e5df3e752eda352ed">&#9670;&#160;</a></span>mapTempBuffer() <span class="overload">[1/2]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -527,12 +522,6 @@ template&lt;typename T &gt; </div>
         <tr>
           <td class="memname">virtual <a class="el" href="namespace_engine_1_1_memory.html#aa4fadc0dae2c692ec3843d66a7e28217">Memory::WritableByteBuffer</a> Engine::Render::PipelineInstance::mapTempBuffer </td>
           <td>(</td>
-          <td class="paramtype">size_t&#160;</td>
-          <td class="paramname"><em>space</em>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
           <td class="paramtype">size_t&#160;</td>
           <td class="paramname"><em>elementSize</em>, </td>
         </tr>
@@ -555,12 +544,12 @@ template&lt;typename T &gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p>Implemented in <a class="el" href="struct_engine_1_1_render_1_1_direct_x12_pipeline_instance.html#a1ada99d37d1d8bfd008184a1b544d06e">Engine::Render::DirectX12PipelineInstance</a>, <a class="el" href="struct_engine_1_1_render_1_1_open_g_l_pipeline_instance.html#a55dbd38a8f2687b5ab3a06cfcb1c37b3">Engine::Render::OpenGLPipelineInstance</a>, and <a class="el" href="struct_engine_1_1_render_1_1_vulkan_pipeline_instance.html#adb32ad5038f0f341d55da6e0cc137820">Engine::Render::VulkanPipelineInstance</a>.</p>
+<p>Implemented in <a class="el" href="struct_engine_1_1_render_1_1_direct_x12_pipeline_instance.html#aa4487d6970556724d342c82a7e895c88">Engine::Render::DirectX12PipelineInstance</a>, <a class="el" href="struct_engine_1_1_render_1_1_open_g_l_pipeline_instance.html#ad577c8d11fd2d96d179f4e6f3504cf5d">Engine::Render::OpenGLPipelineInstance</a>, and <a class="el" href="struct_engine_1_1_render_1_1_vulkan_pipeline_instance.html#a8565ff4215a0b2cb510f8aacfe04d860">Engine::Render::VulkanPipelineInstance</a>.</p>
 
 </div>
 </div>
-<a id="a9f43e3e85b6b35bc457ab3ca61d5dd5e" name="a9f43e3e85b6b35bc457ab3ca61d5dd5e"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a9f43e3e85b6b35bc457ab3ca61d5dd5e">&#9670;&#160;</a></span>mapTempBuffer() <span class="overload">[2/2]</span></h2>
+<a id="aca0af693a42e0fae2d0a86f6bde3d067" name="aca0af693a42e0fae2d0a86f6bde3d067"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aca0af693a42e0fae2d0a86f6bde3d067">&#9670;&#160;</a></span>mapTempBuffer() <span class="overload">[2/2]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -575,18 +564,8 @@ requires std::is_unbounded_array_v&lt;T&gt;</div>
           <td class="memname"><a class="el" href="struct_engine_1_1_memory_1_1_typed_byte_buffer.html">Memory::TypedByteBuffer</a>&lt; T &gt; Engine::Render::PipelineInstance::mapTempBuffer </td>
           <td>(</td>
           <td class="paramtype">size_t&#160;</td>
-          <td class="paramname"><em>space</em>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
+          <td class="paramname"><em>count</em></td><td>)</td>
           <td></td>
-          <td class="paramtype">size_t&#160;</td>
-          <td class="paramname"><em>count</em>&#160;</td>
-        </tr>
-        <tr>
-          <td></td>
-          <td>)</td>
-          <td></td><td></td>
         </tr>
       </table>
   </td>
@@ -785,8 +764,8 @@ requires std::is_unbounded_array_v&lt;T&gt;</div>
 
 </div>
 </div>
-<a id="accb9d959382d4edd3057d75ba876a61b" name="accb9d959382d4edd3057d75ba876a61b"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#accb9d959382d4edd3057d75ba876a61b">&#9670;&#160;</a></span>render()</h2>
+<a id="a57e97c5162c39332a31df00a5740f446" name="a57e97c5162c39332a31df00a5740f446"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a57e97c5162c39332a31df00a5740f446">&#9670;&#160;</a></span>render()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -798,8 +777,24 @@ requires std::is_unbounded_array_v&lt;T&gt;</div>
           <td class="memname">virtual <a class="el" href="classvoid.html">void</a> Engine::Render::PipelineInstance::render </td>
           <td>(</td>
           <td class="paramtype"><a class="el" href="struct_engine_1_1_render_1_1_render_target.html">RenderTarget</a> *&#160;</td>
-          <td class="paramname"><em>target</em></td><td>)</td>
-          <td> const</td>
+          <td class="paramname"><em>target</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="struct_engine_1_1_render_1_1_pipeline.html">Pipeline</a> &amp;&#160;</td>
+          <td class="paramname"><em>pipeline</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::initializer_list&lt; <a class="el" href="struct_engine_1_1_render_1_1_resource_block.html">ResourceBlock</a> &gt;&#160;</td>
+          <td class="paramname"><em>resources</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td> const</td>
         </tr>
       </table>
   </td>
@@ -809,12 +804,12 @@ requires std::is_unbounded_array_v&lt;T&gt;</div>
 </table>
 </div><div class="memdoc">
 
-<p>Implemented in <a class="el" href="struct_engine_1_1_render_1_1_direct_x12_pipeline_instance.html#aec1580af412c636545738ba928ec6edf">Engine::Render::DirectX12PipelineInstance</a>, <a class="el" href="struct_engine_1_1_render_1_1_open_g_l_pipeline_instance.html#a1dac70ad2fda6144190bd4608da676ed">Engine::Render::OpenGLPipelineInstance</a>, and <a class="el" href="struct_engine_1_1_render_1_1_vulkan_pipeline_instance.html#a10f856a6045ca1cb7871308c03a9efd0">Engine::Render::VulkanPipelineInstance</a>.</p>
+<p>Implemented in <a class="el" href="struct_engine_1_1_render_1_1_direct_x12_pipeline_instance.html#a0d0a463edd667151228a2c744cf3bf59">Engine::Render::DirectX12PipelineInstance</a>, <a class="el" href="struct_engine_1_1_render_1_1_open_g_l_pipeline_instance.html#af7606b6ee63c82f4ca16f73d55a9c725">Engine::Render::OpenGLPipelineInstance</a>, and <a class="el" href="struct_engine_1_1_render_1_1_vulkan_pipeline_instance.html#a90cbbc93f20e633cf35f5e22ecbd6ea3">Engine::Render::VulkanPipelineInstance</a>.</p>
 
 </div>
 </div>
-<a id="ac37037ffdc285b791432ee4456546107" name="ac37037ffdc285b791432ee4456546107"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ac37037ffdc285b791432ee4456546107">&#9670;&#160;</a></span>renderRange()</h2>
+<a id="a1c586eefe603a62f18314f28dcf8f76f" name="a1c586eefe603a62f18314f28dcf8f76f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1c586eefe603a62f18314f28dcf8f76f">&#9670;&#160;</a></span>renderRange()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -833,6 +828,18 @@ requires std::is_unbounded_array_v&lt;T&gt;</div>
           <td></td>
           <td class="paramtype">size_t&#160;</td>
           <td class="paramname"><em>elementCount</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="struct_engine_1_1_render_1_1_pipeline.html">Pipeline</a> &amp;&#160;</td>
+          <td class="paramname"><em>pipeline</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::initializer_list&lt; <a class="el" href="struct_engine_1_1_render_1_1_resource_block.html">ResourceBlock</a> &gt;&#160;</td>
+          <td class="paramname"><em>resources</em>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
@@ -859,12 +866,12 @@ requires std::is_unbounded_array_v&lt;T&gt;</div>
 </table>
 </div><div class="memdoc">
 
-<p>Implemented in <a class="el" href="struct_engine_1_1_render_1_1_direct_x12_pipeline_instance.html#a62f0d846e124570de74eb4d18ce01d3b">Engine::Render::DirectX12PipelineInstance</a>, <a class="el" href="struct_engine_1_1_render_1_1_open_g_l_pipeline_instance.html#af98e988c457794c4f981fa3607c7e13e">Engine::Render::OpenGLPipelineInstance</a>, and <a class="el" href="struct_engine_1_1_render_1_1_vulkan_pipeline_instance.html#a502dafa7903da86d27b4a7027c3cc2d8">Engine::Render::VulkanPipelineInstance</a>.</p>
+<p>Implemented in <a class="el" href="struct_engine_1_1_render_1_1_direct_x12_pipeline_instance.html#a33bfe5524bb4f56b5fe7bcae703fe470">Engine::Render::DirectX12PipelineInstance</a>, <a class="el" href="struct_engine_1_1_render_1_1_open_g_l_pipeline_instance.html#a7d00b6633cdb59bc79fc83fbe74cedff">Engine::Render::OpenGLPipelineInstance</a>, and <a class="el" href="struct_engine_1_1_render_1_1_vulkan_pipeline_instance.html#a6ec0fca272306f41918b73986b684891">Engine::Render::VulkanPipelineInstance</a>.</p>
 
 </div>
 </div>
-<a id="aa96e882c469d6588ab6840fc85f82265" name="aa96e882c469d6588ab6840fc85f82265"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#aa96e882c469d6588ab6840fc85f82265">&#9670;&#160;</a></span>renderInstanced() <span class="overload">[1/2]</span></h2>
+<a id="a98947a599779baf5d931b1a68abbc918" name="a98947a599779baf5d931b1a68abbc918"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a98947a599779baf5d931b1a68abbc918">&#9670;&#160;</a></span>renderInstanced()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -882,7 +889,19 @@ requires std::is_unbounded_array_v&lt;T&gt;</div>
           <td class="paramkey"></td>
           <td></td>
           <td class="paramtype">size_t&#160;</td>
-          <td class="paramname"><em>count</em>&#160;</td>
+          <td class="paramname"><em>count</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="struct_engine_1_1_render_1_1_pipeline.html">Pipeline</a> &amp;&#160;</td>
+          <td class="paramname"><em>pipeline</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::initializer_list&lt; <a class="el" href="struct_engine_1_1_render_1_1_resource_block.html">ResourceBlock</a> &gt;&#160;</td>
+          <td class="paramname"><em>resources</em>&#160;</td>
         </tr>
         <tr>
           <td></td>
@@ -897,50 +916,12 @@ requires std::is_unbounded_array_v&lt;T&gt;</div>
 </table>
 </div><div class="memdoc">
 
-<p>Implemented in <a class="el" href="struct_engine_1_1_render_1_1_direct_x12_pipeline_instance.html#a4c665a146a00a7dcc6b69244f58eba4c">Engine::Render::DirectX12PipelineInstance</a>, <a class="el" href="struct_engine_1_1_render_1_1_open_g_l_pipeline_instance.html#a186c42ab54cf1b38e36601c298568e74">Engine::Render::OpenGLPipelineInstance</a>, and <a class="el" href="struct_engine_1_1_render_1_1_vulkan_pipeline_instance.html#ab09db6143bb3a6b1002b22b5d7d62090">Engine::Render::VulkanPipelineInstance</a>.</p>
+<p>Implemented in <a class="el" href="struct_engine_1_1_render_1_1_direct_x12_pipeline_instance.html#a509ca71d2c2239949aa130ae7a433bcb">Engine::Render::DirectX12PipelineInstance</a>, <a class="el" href="struct_engine_1_1_render_1_1_open_g_l_pipeline_instance.html#a9f1390236122d5bc08654c0276e42bfa">Engine::Render::OpenGLPipelineInstance</a>, and <a class="el" href="struct_engine_1_1_render_1_1_vulkan_pipeline_instance.html#a8db0a5e5d1bd2a702a06f94abf48ac4a">Engine::Render::VulkanPipelineInstance</a>.</p>
 
 </div>
 </div>
-<a id="a6e3c1bd0aec46703751751263096ad87" name="a6e3c1bd0aec46703751751263096ad87"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a6e3c1bd0aec46703751751263096ad87">&#9670;&#160;</a></span>renderInstanced() <span class="overload">[2/2]</span></h2>
-
-<div class="memitem">
-<div class="memproto">
-<div class="memtemplate">
-template&lt;typename T &gt; </div>
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname"><a class="el" href="classvoid.html">void</a> Engine::Render::PipelineInstance::renderInstanced </td>
-          <td>(</td>
-          <td class="paramtype"><a class="el" href="struct_engine_1_1_render_1_1_render_target.html">RenderTarget</a> *&#160;</td>
-          <td class="paramname"><em>target</em>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">T &amp;&amp;&#160;</td>
-          <td class="paramname"><em>instanceData</em>&#160;</td>
-        </tr>
-        <tr>
-          <td></td>
-          <td>)</td>
-          <td></td><td> const</td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-
-</div>
-</div>
-<a id="ac153ac0cb8f0dc87370f55689b5efe0b" name="ac153ac0cb8f0dc87370f55689b5efe0b"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ac153ac0cb8f0dc87370f55689b5efe0b">&#9670;&#160;</a></span>renderQuad()</h2>
+<a id="a95b7bea3f0fc31f06595af63267deccc" name="a95b7bea3f0fc31f06595af63267deccc"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a95b7bea3f0fc31f06595af63267deccc">&#9670;&#160;</a></span>renderQuad()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -949,40 +930,19 @@ template&lt;typename T &gt; </div>
           <td class="memname"><a class="el" href="classvoid.html">void</a> Engine::Render::PipelineInstance::renderQuad </td>
           <td>(</td>
           <td class="paramtype"><a class="el" href="struct_engine_1_1_render_1_1_render_target.html">RenderTarget</a> *&#160;</td>
-          <td class="paramname"><em>target</em></td><td>)</td>
-          <td> const</td>
-        </tr>
-      </table>
-</div><div class="memdoc">
-
-</div>
-</div>
-<a id="a4040de642c5e24338c74c7c8928f4094" name="a4040de642c5e24338c74c7c8928f4094"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a4040de642c5e24338c74c7c8928f4094">&#9670;&#160;</a></span>bindResources()</h2>
-
-<div class="memitem">
-<div class="memproto">
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname">virtual <a class="el" href="classvoid.html">void</a> Engine::Render::PipelineInstance::bindResources </td>
-          <td>(</td>
-          <td class="paramtype"><a class="el" href="struct_engine_1_1_render_1_1_render_target.html">RenderTarget</a> *&#160;</td>
           <td class="paramname"><em>target</em>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">size_t&#160;</td>
-          <td class="paramname"><em>space</em>, </td>
+          <td class="paramtype">const <a class="el" href="struct_engine_1_1_render_1_1_pipeline.html">Pipeline</a> &amp;&#160;</td>
+          <td class="paramname"><em>pipeline</em>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype"><a class="el" href="struct_engine_1_1_render_1_1_resource_block.html">ResourceBlock</a>&#160;</td>
-          <td class="paramname"><em>block</em>&#160;</td>
+          <td class="paramtype">std::initializer_list&lt; <a class="el" href="struct_engine_1_1_render_1_1_resource_block.html">ResourceBlock</a> &gt;&#160;</td>
+          <td class="paramname"><em>resources</em>&#160;</td>
         </tr>
         <tr>
           <td></td>
@@ -990,25 +950,18 @@ template&lt;typename T &gt; </div>
           <td></td><td> const</td>
         </tr>
       </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel">pure virtual</span></span>  </td>
-  </tr>
-</table>
 </div><div class="memdoc">
-
-<p>Implemented in <a class="el" href="struct_engine_1_1_render_1_1_direct_x12_pipeline_instance.html#a1cde24d7d143179de9e4a2d2674b0846">Engine::Render::DirectX12PipelineInstance</a>, <a class="el" href="struct_engine_1_1_render_1_1_open_g_l_pipeline_instance.html#a71b7fb84d15828acbba0e7add52148e6">Engine::Render::OpenGLPipelineInstance</a>, and <a class="el" href="struct_engine_1_1_render_1_1_vulkan_pipeline_instance.html#ae811a8928abc1d25ac6e22030f802f19">Engine::Render::VulkanPipelineInstance</a>.</p>
 
 </div>
 </div>
 <hr/>The documentation for this struct was generated from the following files:<ul>
 <li>plugins/renderer/api/src/Madgine/render/<a class="el" href="pipelineinstance_8h.html">pipelineinstance.h</a></li>
-<li>plugins/renderer/api/src/Madgine/render/<a class="el" href="pipelineloader_8cpp.html">pipelineloader.cpp</a></li>
+<li>plugins/renderer/api/src/Madgine/render/<a class="el" href="pipelineinstance_8cpp.html">pipelineinstance.cpp</a></li>
 </ul>
 </div><!-- contents -->
 <!-- start footer part -->
 <hr class="footer"/><address class="footer"><small>
-Generated on Fri Dec 11 2026 14:30:44 for Madgine - Doxygen Documentation by&#160;<a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.5
+Generated on Tue Dec 15 2026 10:38:06 for Madgine - Doxygen Documentation by&#160;<a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.5
 </small></address>
 </body>
 </html>

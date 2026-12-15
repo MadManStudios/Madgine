@@ -161,13 +161,13 @@
 <li class="toctree-l2"><a class="reference internal" href="../../../plugins/renderer/directx12/docs/directx12.html">DirectX12</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../plugins/behavior/handler/docs/handler.html">Handler</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../plugins/resources/imageloader/docs/imageloader.html">ImageLoader</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../../plugins/resources/meshloader/docs/meshloader.html">MeshLoader</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../plugins/behavior/nodegraph/docs/nodegraph.html">NodeGraph</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../plugins/audio/oboe/docs/oboeapi.html">Oboe</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../plugins/renderer/opengl/docs/opengl.html">OpenGL</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../plugins/audio/portaudio/docs/portaudioapi.html">PortAudio</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../plugins/behavior/python3/docs/python3.html">Python3</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../plugins/renderer/api/docs/render.html">Render</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../plugins/resources/renderloaders/docs/renderloaders.html">RenderLoaders</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../plugins/resources/api/docs/resources.html">Resources</a><ul>
 <li class="toctree-l3"><a class="reference internal" href="../../../plugins/resources/api/docs/resources.html#resource-types">Resource-Types</a><ul>
 <li class="toctree-l4"><a class="reference internal" href="../../../plugins/resources/api/docs/resources.html#resourceloader">ResourceLoader</a></li>
@@ -325,6 +325,8 @@ Public Member Functions</h2></td></tr>
 <tr class="separator:a0688a279f37c4026108706860a116653"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a75b0f3361ae3e2880a38ca6a9ac500aa"><td class="memItemLeft" align="right" valign="top">Base::ResourceDataInfo *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="struct_engine_1_1_resources_1_1_virtual_resource_loader_impl.html#a75b0f3361ae3e2880a38ca6a9ac500aa">getInfoVImpl</a> (const typename Base::OriginalHandle &amp;handle) override</td></tr>
 <tr class="separator:a75b0f3361ae3e2880a38ca6a9ac500aa"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a34e48e78b0edfe4015cf63d617ec37e9"><td class="memItemLeft" align="right" valign="top">Base::Resource *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="struct_engine_1_1_resources_1_1_virtual_resource_loader_impl.html#a34e48e78b0edfe4015cf63d617ec37e9">getOrCreateManualVImpl</a> (std::string_view name, const <a class="el" href="struct_engine_1_1_platform_1_1_filesystem_1_1_path.html">Platform::Filesystem::Path</a> &amp;path={}, typename Base::Ctor ctor={}) override</td></tr>
+<tr class="separator:a34e48e78b0edfe4015cf63d617ec37e9"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a7d639d0b68094bc150ec38b110e3aca4"><td class="memItemLeft" align="right" valign="top">Base::Resource *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="struct_engine_1_1_resources_1_1_virtual_resource_loader_impl.html#a7d639d0b68094bc150ec38b110e3aca4">getVImpl</a> (std::string_view name) override</td></tr>
 <tr class="separator:a7d639d0b68094bc150ec38b110e3aca4"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:add886cd964650e13f51ccecb447fcf6d"><td class="memItemLeft" align="right" valign="top">Base::OriginalHandle&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="struct_engine_1_1_resources_1_1_virtual_resource_loader_impl.html#add886cd964650e13f51ccecb447fcf6d">loadManualVImpl</a> (std::string_view name, const <a class="el" href="struct_engine_1_1_platform_1_1_filesystem_1_1_path.html">Platform::Filesystem::Path</a> &amp;path={}, typename Base::Ctor ctor={}) override</td></tr>
@@ -481,6 +483,50 @@ template&lt;typename <a class="el" href="struct_engine_1_1_plugins_1_1_virtual_c
           <td class="paramtype">std::string_view&#160;</td>
           <td class="paramname"><em>name</em></td><td>)</td>
           <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">override</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a34e48e78b0edfe4015cf63d617ec37e9" name="a34e48e78b0edfe4015cf63d617ec37e9"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a34e48e78b0edfe4015cf63d617ec37e9">&#9670;&#160;</a></span>getOrCreateManualVImpl()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename <a class="el" href="struct_engine_1_1_plugins_1_1_virtual_component_impl.html#ae2059462e21a2cacb1191c9127c94677">T</a> , typename _Data , typename _Base &gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">Base::Resource * <a class="el" href="struct_engine_1_1_resources_1_1_virtual_resource_loader_impl.html">Engine::Resources::VirtualResourceLoaderImpl</a>&lt; <a class="el" href="struct_engine_1_1_plugins_1_1_virtual_component_impl.html#ae2059462e21a2cacb1191c9127c94677">T</a>, _Data, _Base &gt;::getOrCreateManualVImpl </td>
+          <td>(</td>
+          <td class="paramtype">std::string_view&#160;</td>
+          <td class="paramname"><em>name</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="struct_engine_1_1_platform_1_1_filesystem_1_1_path.html">Platform::Filesystem::Path</a> &amp;&#160;</td>
+          <td class="paramname"><em>path</em> = <code>{}</code>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">typename Base::Ctor&#160;</td>
+          <td class="paramname"><em>ctor</em> = <code>{}</code>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
         </tr>
       </table>
   </td>
@@ -732,7 +778,7 @@ template&lt;typename <a class="el" href="struct_engine_1_1_plugins_1_1_virtual_c
 </div><!-- contents -->
 <!-- start footer part -->
 <hr class="footer"/><address class="footer"><small>
-Generated on Fri Dec 11 2026 14:30:44 for Madgine - Doxygen Documentation by&#160;<a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.5
+Generated on Tue Dec 15 2026 10:38:06 for Madgine - Doxygen Documentation by&#160;<a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.5
 </small></address>
 </body>
 </html>

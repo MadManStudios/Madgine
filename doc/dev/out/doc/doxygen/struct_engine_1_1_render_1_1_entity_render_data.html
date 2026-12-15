@@ -161,13 +161,13 @@
 <li class="toctree-l2"><a class="reference internal" href="../../../plugins/renderer/directx12/docs/directx12.html">DirectX12</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../plugins/behavior/handler/docs/handler.html">Handler</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../plugins/resources/imageloader/docs/imageloader.html">ImageLoader</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../../plugins/resources/meshloader/docs/meshloader.html">MeshLoader</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../plugins/behavior/nodegraph/docs/nodegraph.html">NodeGraph</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../plugins/audio/oboe/docs/oboeapi.html">Oboe</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../plugins/renderer/opengl/docs/opengl.html">OpenGL</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../plugins/audio/portaudio/docs/portaudioapi.html">PortAudio</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../plugins/behavior/python3/docs/python3.html">Python3</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../plugins/renderer/api/docs/render.html">Render</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../plugins/resources/renderloaders/docs/renderloaders.html">RenderLoaders</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../plugins/resources/api/docs/resources.html">Resources</a><ul>
 <li class="toctree-l3"><a class="reference internal" href="../../../plugins/resources/api/docs/resources.html#resource-types">Resource-Types</a><ul>
 <li class="toctree-l4"><a class="reference internal" href="../../../plugins/resources/api/docs/resources.html#resourceloader">ResourceLoader</a></li>
@@ -325,6 +325,8 @@ Public Attributes</h2></td></tr>
 <tr class="separator:a78eae356f759ca729e63ab04ce78a4fd"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a248aed8fbab4e5c515c8bce4d181a75c"><td class="memItemLeft" align="right" valign="top"><a class="el" href="struct_engine_1_1_threading_1_1_custom_timepoint.html">Threading::CustomTimepoint</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="struct_engine_1_1_render_1_1_entity_render_data.html#a248aed8fbab4e5c515c8bce4d181a75c">mLastUpdate</a> = std::chrono::steady_clock::time_point::min()</td></tr>
 <tr class="separator:a248aed8fbab4e5c515c8bce4d181a75c"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:acc969740d23feec42c578bb8147f55de"><td class="memItemLeft" align="right" valign="top"><a class="el" href="struct_engine_1_1_render_1_1_typed_shader_object_ptr.html">TypedShaderObjectPtr</a>&lt;&quot;LightingInput&quot;, &quot;FragmentData&quot;, <a class="el" href="struct_engine_1_1type__pack.html">type_pack</a>&lt; HLSL::Generic &gt; &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="struct_engine_1_1_render_1_1_entity_render_data.html#acc969740d23feec42c578bb8147f55de">mMaterialShader</a></td></tr>
+<tr class="separator:acc969740d23feec42c578bb8147f55de"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a91284ca32f3843e463b5aa1167269d3d"><td class="memItemLeft" align="right" valign="top"><a class="el" href="struct_engine_1_1_render_1_1_g_p_u_mesh_loader_1_1_handle.html">GPUMeshLoader::Handle</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="struct_engine_1_1_render_1_1_entity_render_data.html#a91284ca32f3843e463b5aa1167269d3d">mMesh</a></td></tr>
 <tr class="separator:a91284ca32f3843e463b5aa1167269d3d"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ad2827a978adae842063e0e51c59ef0e4"><td class="memItemLeft" align="right" valign="top"><a class="el" href="struct_engine_1_1_render_1_1_entity_render_data.html">EntityRenderData</a> *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="struct_engine_1_1_render_1_1_entity_render_data.html#ad2827a978adae842063e0e51c59ef0e4">mParentData</a> = nullptr</td></tr>
@@ -490,6 +492,20 @@ Public Attributes</h2></td></tr>
 
 </div>
 </div>
+<a id="acc969740d23feec42c578bb8147f55de" name="acc969740d23feec42c578bb8147f55de"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#acc969740d23feec42c578bb8147f55de">&#9670;&#160;</a></span>mMaterialShader</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="struct_engine_1_1_render_1_1_typed_shader_object_ptr.html">TypedShaderObjectPtr</a>&lt;&quot;LightingInput&quot;, &quot;FragmentData&quot;, <a class="el" href="struct_engine_1_1type__pack.html">type_pack</a>&lt;HLSL::Generic&gt; &gt; Engine::Render::EntityRenderData::mMaterialShader</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
 <a id="a149c5ea1d2bde82c026402fe1130cc4a" name="a149c5ea1d2bde82c026402fe1130cc4a"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a149c5ea1d2bde82c026402fe1130cc4a">&#9670;&#160;</a></span>mResource</h2>
 
@@ -567,7 +583,7 @@ Public Attributes</h2></td></tr>
 </div><!-- contents -->
 <!-- start footer part -->
 <hr class="footer"/><address class="footer"><small>
-Generated on Fri Dec 11 2026 14:30:44 for Madgine - Doxygen Documentation by&#160;<a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.5
+Generated on Tue Dec 15 2026 10:38:06 for Madgine - Doxygen Documentation by&#160;<a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.5
 </small></address>
 </body>
 </html>

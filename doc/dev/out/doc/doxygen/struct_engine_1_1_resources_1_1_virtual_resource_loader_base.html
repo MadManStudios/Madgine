@@ -6,7 +6,7 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Madgine - Doxygen Documentation: Engine::Resources::VirtualResourceLoaderBase&amp;lt; T, _Data, _Container, _Storage &amp;gt; Struct Template Reference &mdash; Madgine  documentation</title>
+  <title>Madgine - Doxygen Documentation: Engine::Resources::VirtualResourceLoaderBase&amp;lt; T, _Data, _Container, _Storage, _Base &amp;gt; Struct Template Reference &mdash; Madgine  documentation</title>
       <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../../../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../../../_static/graphviz.css?v=eafc0fe6" />
@@ -161,13 +161,13 @@
 <li class="toctree-l2"><a class="reference internal" href="../../../plugins/renderer/directx12/docs/directx12.html">DirectX12</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../plugins/behavior/handler/docs/handler.html">Handler</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../plugins/resources/imageloader/docs/imageloader.html">ImageLoader</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../../plugins/resources/meshloader/docs/meshloader.html">MeshLoader</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../plugins/behavior/nodegraph/docs/nodegraph.html">NodeGraph</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../plugins/audio/oboe/docs/oboeapi.html">Oboe</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../plugins/renderer/opengl/docs/opengl.html">OpenGL</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../plugins/audio/portaudio/docs/portaudioapi.html">PortAudio</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../plugins/behavior/python3/docs/python3.html">Python3</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../plugins/renderer/api/docs/render.html">Render</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../plugins/resources/renderloaders/docs/renderloaders.html">RenderLoaders</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../plugins/resources/api/docs/resources.html">Resources</a><ul>
 <li class="toctree-l3"><a class="reference internal" href="../../../plugins/resources/api/docs/resources.html#resource-types">Resource-Types</a><ul>
 <li class="toctree-l4"><a class="reference internal" href="../../../plugins/resources/api/docs/resources.html#resourceloader">ResourceLoader</a></li>
@@ -232,7 +232,7 @@
     <ul class="wy-breadcrumbs">
         
       <li><a href="../../../docs/README.html" class="icon icon-home" aria-label="Home"></a></li>
-      <li class="breadcrumb-item active">Madgine - Doxygen Documentation: Engine::Resources::VirtualResourceLoaderBase&amp;lt; T, _Data, _Container, _Storage &amp;gt; Struct Template Reference</li>
+      <li class="breadcrumb-item active">Madgine - Doxygen Documentation: Engine::Resources::VirtualResourceLoaderBase&amp;lt; T, _Data, _Container, _Storage, _Base &amp;gt; Struct Template Reference</li>
         
       <li class="wy-breadcrumbs-aside">
             <a href="../../../_sources/out/doc/doxygen/struct_engine_1_1_resources_1_1_virtual_resource_loader_base.rst.txt" rel="nofollow"> View page source</a>
@@ -243,8 +243,8 @@
           <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
            <div itemprop="articleBody">
              
-  <section id="virtualresourceloaderbase-lt-t-data-container-storage-gt-struct-template-reference">
-<h1>VirtualResourceLoaderBase&amp;lt; T, _Data, _Container, _Storage &amp;gt; Struct Template Reference<a class="headerlink" href="#virtualresourceloaderbase-lt-t-data-container-storage-gt-struct-template-reference" title="Permalink to this heading"></a></h1>
+  <section id="virtualresourceloaderbase-lt-t-data-container-storage-base-gt-struct-template-reference">
+<h1>VirtualResourceLoaderBase&amp;lt; T, _Data, _Container, _Storage, _Base &amp;gt; Struct Template Reference<a class="headerlink" href="#virtualresourceloaderbase-lt-t-data-container-storage-base-gt-struct-template-reference" title="Permalink to this heading"></a></h1>
 <div class="doxygen-content docutils container">
 <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en-US">
@@ -253,7 +253,7 @@
 <meta http-equiv="X-UA-Compatible" content="IE=11"/>
 <meta name="generator" content="Doxygen 1.9.5"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
-<title>Madgine - Doxygen Documentation: Engine::Resources::VirtualResourceLoaderBase&lt; T, _Data, _Container, _Storage &gt; Struct Template Reference</title>
+<title>Madgine - Doxygen Documentation: Engine::Resources::VirtualResourceLoaderBase&lt; T, _Data, _Container, _Storage, _Base &gt; Struct Template Reference</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="jquery.js"></script>
 <script type="text/javascript" src="dynsections.js"></script>
@@ -297,13 +297,13 @@ $(function() {
 <a href="#pub-methods">Public Member Functions</a> &#124;
 <a href="#pub-static-methods">Static Public Member Functions</a> &#124;
 <a href="struct_engine_1_1_resources_1_1_virtual_resource_loader_base-members.html">List of all members</a>  </div>
-  <div class="headertitle"><div class="title">Engine::Resources::VirtualResourceLoaderBase&lt; T, _Data, _Container, _Storage &gt; Struct Template Reference<span class="mlabels"><span class="mlabel">abstract</span></span></div></div>
+  <div class="headertitle"><div class="title">Engine::Resources::VirtualResourceLoaderBase&lt; T, _Data, _Container, _Storage, _Base &gt; Struct Template Reference<span class="mlabels"><span class="mlabel">abstract</span></span></div></div>
 </div><!--header-->
 <div class="contents">
 
 <p><code>#include &lt;virtualresourceloader.h&gt;</code></p>
 <div class="dynheader">
-Inheritance diagram for Engine::Resources::VirtualResourceLoaderBase&lt; T, _Data, _Container, _Storage &gt;:</div>
+Inheritance diagram for Engine::Resources::VirtualResourceLoaderBase&lt; T, _Data, _Container, _Storage, _Base &gt;:</div>
 <div class="dyncontent">
 <div class="center"><iframe scrolling="no" frameborder="0" src="struct_engine_1_1_resources_1_1_virtual_resource_loader_base__inherit__graph.svg" width="476" height="80"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe>
 </div>
@@ -311,74 +311,79 @@ Inheritance diagram for Engine::Resources::VirtualResourceLoaderBase&lt; T, _Dat
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-types" name="pub-types"></a>
 Public Types</h2></td></tr>
-<tr class="memitem:a55d3a7fe7c77cfe28ee21e0667664290"><td class="memItemLeft" align="right" valign="top">using&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="struct_engine_1_1_resources_1_1_virtual_resource_loader_base.html#a55d3a7fe7c77cfe28ee21e0667664290">Base</a> = <a class="el" href="struct_engine_1_1_resources_1_1_resource_loader_interface.html">ResourceLoaderInterface</a>&lt; T, _Data, _Container, _Storage &gt;</td></tr>
-<tr class="separator:a55d3a7fe7c77cfe28ee21e0667664290"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ab2915a575a1ff3f4c7b2363dd4df55dd"><td class="memItemLeft" align="right" valign="top">using&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="struct_engine_1_1_resources_1_1_virtual_resource_loader_base.html#ab2915a575a1ff3f4c7b2363dd4df55dd">Base</a> = _Base</td></tr>
+<tr class="separator:ab2915a575a1ff3f4c7b2363dd4df55dd"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public Member Functions</h2></td></tr>
-<tr class="memitem:a290bbb7ab9c11581ce51705d3d9fd7a2"><td class="memItemLeft" align="right" valign="top">virtual <a class="el" href="struct_engine_1_1_resources_1_1_resource_control.html">ResourceControl</a> *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="struct_engine_1_1_resources_1_1_virtual_resource_loader_base.html#a290bbb7ab9c11581ce51705d3d9fd7a2">getControlVImpl</a> (const typename <a class="el" href="struct_engine_1_1_resources_1_1_resource_loader_interface.html#abbfbdb55d2443fa8aca1cfd5246a97aa">Base::Handle</a> &amp;handle)=0</td></tr>
-<tr class="separator:a290bbb7ab9c11581ce51705d3d9fd7a2"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:ab20ae33aa04a0c00518266f07d3bb86e"><td class="memItemLeft" align="right" valign="top">virtual <a class="el" href="struct_engine_1_1_resources_1_1_resource_loader_interface.html#a3f2da9272ebb2b9e1c13b607196abe8f">Base::Data</a> *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="struct_engine_1_1_resources_1_1_virtual_resource_loader_base.html#ab20ae33aa04a0c00518266f07d3bb86e">getDataPtrVImpl</a> (const typename <a class="el" href="struct_engine_1_1_resources_1_1_resource_loader_interface.html#abbfbdb55d2443fa8aca1cfd5246a97aa">Base::Handle</a> &amp;handle, bool verified)=0</td></tr>
-<tr class="separator:ab20ae33aa04a0c00518266f07d3bb86e"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a7493cd028b525aa69dad00b4c08f7825"><td class="memItemLeft" align="right" valign="top">virtual <a class="el" href="struct_engine_1_1_resources_1_1_resource_loader_interface.html#a0c3b0b0ec838339a868b963868c42111">Base::ResourceDataInfo</a> *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="struct_engine_1_1_resources_1_1_virtual_resource_loader_base.html#a7493cd028b525aa69dad00b4c08f7825">getInfoVImpl</a> (const typename <a class="el" href="struct_engine_1_1_resources_1_1_resource_loader_interface.html#abbfbdb55d2443fa8aca1cfd5246a97aa">Base::Handle</a> &amp;handle)=0</td></tr>
-<tr class="separator:a7493cd028b525aa69dad00b4c08f7825"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:af6bf97bc40705a04d6abb72b69da48ba"><td class="memItemLeft" align="right" valign="top">virtual <a class="el" href="struct_engine_1_1_resources_1_1_resource_loader_interface_1_1_resource.html">Base::Resource</a> *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="struct_engine_1_1_resources_1_1_virtual_resource_loader_base.html#af6bf97bc40705a04d6abb72b69da48ba">getVImpl</a> (std::string_view name)=0</td></tr>
-<tr class="separator:af6bf97bc40705a04d6abb72b69da48ba"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a05e0522b221eb25956f07be59618186f"><td class="memItemLeft" align="right" valign="top">virtual <a class="el" href="struct_engine_1_1_resources_1_1_resource_loader_interface.html#abbfbdb55d2443fa8aca1cfd5246a97aa">Base::Handle</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="struct_engine_1_1_resources_1_1_virtual_resource_loader_base.html#a05e0522b221eb25956f07be59618186f">loadManualVImpl</a> (std::string_view name, const <a class="el" href="struct_engine_1_1_platform_1_1_filesystem_1_1_path.html">Platform::Filesystem::Path</a> &amp;path={}, typename <a class="el" href="struct_engine_1_1_resources_1_1_resource_loader_interface.html#aa7d53f8578cf9cd08e5d5a8fa3d1f810">Base::Ctor</a> ctor={})=0</td></tr>
-<tr class="separator:a05e0522b221eb25956f07be59618186f"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a5518735f3bee6b671924e5c5ec486aa7"><td class="memItemLeft" align="right" valign="top">virtual <a class="el" href="struct_engine_1_1_resources_1_1_resource_loader_interface.html#abbfbdb55d2443fa8aca1cfd5246a97aa">Base::Handle</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="struct_engine_1_1_resources_1_1_virtual_resource_loader_base.html#a5518735f3bee6b671924e5c5ec486aa7">loadUnnamedVImpl</a> (typename <a class="el" href="struct_engine_1_1_resources_1_1_resource_loader_interface.html#aa7d53f8578cf9cd08e5d5a8fa3d1f810">Base::Ctor</a> ctor)=0</td></tr>
-<tr class="separator:a5518735f3bee6b671924e5c5ec486aa7"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a8365d6e24a460b4a1119e0e003795419"><td class="memItemLeft" align="right" valign="top">virtual <a class="el" href="struct_engine_1_1_resources_1_1_resource_loader_interface.html#abbfbdb55d2443fa8aca1cfd5246a97aa">Base::Handle</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="struct_engine_1_1_resources_1_1_virtual_resource_loader_base.html#a8365d6e24a460b4a1119e0e003795419">loadVImpl</a> (std::string_view name)=0</td></tr>
-<tr class="separator:a8365d6e24a460b4a1119e0e003795419"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:ab6350b18b9eddd8b9b7e8de27297eff7"><td class="memItemLeft" align="right" valign="top">virtual <a class="el" href="struct_engine_1_1_resources_1_1_resource_loader_interface.html#abbfbdb55d2443fa8aca1cfd5246a97aa">Base::Handle</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="struct_engine_1_1_resources_1_1_virtual_resource_loader_base.html#ab6350b18b9eddd8b9b7e8de27297eff7">loadVImpl</a> (typename <a class="el" href="struct_engine_1_1_resources_1_1_resource_loader_interface_1_1_resource.html">Base::Resource</a> *resource)=0</td></tr>
-<tr class="separator:ab6350b18b9eddd8b9b7e8de27297eff7"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a4e8b7c580f65c4bb0abc27ccda6239c4"><td class="memItemLeft" align="right" valign="top">virtual <a class="el" href="struct_engine_1_1_resources_1_1_resource_loader_interface.html#abbfbdb55d2443fa8aca1cfd5246a97aa">Base::Handle</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="struct_engine_1_1_resources_1_1_virtual_resource_loader_base.html#a4e8b7c580f65c4bb0abc27ccda6239c4">refreshHandleVImpl</a> (const typename <a class="el" href="struct_engine_1_1_resources_1_1_resource_loader_interface.html#abbfbdb55d2443fa8aca1cfd5246a97aa">Base::Handle</a> &amp;handle)=0</td></tr>
-<tr class="separator:a4e8b7c580f65c4bb0abc27ccda6239c4"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a088f942e4df63c5f8b5c7f0e2261a043"><td class="memItemLeft" align="right" valign="top">virtual <a class="el" href="classvoid.html">void</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="struct_engine_1_1_resources_1_1_virtual_resource_loader_base.html#a088f942e4df63c5f8b5c7f0e2261a043">resetHandleVImpl</a> (const typename <a class="el" href="struct_engine_1_1_resources_1_1_resource_loader_interface.html#abbfbdb55d2443fa8aca1cfd5246a97aa">Base::Handle</a> &amp;handle)=0</td></tr>
-<tr class="separator:a088f942e4df63c5f8b5c7f0e2261a043"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a68b063947a33c929b8baf90863a1749a"><td class="memItemLeft" align="right" valign="top">virtual std::vector&lt; const <a class="el" href="struct_engine_1_1_reflect_1_1_meta_table.html">Reflect::MetaTable</a> * &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="struct_engine_1_1_resources_1_1_virtual_resource_loader_base.html#a68b063947a33c929b8baf90863a1749a">resourceTypes</a> () const override</td></tr>
-<tr class="separator:a68b063947a33c929b8baf90863a1749a"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:af1d7960096361c9f67de8b1992b60f13"><td class="memItemLeft" align="right" valign="top">virtual <a class="el" href="classvoid.html">void</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="struct_engine_1_1_resources_1_1_virtual_resource_loader_base.html#af1d7960096361c9f67de8b1992b60f13">unloadVImpl</a> (std::unique_ptr&lt; _Data &gt; ptr)=0</td></tr>
-<tr class="separator:af1d7960096361c9f67de8b1992b60f13"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aa8fbc172df695ffb711c79ab524a2f92"><td class="memItemLeft" align="right" valign="top">virtual <a class="el" href="struct_engine_1_1_resources_1_1_resource_control.html">ResourceControl</a> *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="struct_engine_1_1_resources_1_1_virtual_resource_loader_base.html#aa8fbc172df695ffb711c79ab524a2f92">getControlVImpl</a> (const typename Base::Handle &amp;handle)=0</td></tr>
+<tr class="separator:aa8fbc172df695ffb711c79ab524a2f92"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a27ab5ee7f6dd28a209627800831d2a91"><td class="memItemLeft" align="right" valign="top">virtual Base::Data *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="struct_engine_1_1_resources_1_1_virtual_resource_loader_base.html#a27ab5ee7f6dd28a209627800831d2a91">getDataPtrVImpl</a> (const typename Base::Handle &amp;handle, bool verified)=0</td></tr>
+<tr class="separator:a27ab5ee7f6dd28a209627800831d2a91"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ab2964155861d45bcf3aef3c7bf1a4cd7"><td class="memItemLeft" align="right" valign="top">virtual Base::ResourceDataInfo *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="struct_engine_1_1_resources_1_1_virtual_resource_loader_base.html#ab2964155861d45bcf3aef3c7bf1a4cd7">getInfoVImpl</a> (const typename Base::Handle &amp;handle)=0</td></tr>
+<tr class="separator:ab2964155861d45bcf3aef3c7bf1a4cd7"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a222f2ef6a6bda8504c52e05c0f780a72"><td class="memItemLeft" align="right" valign="top">virtual Base::Resource *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="struct_engine_1_1_resources_1_1_virtual_resource_loader_base.html#a222f2ef6a6bda8504c52e05c0f780a72">getOrCreateManualVImpl</a> (std::string_view name, const <a class="el" href="struct_engine_1_1_platform_1_1_filesystem_1_1_path.html">Platform::Filesystem::Path</a> &amp;path={}, typename Base::Ctor ctor={})=0</td></tr>
+<tr class="separator:a222f2ef6a6bda8504c52e05c0f780a72"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a2644ded167e70914d274992aef711726"><td class="memItemLeft" align="right" valign="top">virtual Base::Resource *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="struct_engine_1_1_resources_1_1_virtual_resource_loader_base.html#a2644ded167e70914d274992aef711726">getVImpl</a> (std::string_view name)=0</td></tr>
+<tr class="separator:a2644ded167e70914d274992aef711726"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:af3cf58079b6d3d6c7b1bb022c9095431"><td class="memItemLeft" align="right" valign="top">virtual Base::Handle&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="struct_engine_1_1_resources_1_1_virtual_resource_loader_base.html#af3cf58079b6d3d6c7b1bb022c9095431">loadManualVImpl</a> (std::string_view name, const <a class="el" href="struct_engine_1_1_platform_1_1_filesystem_1_1_path.html">Platform::Filesystem::Path</a> &amp;path={}, typename Base::Ctor ctor={})=0</td></tr>
+<tr class="separator:af3cf58079b6d3d6c7b1bb022c9095431"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a2d02963a2a533bb4fd2160cc5bfbef04"><td class="memItemLeft" align="right" valign="top">virtual Base::Handle&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="struct_engine_1_1_resources_1_1_virtual_resource_loader_base.html#a2d02963a2a533bb4fd2160cc5bfbef04">loadUnnamedVImpl</a> (typename Base::Ctor ctor)=0</td></tr>
+<tr class="separator:a2d02963a2a533bb4fd2160cc5bfbef04"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a956addfb622b13bfde8a00a6d76981b0"><td class="memItemLeft" align="right" valign="top">virtual Base::Handle&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="struct_engine_1_1_resources_1_1_virtual_resource_loader_base.html#a956addfb622b13bfde8a00a6d76981b0">loadVImpl</a> (std::string_view name)=0</td></tr>
+<tr class="separator:a956addfb622b13bfde8a00a6d76981b0"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a3ffbe4ca23cbd0aaeed6ee37f46ad6eb"><td class="memItemLeft" align="right" valign="top">virtual Base::Handle&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="struct_engine_1_1_resources_1_1_virtual_resource_loader_base.html#a3ffbe4ca23cbd0aaeed6ee37f46ad6eb">loadVImpl</a> (typename Base::Resource *resource)=0</td></tr>
+<tr class="separator:a3ffbe4ca23cbd0aaeed6ee37f46ad6eb"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a35be224abdeafa8dd87b8ff1b1ed738e"><td class="memItemLeft" align="right" valign="top">virtual Base::Handle&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="struct_engine_1_1_resources_1_1_virtual_resource_loader_base.html#a35be224abdeafa8dd87b8ff1b1ed738e">refreshHandleVImpl</a> (const typename Base::Handle &amp;handle)=0</td></tr>
+<tr class="separator:a35be224abdeafa8dd87b8ff1b1ed738e"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a3269d50b651f4d219238eae8d9b60fca"><td class="memItemLeft" align="right" valign="top">virtual <a class="el" href="classvoid.html">void</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="struct_engine_1_1_resources_1_1_virtual_resource_loader_base.html#a3269d50b651f4d219238eae8d9b60fca">resetHandleVImpl</a> (const typename Base::Handle &amp;handle)=0</td></tr>
+<tr class="separator:a3269d50b651f4d219238eae8d9b60fca"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a64a52939e9e5f1d0b45a45cddfd42d70"><td class="memItemLeft" align="right" valign="top">virtual std::vector&lt; const <a class="el" href="struct_engine_1_1_reflect_1_1_meta_table.html">Reflect::MetaTable</a> * &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="struct_engine_1_1_resources_1_1_virtual_resource_loader_base.html#a64a52939e9e5f1d0b45a45cddfd42d70">resourceTypes</a> () const override</td></tr>
+<tr class="separator:a64a52939e9e5f1d0b45a45cddfd42d70"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a0d1846f7c058e3741dd7097b4e14b5f1"><td class="memItemLeft" align="right" valign="top">virtual <a class="el" href="classvoid.html">void</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="struct_engine_1_1_resources_1_1_virtual_resource_loader_base.html#a0d1846f7c058e3741dd7097b4e14b5f1">unloadVImpl</a> (std::unique_ptr&lt; _Data &gt; ptr)=0</td></tr>
+<tr class="separator:a0d1846f7c058e3741dd7097b4e14b5f1"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-static-methods" name="pub-static-methods"></a>
 Static Public Member Functions</h2></td></tr>
-<tr class="memitem:acd5bca0dd903c288c1ddf5d1045d8b4e"><td class="memItemLeft" align="right" valign="top">static <a class="el" href="struct_engine_1_1_resources_1_1_resource_loader_interface_1_1_resource.html">Base::Resource</a> *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="struct_engine_1_1_resources_1_1_virtual_resource_loader_base.html#acd5bca0dd903c288c1ddf5d1045d8b4e">get</a> (std::string_view name, T *loader=&amp;<a class="el" href="struct_engine_1_1_resources_1_1_resource_loader_interface.html#a4864a12e80d8a1dd24d1c23464dbe4ac">Base::getSingleton</a>())</td></tr>
-<tr class="separator:acd5bca0dd903c288c1ddf5d1045d8b4e"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a4f8f95a4ef5317661e7a1d1d5adc6359"><td class="memItemLeft" align="right" valign="top">static <a class="el" href="struct_engine_1_1_resources_1_1_resource_control.html">ResourceControl</a> *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="struct_engine_1_1_resources_1_1_virtual_resource_loader_base.html#a4f8f95a4ef5317661e7a1d1d5adc6359">getControl</a> (const typename <a class="el" href="struct_engine_1_1_resources_1_1_resource_loader_interface.html#abbfbdb55d2443fa8aca1cfd5246a97aa">Base::Handle</a> &amp;handle, T *loader=nullptr)</td></tr>
-<tr class="separator:a4f8f95a4ef5317661e7a1d1d5adc6359"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a80fb0ea6fbf8528fc130595311796358"><td class="memItemLeft" align="right" valign="top">static <a class="el" href="struct_engine_1_1_resources_1_1_resource_loader_interface.html#a3f2da9272ebb2b9e1c13b607196abe8f">Base::Data</a> *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="struct_engine_1_1_resources_1_1_virtual_resource_loader_base.html#a80fb0ea6fbf8528fc130595311796358">getDataPtr</a> (const typename <a class="el" href="struct_engine_1_1_resources_1_1_resource_loader_interface.html#abbfbdb55d2443fa8aca1cfd5246a97aa">Base::Handle</a> &amp;handle, T *loader=nullptr, bool verified=true)</td></tr>
-<tr class="separator:a80fb0ea6fbf8528fc130595311796358"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a6c7cd8e31cfd272f9ea02399fa339b37"><td class="memItemLeft" align="right" valign="top">static <a class="el" href="struct_engine_1_1_resources_1_1_resource_loader_interface.html#a0c3b0b0ec838339a868b963868c42111">Base::ResourceDataInfo</a> *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="struct_engine_1_1_resources_1_1_virtual_resource_loader_base.html#a6c7cd8e31cfd272f9ea02399fa339b37">getInfo</a> (const typename <a class="el" href="struct_engine_1_1_resources_1_1_resource_loader_interface.html#abbfbdb55d2443fa8aca1cfd5246a97aa">Base::Handle</a> &amp;handle, T *loader=nullptr)</td></tr>
-<tr class="separator:a6c7cd8e31cfd272f9ea02399fa339b37"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a41e61ce0e5f190a23c7ad77b06782e85"><td class="memItemLeft" align="right" valign="top">static <a class="el" href="struct_engine_1_1_resources_1_1_resource_loader_interface.html#abbfbdb55d2443fa8aca1cfd5246a97aa">Base::Handle</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="struct_engine_1_1_resources_1_1_virtual_resource_loader_base.html#a41e61ce0e5f190a23c7ad77b06782e85">load</a> (std::string_view name, T *loader=&amp;<a class="el" href="struct_engine_1_1_resources_1_1_resource_loader_interface.html#a4864a12e80d8a1dd24d1c23464dbe4ac">Base::getSingleton</a>())</td></tr>
-<tr class="separator:a41e61ce0e5f190a23c7ad77b06782e85"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a12cce6170fe8b2947a2dd4726c0a85ca"><td class="memItemLeft" align="right" valign="top">static <a class="el" href="struct_engine_1_1_resources_1_1_resource_loader_interface.html#abbfbdb55d2443fa8aca1cfd5246a97aa">Base::Handle</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="struct_engine_1_1_resources_1_1_virtual_resource_loader_base.html#a12cce6170fe8b2947a2dd4726c0a85ca">load</a> (typename <a class="el" href="struct_engine_1_1_resources_1_1_resource_loader_interface_1_1_resource.html">Base::Resource</a> *resource, T *loader=&amp;<a class="el" href="struct_engine_1_1_resources_1_1_resource_loader_interface.html#a4864a12e80d8a1dd24d1c23464dbe4ac">Base::getSingleton</a>())</td></tr>
-<tr class="separator:a12cce6170fe8b2947a2dd4726c0a85ca"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:ab81f3f19cd583743c68bedc1c1bc7f79"><td class="memTemplParams" colspan="2">template&lt;typename C  = typename Base::Ctor&gt; </td></tr>
-<tr class="memitem:ab81f3f19cd583743c68bedc1c1bc7f79"><td class="memTemplItemLeft" align="right" valign="top">static <a class="el" href="struct_engine_1_1_resources_1_1_resource_loader_interface.html#abbfbdb55d2443fa8aca1cfd5246a97aa">Base::Handle</a>&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="struct_engine_1_1_resources_1_1_virtual_resource_loader_base.html#ab81f3f19cd583743c68bedc1c1bc7f79">loadManual</a> (std::string_view name, const <a class="el" href="struct_engine_1_1_platform_1_1_filesystem_1_1_path.html">Platform::Filesystem::Path</a> &amp;path={}, C &amp;&amp;ctor={}, T *loader=&amp;<a class="el" href="struct_engine_1_1_resources_1_1_resource_loader_interface.html#a4864a12e80d8a1dd24d1c23464dbe4ac">Base::getSingleton</a>())</td></tr>
-<tr class="separator:ab81f3f19cd583743c68bedc1c1bc7f79"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a752aaa2e3dbdf4f6b9e0529389e482c5"><td class="memTemplParams" colspan="2">template&lt;typename C &gt; </td></tr>
-<tr class="memitem:a752aaa2e3dbdf4f6b9e0529389e482c5"><td class="memTemplItemLeft" align="right" valign="top">static <a class="el" href="struct_engine_1_1_resources_1_1_resource_loader_interface.html#abbfbdb55d2443fa8aca1cfd5246a97aa">Base::Handle</a>&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="struct_engine_1_1_resources_1_1_virtual_resource_loader_base.html#a752aaa2e3dbdf4f6b9e0529389e482c5">loadUnnamed</a> (C &amp;&amp;ctor, T *loader=&amp;<a class="el" href="struct_engine_1_1_resources_1_1_resource_loader_interface.html#a4864a12e80d8a1dd24d1c23464dbe4ac">Base::getSingleton</a>())</td></tr>
-<tr class="separator:a752aaa2e3dbdf4f6b9e0529389e482c5"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a17d72048330342d0fdac4e7001006c93"><td class="memItemLeft" align="right" valign="top">static <a class="el" href="struct_engine_1_1_resources_1_1_resource_loader_interface.html#abbfbdb55d2443fa8aca1cfd5246a97aa">Base::Handle</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="struct_engine_1_1_resources_1_1_virtual_resource_loader_base.html#a17d72048330342d0fdac4e7001006c93">refreshHandle</a> (const typename <a class="el" href="struct_engine_1_1_resources_1_1_resource_loader_interface.html#abbfbdb55d2443fa8aca1cfd5246a97aa">Base::Handle</a> &amp;handle, T *loader=&amp;<a class="el" href="struct_engine_1_1_resources_1_1_resource_loader_interface.html#a4864a12e80d8a1dd24d1c23464dbe4ac">Base::getSingleton</a>())</td></tr>
-<tr class="separator:a17d72048330342d0fdac4e7001006c93"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:ad717a90f8fd2d2071d467955258a3a68"><td class="memItemLeft" align="right" valign="top">static <a class="el" href="classvoid.html">void</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="struct_engine_1_1_resources_1_1_virtual_resource_loader_base.html#ad717a90f8fd2d2071d467955258a3a68">resetHandle</a> (const typename <a class="el" href="struct_engine_1_1_resources_1_1_resource_loader_interface.html#abbfbdb55d2443fa8aca1cfd5246a97aa">Base::Handle</a> &amp;handle, T *loader=&amp;<a class="el" href="struct_engine_1_1_resources_1_1_resource_loader_interface.html#a4864a12e80d8a1dd24d1c23464dbe4ac">Base::getSingleton</a>())</td></tr>
-<tr class="separator:ad717a90f8fd2d2071d467955258a3a68"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a5fc26ae2a8c34ddecf243bfb76b1038d"><td class="memItemLeft" align="right" valign="top">static <a class="el" href="classvoid.html">void</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="struct_engine_1_1_resources_1_1_virtual_resource_loader_base.html#a5fc26ae2a8c34ddecf243bfb76b1038d">unload</a> (std::unique_ptr&lt; _Data &gt; ptr, T *loader=&amp;<a class="el" href="struct_engine_1_1_resources_1_1_resource_loader_interface.html#a4864a12e80d8a1dd24d1c23464dbe4ac">Base::getSingleton</a>())</td></tr>
-<tr class="separator:a5fc26ae2a8c34ddecf243bfb76b1038d"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a1c8f72ddbcbce67d7562e40a2765fbf7"><td class="memItemLeft" align="right" valign="top">static Base::Resource *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="struct_engine_1_1_resources_1_1_virtual_resource_loader_base.html#a1c8f72ddbcbce67d7562e40a2765fbf7">get</a> (std::string_view name, T *loader=&amp;Base::getSingleton())</td></tr>
+<tr class="separator:a1c8f72ddbcbce67d7562e40a2765fbf7"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a87a4ff3ed06d7d862219bb9359d9019e"><td class="memItemLeft" align="right" valign="top">static <a class="el" href="struct_engine_1_1_resources_1_1_resource_control.html">ResourceControl</a> *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="struct_engine_1_1_resources_1_1_virtual_resource_loader_base.html#a87a4ff3ed06d7d862219bb9359d9019e">getControl</a> (const typename Base::Handle &amp;handle, T *loader=nullptr)</td></tr>
+<tr class="separator:a87a4ff3ed06d7d862219bb9359d9019e"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ae35eea7df03e111b4533e600a31974b9"><td class="memItemLeft" align="right" valign="top">static Base::Data *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="struct_engine_1_1_resources_1_1_virtual_resource_loader_base.html#ae35eea7df03e111b4533e600a31974b9">getDataPtr</a> (const typename Base::Handle &amp;handle, T *loader=nullptr, bool verified=true)</td></tr>
+<tr class="separator:ae35eea7df03e111b4533e600a31974b9"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ae79d3219d38be310fa50e349ffa49c3d"><td class="memItemLeft" align="right" valign="top">static Base::ResourceDataInfo *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="struct_engine_1_1_resources_1_1_virtual_resource_loader_base.html#ae79d3219d38be310fa50e349ffa49c3d">getInfo</a> (const typename Base::Handle &amp;handle, T *loader=nullptr)</td></tr>
+<tr class="separator:ae79d3219d38be310fa50e349ffa49c3d"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a43eacad681ac013c0a5ae8bd6d548396"><td class="memTemplParams" colspan="2">template&lt;typename C  = Base::Ctor&gt; </td></tr>
+<tr class="memitem:a43eacad681ac013c0a5ae8bd6d548396"><td class="memTemplItemLeft" align="right" valign="top">static Base::Resource *&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="struct_engine_1_1_resources_1_1_virtual_resource_loader_base.html#a43eacad681ac013c0a5ae8bd6d548396">getOrCreateManual</a> (std::string_view name, const <a class="el" href="struct_engine_1_1_platform_1_1_filesystem_1_1_path.html">Platform::Filesystem::Path</a> &amp;path={}, C &amp;&amp;ctor={}, T *loader=&amp;Base::getSingleton())</td></tr>
+<tr class="separator:a43eacad681ac013c0a5ae8bd6d548396"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a756da2bcadcee3a4c9cbe265900895cf"><td class="memItemLeft" align="right" valign="top">static Base::Handle&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="struct_engine_1_1_resources_1_1_virtual_resource_loader_base.html#a756da2bcadcee3a4c9cbe265900895cf">load</a> (std::string_view name, T *loader=&amp;Base::getSingleton())</td></tr>
+<tr class="separator:a756da2bcadcee3a4c9cbe265900895cf"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a3cb72d5d6b11079dd79a073297d3522e"><td class="memItemLeft" align="right" valign="top">static Base::Handle&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="struct_engine_1_1_resources_1_1_virtual_resource_loader_base.html#a3cb72d5d6b11079dd79a073297d3522e">load</a> (typename Base::Resource *resource, T *loader=&amp;Base::getSingleton())</td></tr>
+<tr class="separator:a3cb72d5d6b11079dd79a073297d3522e"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a58990348f56c634eaf10fcec36bf26ff"><td class="memTemplParams" colspan="2">template&lt;typename C  = typename Base::Ctor&gt; </td></tr>
+<tr class="memitem:a58990348f56c634eaf10fcec36bf26ff"><td class="memTemplItemLeft" align="right" valign="top">static Base::Handle&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="struct_engine_1_1_resources_1_1_virtual_resource_loader_base.html#a58990348f56c634eaf10fcec36bf26ff">loadManual</a> (std::string_view name, const <a class="el" href="struct_engine_1_1_platform_1_1_filesystem_1_1_path.html">Platform::Filesystem::Path</a> &amp;path={}, C &amp;&amp;ctor={}, T *loader=&amp;Base::getSingleton())</td></tr>
+<tr class="separator:a58990348f56c634eaf10fcec36bf26ff"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a9954515c5a2d137548a8884046f8dda5"><td class="memTemplParams" colspan="2">template&lt;typename C &gt; </td></tr>
+<tr class="memitem:a9954515c5a2d137548a8884046f8dda5"><td class="memTemplItemLeft" align="right" valign="top">static Base::Handle&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="struct_engine_1_1_resources_1_1_virtual_resource_loader_base.html#a9954515c5a2d137548a8884046f8dda5">loadUnnamed</a> (C &amp;&amp;ctor, T *loader=&amp;Base::getSingleton())</td></tr>
+<tr class="separator:a9954515c5a2d137548a8884046f8dda5"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a39004560825bee2f85de5cab4ac199be"><td class="memItemLeft" align="right" valign="top">static Base::Handle&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="struct_engine_1_1_resources_1_1_virtual_resource_loader_base.html#a39004560825bee2f85de5cab4ac199be">refreshHandle</a> (const typename Base::Handle &amp;handle, T *loader=&amp;Base::getSingleton())</td></tr>
+<tr class="separator:a39004560825bee2f85de5cab4ac199be"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ad184ce37d797c67c8b8d1e588cb658d7"><td class="memItemLeft" align="right" valign="top">static <a class="el" href="classvoid.html">void</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="struct_engine_1_1_resources_1_1_virtual_resource_loader_base.html#ad184ce37d797c67c8b8d1e588cb658d7">resetHandle</a> (const typename Base::Handle &amp;handle, T *loader=&amp;Base::getSingleton())</td></tr>
+<tr class="separator:ad184ce37d797c67c8b8d1e588cb658d7"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ac152702146a7d096cc41945f17b4985a"><td class="memItemLeft" align="right" valign="top">static <a class="el" href="classvoid.html">void</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="struct_engine_1_1_resources_1_1_virtual_resource_loader_base.html#ac152702146a7d096cc41945f17b4985a">unload</a> (std::unique_ptr&lt; _Data &gt; ptr, T *loader=&amp;Base::getSingleton())</td></tr>
+<tr class="separator:ac152702146a7d096cc41945f17b4985a"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
 <h2 class="groupheader">Member Typedef Documentation</h2>
-<a id="a55d3a7fe7c77cfe28ee21e0667664290" name="a55d3a7fe7c77cfe28ee21e0667664290"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a55d3a7fe7c77cfe28ee21e0667664290">&#9670;&#160;</a></span>Base</h2>
+<a id="ab2915a575a1ff3f4c7b2363dd4df55dd" name="ab2915a575a1ff3f4c7b2363dd4df55dd"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab2915a575a1ff3f4c7b2363dd4df55dd">&#9670;&#160;</a></span>Base</h2>
 
 <div class="memitem">
 <div class="memproto">
 <div class="memtemplate">
-template&lt;typename T , typename _Data , typename _Container  = std::list&lt;Placeholder&lt;0&gt;&gt;, typename _Storage  = Threading::GlobalStorage&gt; </div>
+template&lt;typename T , typename _Data , typename _Container  = std::list&lt;Placeholder&lt;0&gt;&gt;, typename _Storage  = Threading::GlobalStorage, typename _Base  = ResourceLoaderInterface&lt;T, _Data, _Container, _Storage&gt;&gt; </div>
       <table class="memname">
         <tr>
-          <td class="memname">using <a class="el" href="struct_engine_1_1_resources_1_1_virtual_resource_loader_base.html">Engine::Resources::VirtualResourceLoaderBase</a>&lt; T, _Data, _Container, _Storage &gt;::Base =  <a class="el" href="struct_engine_1_1_resources_1_1_resource_loader_interface.html">ResourceLoaderInterface</a>&lt;T, _Data, _Container, _Storage&gt;</td>
+          <td class="memname">using <a class="el" href="struct_engine_1_1_resources_1_1_virtual_resource_loader_base.html">Engine::Resources::VirtualResourceLoaderBase</a>&lt; T, _Data, _Container, _Storage, _Base &gt;::Base =  _Base</td>
         </tr>
       </table>
 </div><div class="memdoc">
@@ -386,19 +391,19 @@ template&lt;typename T , typename _Data , typename _Container  = std::list&lt;Pl
 </div>
 </div>
 <h2 class="groupheader">Member Function Documentation</h2>
-<a id="acd5bca0dd903c288c1ddf5d1045d8b4e" name="acd5bca0dd903c288c1ddf5d1045d8b4e"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#acd5bca0dd903c288c1ddf5d1045d8b4e">&#9670;&#160;</a></span>get()</h2>
+<a id="a1c8f72ddbcbce67d7562e40a2765fbf7" name="a1c8f72ddbcbce67d7562e40a2765fbf7"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1c8f72ddbcbce67d7562e40a2765fbf7">&#9670;&#160;</a></span>get()</h2>
 
 <div class="memitem">
 <div class="memproto">
 <div class="memtemplate">
-template&lt;typename T , typename _Data , typename _Container  = std::list&lt;Placeholder&lt;0&gt;&gt;, typename _Storage  = Threading::GlobalStorage&gt; </div>
+template&lt;typename T , typename _Data , typename _Container  = std::list&lt;Placeholder&lt;0&gt;&gt;, typename _Storage  = Threading::GlobalStorage, typename _Base  = ResourceLoaderInterface&lt;T, _Data, _Container, _Storage&gt;&gt; </div>
 <table class="mlabels">
   <tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">static <a class="el" href="struct_engine_1_1_resources_1_1_resource_loader_interface_1_1_resource.html">Base::Resource</a> * <a class="el" href="struct_engine_1_1_resources_1_1_virtual_resource_loader_base.html">Engine::Resources::VirtualResourceLoaderBase</a>&lt; T, _Data, _Container, _Storage &gt;::get </td>
+          <td class="memname">static Base::Resource * <a class="el" href="struct_engine_1_1_resources_1_1_virtual_resource_loader_base.html">Engine::Resources::VirtualResourceLoaderBase</a>&lt; T, _Data, _Container, _Storage, _Base &gt;::get </td>
           <td>(</td>
           <td class="paramtype">std::string_view&#160;</td>
           <td class="paramname"><em>name</em>, </td>
@@ -407,7 +412,7 @@ template&lt;typename T , typename _Data , typename _Container  = std::list&lt;Pl
           <td class="paramkey"></td>
           <td></td>
           <td class="paramtype">T *&#160;</td>
-          <td class="paramname"><em>loader</em> = <code>&amp;<a class="el" href="struct_engine_1_1_resources_1_1_resource_loader_interface.html#a4864a12e80d8a1dd24d1c23464dbe4ac">Base::getSingleton</a>()</code>&#160;</td>
+          <td class="paramname"><em>loader</em> = <code>&amp;Base::getSingleton()</code>&#160;</td>
         </tr>
         <tr>
           <td></td>
@@ -424,211 +429,21 @@ template&lt;typename T , typename _Data , typename _Container  = std::list&lt;Pl
 
 </div>
 </div>
-<a id="a41e61ce0e5f190a23c7ad77b06782e85" name="a41e61ce0e5f190a23c7ad77b06782e85"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a41e61ce0e5f190a23c7ad77b06782e85">&#9670;&#160;</a></span>load() <span class="overload">[1/2]</span></h2>
+<a id="a43eacad681ac013c0a5ae8bd6d548396" name="a43eacad681ac013c0a5ae8bd6d548396"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a43eacad681ac013c0a5ae8bd6d548396">&#9670;&#160;</a></span>getOrCreateManual()</h2>
 
 <div class="memitem">
 <div class="memproto">
 <div class="memtemplate">
-template&lt;typename T , typename _Data , typename _Container  = std::list&lt;Placeholder&lt;0&gt;&gt;, typename _Storage  = Threading::GlobalStorage&gt; </div>
+template&lt;typename T , typename _Data , typename _Container  = std::list&lt;Placeholder&lt;0&gt;&gt;, typename _Storage  = Threading::GlobalStorage, typename _Base  = ResourceLoaderInterface&lt;T, _Data, _Container, _Storage&gt;&gt; </div>
+<div class="memtemplate">
+template&lt;typename C  = Base::Ctor&gt; </div>
 <table class="mlabels">
   <tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">static <a class="el" href="struct_engine_1_1_resources_1_1_resource_loader_interface.html#abbfbdb55d2443fa8aca1cfd5246a97aa">Base::Handle</a> <a class="el" href="struct_engine_1_1_resources_1_1_virtual_resource_loader_base.html">Engine::Resources::VirtualResourceLoaderBase</a>&lt; T, _Data, _Container, _Storage &gt;::load </td>
-          <td>(</td>
-          <td class="paramtype">std::string_view&#160;</td>
-          <td class="paramname"><em>name</em>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">T *&#160;</td>
-          <td class="paramname"><em>loader</em> = <code>&amp;<a class="el" href="struct_engine_1_1_resources_1_1_resource_loader_interface.html#a4864a12e80d8a1dd24d1c23464dbe4ac">Base::getSingleton</a>()</code>&#160;</td>
-        </tr>
-        <tr>
-          <td></td>
-          <td>)</td>
-          <td></td><td></td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">static</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-
-</div>
-</div>
-<a id="a12cce6170fe8b2947a2dd4726c0a85ca" name="a12cce6170fe8b2947a2dd4726c0a85ca"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a12cce6170fe8b2947a2dd4726c0a85ca">&#9670;&#160;</a></span>load() <span class="overload">[2/2]</span></h2>
-
-<div class="memitem">
-<div class="memproto">
-<div class="memtemplate">
-template&lt;typename T , typename _Data , typename _Container  = std::list&lt;Placeholder&lt;0&gt;&gt;, typename _Storage  = Threading::GlobalStorage&gt; </div>
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname">static <a class="el" href="struct_engine_1_1_resources_1_1_resource_loader_interface.html#abbfbdb55d2443fa8aca1cfd5246a97aa">Base::Handle</a> <a class="el" href="struct_engine_1_1_resources_1_1_virtual_resource_loader_base.html">Engine::Resources::VirtualResourceLoaderBase</a>&lt; T, _Data, _Container, _Storage &gt;::load </td>
-          <td>(</td>
-          <td class="paramtype">typename <a class="el" href="struct_engine_1_1_resources_1_1_resource_loader_interface_1_1_resource.html">Base::Resource</a> *&#160;</td>
-          <td class="paramname"><em>resource</em>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">T *&#160;</td>
-          <td class="paramname"><em>loader</em> = <code>&amp;<a class="el" href="struct_engine_1_1_resources_1_1_resource_loader_interface.html#a4864a12e80d8a1dd24d1c23464dbe4ac">Base::getSingleton</a>()</code>&#160;</td>
-        </tr>
-        <tr>
-          <td></td>
-          <td>)</td>
-          <td></td><td></td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">static</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-
-</div>
-</div>
-<a id="a5fc26ae2a8c34ddecf243bfb76b1038d" name="a5fc26ae2a8c34ddecf243bfb76b1038d"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a5fc26ae2a8c34ddecf243bfb76b1038d">&#9670;&#160;</a></span>unload()</h2>
-
-<div class="memitem">
-<div class="memproto">
-<div class="memtemplate">
-template&lt;typename T , typename _Data , typename _Container  = std::list&lt;Placeholder&lt;0&gt;&gt;, typename _Storage  = Threading::GlobalStorage&gt; </div>
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname">static <a class="el" href="classvoid.html">void</a> <a class="el" href="struct_engine_1_1_resources_1_1_virtual_resource_loader_base.html">Engine::Resources::VirtualResourceLoaderBase</a>&lt; T, _Data, _Container, _Storage &gt;::unload </td>
-          <td>(</td>
-          <td class="paramtype">std::unique_ptr&lt; _Data &gt;&#160;</td>
-          <td class="paramname"><em>ptr</em>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">T *&#160;</td>
-          <td class="paramname"><em>loader</em> = <code>&amp;<a class="el" href="struct_engine_1_1_resources_1_1_resource_loader_interface.html#a4864a12e80d8a1dd24d1c23464dbe4ac">Base::getSingleton</a>()</code>&#160;</td>
-        </tr>
-        <tr>
-          <td></td>
-          <td>)</td>
-          <td></td><td></td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">static</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-
-</div>
-</div>
-<a id="ad717a90f8fd2d2071d467955258a3a68" name="ad717a90f8fd2d2071d467955258a3a68"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ad717a90f8fd2d2071d467955258a3a68">&#9670;&#160;</a></span>resetHandle()</h2>
-
-<div class="memitem">
-<div class="memproto">
-<div class="memtemplate">
-template&lt;typename T , typename _Data , typename _Container  = std::list&lt;Placeholder&lt;0&gt;&gt;, typename _Storage  = Threading::GlobalStorage&gt; </div>
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname">static <a class="el" href="classvoid.html">void</a> <a class="el" href="struct_engine_1_1_resources_1_1_virtual_resource_loader_base.html">Engine::Resources::VirtualResourceLoaderBase</a>&lt; T, _Data, _Container, _Storage &gt;::resetHandle </td>
-          <td>(</td>
-          <td class="paramtype">const typename <a class="el" href="struct_engine_1_1_resources_1_1_resource_loader_interface.html#abbfbdb55d2443fa8aca1cfd5246a97aa">Base::Handle</a> &amp;&#160;</td>
-          <td class="paramname"><em>handle</em>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">T *&#160;</td>
-          <td class="paramname"><em>loader</em> = <code>&amp;<a class="el" href="struct_engine_1_1_resources_1_1_resource_loader_interface.html#a4864a12e80d8a1dd24d1c23464dbe4ac">Base::getSingleton</a>()</code>&#160;</td>
-        </tr>
-        <tr>
-          <td></td>
-          <td>)</td>
-          <td></td><td></td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">static</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-
-</div>
-</div>
-<a id="a17d72048330342d0fdac4e7001006c93" name="a17d72048330342d0fdac4e7001006c93"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a17d72048330342d0fdac4e7001006c93">&#9670;&#160;</a></span>refreshHandle()</h2>
-
-<div class="memitem">
-<div class="memproto">
-<div class="memtemplate">
-template&lt;typename T , typename _Data , typename _Container  = std::list&lt;Placeholder&lt;0&gt;&gt;, typename _Storage  = Threading::GlobalStorage&gt; </div>
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname">static <a class="el" href="struct_engine_1_1_resources_1_1_resource_loader_interface.html#abbfbdb55d2443fa8aca1cfd5246a97aa">Base::Handle</a> <a class="el" href="struct_engine_1_1_resources_1_1_virtual_resource_loader_base.html">Engine::Resources::VirtualResourceLoaderBase</a>&lt; T, _Data, _Container, _Storage &gt;::refreshHandle </td>
-          <td>(</td>
-          <td class="paramtype">const typename <a class="el" href="struct_engine_1_1_resources_1_1_resource_loader_interface.html#abbfbdb55d2443fa8aca1cfd5246a97aa">Base::Handle</a> &amp;&#160;</td>
-          <td class="paramname"><em>handle</em>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">T *&#160;</td>
-          <td class="paramname"><em>loader</em> = <code>&amp;<a class="el" href="struct_engine_1_1_resources_1_1_resource_loader_interface.html#a4864a12e80d8a1dd24d1c23464dbe4ac">Base::getSingleton</a>()</code>&#160;</td>
-        </tr>
-        <tr>
-          <td></td>
-          <td>)</td>
-          <td></td><td></td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">static</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-
-</div>
-</div>
-<a id="ab81f3f19cd583743c68bedc1c1bc7f79" name="ab81f3f19cd583743c68bedc1c1bc7f79"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ab81f3f19cd583743c68bedc1c1bc7f79">&#9670;&#160;</a></span>loadManual()</h2>
-
-<div class="memitem">
-<div class="memproto">
-<div class="memtemplate">
-template&lt;typename T , typename _Data , typename _Container  = std::list&lt;Placeholder&lt;0&gt;&gt;, typename _Storage  = Threading::GlobalStorage&gt; </div>
-<div class="memtemplate">
-template&lt;typename C  = typename Base::Ctor&gt; </div>
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname">static <a class="el" href="struct_engine_1_1_resources_1_1_resource_loader_interface.html#abbfbdb55d2443fa8aca1cfd5246a97aa">Base::Handle</a> <a class="el" href="struct_engine_1_1_resources_1_1_virtual_resource_loader_base.html">Engine::Resources::VirtualResourceLoaderBase</a>&lt; T, _Data, _Container, _Storage &gt;::loadManual </td>
+          <td class="memname">static Base::Resource * <a class="el" href="struct_engine_1_1_resources_1_1_virtual_resource_loader_base.html">Engine::Resources::VirtualResourceLoaderBase</a>&lt; T, _Data, _Container, _Storage, _Base &gt;::getOrCreateManual </td>
           <td>(</td>
           <td class="paramtype">std::string_view&#160;</td>
           <td class="paramname"><em>name</em>, </td>
@@ -649,7 +464,7 @@ template&lt;typename C  = typename Base::Ctor&gt; </div>
           <td class="paramkey"></td>
           <td></td>
           <td class="paramtype">T *&#160;</td>
-          <td class="paramname"><em>loader</em> = <code>&amp;<a class="el" href="struct_engine_1_1_resources_1_1_resource_loader_interface.html#a4864a12e80d8a1dd24d1c23464dbe4ac">Base::getSingleton</a>()</code>&#160;</td>
+          <td class="paramname"><em>loader</em> = <code>&amp;Base::getSingleton()</code>&#160;</td>
         </tr>
         <tr>
           <td></td>
@@ -666,13 +481,255 @@ template&lt;typename C  = typename Base::Ctor&gt; </div>
 
 </div>
 </div>
-<a id="a752aaa2e3dbdf4f6b9e0529389e482c5" name="a752aaa2e3dbdf4f6b9e0529389e482c5"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a752aaa2e3dbdf4f6b9e0529389e482c5">&#9670;&#160;</a></span>loadUnnamed()</h2>
+<a id="a756da2bcadcee3a4c9cbe265900895cf" name="a756da2bcadcee3a4c9cbe265900895cf"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a756da2bcadcee3a4c9cbe265900895cf">&#9670;&#160;</a></span>load() <span class="overload">[1/2]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
 <div class="memtemplate">
-template&lt;typename T , typename _Data , typename _Container  = std::list&lt;Placeholder&lt;0&gt;&gt;, typename _Storage  = Threading::GlobalStorage&gt; </div>
+template&lt;typename T , typename _Data , typename _Container  = std::list&lt;Placeholder&lt;0&gt;&gt;, typename _Storage  = Threading::GlobalStorage, typename _Base  = ResourceLoaderInterface&lt;T, _Data, _Container, _Storage&gt;&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">static Base::Handle <a class="el" href="struct_engine_1_1_resources_1_1_virtual_resource_loader_base.html">Engine::Resources::VirtualResourceLoaderBase</a>&lt; T, _Data, _Container, _Storage, _Base &gt;::load </td>
+          <td>(</td>
+          <td class="paramtype">std::string_view&#160;</td>
+          <td class="paramname"><em>name</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">T *&#160;</td>
+          <td class="paramname"><em>loader</em> = <code>&amp;Base::getSingleton()</code>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a3cb72d5d6b11079dd79a073297d3522e" name="a3cb72d5d6b11079dd79a073297d3522e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3cb72d5d6b11079dd79a073297d3522e">&#9670;&#160;</a></span>load() <span class="overload">[2/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T , typename _Data , typename _Container  = std::list&lt;Placeholder&lt;0&gt;&gt;, typename _Storage  = Threading::GlobalStorage, typename _Base  = ResourceLoaderInterface&lt;T, _Data, _Container, _Storage&gt;&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">static Base::Handle <a class="el" href="struct_engine_1_1_resources_1_1_virtual_resource_loader_base.html">Engine::Resources::VirtualResourceLoaderBase</a>&lt; T, _Data, _Container, _Storage, _Base &gt;::load </td>
+          <td>(</td>
+          <td class="paramtype">typename Base::Resource *&#160;</td>
+          <td class="paramname"><em>resource</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">T *&#160;</td>
+          <td class="paramname"><em>loader</em> = <code>&amp;Base::getSingleton()</code>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="ac152702146a7d096cc41945f17b4985a" name="ac152702146a7d096cc41945f17b4985a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac152702146a7d096cc41945f17b4985a">&#9670;&#160;</a></span>unload()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T , typename _Data , typename _Container  = std::list&lt;Placeholder&lt;0&gt;&gt;, typename _Storage  = Threading::GlobalStorage, typename _Base  = ResourceLoaderInterface&lt;T, _Data, _Container, _Storage&gt;&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">static <a class="el" href="classvoid.html">void</a> <a class="el" href="struct_engine_1_1_resources_1_1_virtual_resource_loader_base.html">Engine::Resources::VirtualResourceLoaderBase</a>&lt; T, _Data, _Container, _Storage, _Base &gt;::unload </td>
+          <td>(</td>
+          <td class="paramtype">std::unique_ptr&lt; _Data &gt;&#160;</td>
+          <td class="paramname"><em>ptr</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">T *&#160;</td>
+          <td class="paramname"><em>loader</em> = <code>&amp;Base::getSingleton()</code>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="ad184ce37d797c67c8b8d1e588cb658d7" name="ad184ce37d797c67c8b8d1e588cb658d7"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad184ce37d797c67c8b8d1e588cb658d7">&#9670;&#160;</a></span>resetHandle()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T , typename _Data , typename _Container  = std::list&lt;Placeholder&lt;0&gt;&gt;, typename _Storage  = Threading::GlobalStorage, typename _Base  = ResourceLoaderInterface&lt;T, _Data, _Container, _Storage&gt;&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">static <a class="el" href="classvoid.html">void</a> <a class="el" href="struct_engine_1_1_resources_1_1_virtual_resource_loader_base.html">Engine::Resources::VirtualResourceLoaderBase</a>&lt; T, _Data, _Container, _Storage, _Base &gt;::resetHandle </td>
+          <td>(</td>
+          <td class="paramtype">const typename Base::Handle &amp;&#160;</td>
+          <td class="paramname"><em>handle</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">T *&#160;</td>
+          <td class="paramname"><em>loader</em> = <code>&amp;Base::getSingleton()</code>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a39004560825bee2f85de5cab4ac199be" name="a39004560825bee2f85de5cab4ac199be"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a39004560825bee2f85de5cab4ac199be">&#9670;&#160;</a></span>refreshHandle()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T , typename _Data , typename _Container  = std::list&lt;Placeholder&lt;0&gt;&gt;, typename _Storage  = Threading::GlobalStorage, typename _Base  = ResourceLoaderInterface&lt;T, _Data, _Container, _Storage&gt;&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">static Base::Handle <a class="el" href="struct_engine_1_1_resources_1_1_virtual_resource_loader_base.html">Engine::Resources::VirtualResourceLoaderBase</a>&lt; T, _Data, _Container, _Storage, _Base &gt;::refreshHandle </td>
+          <td>(</td>
+          <td class="paramtype">const typename Base::Handle &amp;&#160;</td>
+          <td class="paramname"><em>handle</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">T *&#160;</td>
+          <td class="paramname"><em>loader</em> = <code>&amp;Base::getSingleton()</code>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a58990348f56c634eaf10fcec36bf26ff" name="a58990348f56c634eaf10fcec36bf26ff"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a58990348f56c634eaf10fcec36bf26ff">&#9670;&#160;</a></span>loadManual()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T , typename _Data , typename _Container  = std::list&lt;Placeholder&lt;0&gt;&gt;, typename _Storage  = Threading::GlobalStorage, typename _Base  = ResourceLoaderInterface&lt;T, _Data, _Container, _Storage&gt;&gt; </div>
+<div class="memtemplate">
+template&lt;typename C  = typename Base::Ctor&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">static Base::Handle <a class="el" href="struct_engine_1_1_resources_1_1_virtual_resource_loader_base.html">Engine::Resources::VirtualResourceLoaderBase</a>&lt; T, _Data, _Container, _Storage, _Base &gt;::loadManual </td>
+          <td>(</td>
+          <td class="paramtype">std::string_view&#160;</td>
+          <td class="paramname"><em>name</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="struct_engine_1_1_platform_1_1_filesystem_1_1_path.html">Platform::Filesystem::Path</a> &amp;&#160;</td>
+          <td class="paramname"><em>path</em> = <code>{}</code>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">C &amp;&amp;&#160;</td>
+          <td class="paramname"><em>ctor</em> = <code>{}</code>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">T *&#160;</td>
+          <td class="paramname"><em>loader</em> = <code>&amp;Base::getSingleton()</code>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a9954515c5a2d137548a8884046f8dda5" name="a9954515c5a2d137548a8884046f8dda5"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9954515c5a2d137548a8884046f8dda5">&#9670;&#160;</a></span>loadUnnamed()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T , typename _Data , typename _Container  = std::list&lt;Placeholder&lt;0&gt;&gt;, typename _Storage  = Threading::GlobalStorage, typename _Base  = ResourceLoaderInterface&lt;T, _Data, _Container, _Storage&gt;&gt; </div>
 <div class="memtemplate">
 template&lt;typename C &gt; </div>
 <table class="mlabels">
@@ -680,7 +737,7 @@ template&lt;typename C &gt; </div>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">static <a class="el" href="struct_engine_1_1_resources_1_1_resource_loader_interface.html#abbfbdb55d2443fa8aca1cfd5246a97aa">Base::Handle</a> <a class="el" href="struct_engine_1_1_resources_1_1_virtual_resource_loader_base.html">Engine::Resources::VirtualResourceLoaderBase</a>&lt; T, _Data, _Container, _Storage &gt;::loadUnnamed </td>
+          <td class="memname">static Base::Handle <a class="el" href="struct_engine_1_1_resources_1_1_virtual_resource_loader_base.html">Engine::Resources::VirtualResourceLoaderBase</a>&lt; T, _Data, _Container, _Storage, _Base &gt;::loadUnnamed </td>
           <td>(</td>
           <td class="paramtype">C &amp;&amp;&#160;</td>
           <td class="paramname"><em>ctor</em>, </td>
@@ -689,7 +746,7 @@ template&lt;typename C &gt; </div>
           <td class="paramkey"></td>
           <td></td>
           <td class="paramtype">T *&#160;</td>
-          <td class="paramname"><em>loader</em> = <code>&amp;<a class="el" href="struct_engine_1_1_resources_1_1_resource_loader_interface.html#a4864a12e80d8a1dd24d1c23464dbe4ac">Base::getSingleton</a>()</code>&#160;</td>
+          <td class="paramname"><em>loader</em> = <code>&amp;Base::getSingleton()</code>&#160;</td>
         </tr>
         <tr>
           <td></td>
@@ -706,21 +763,21 @@ template&lt;typename C &gt; </div>
 
 </div>
 </div>
-<a id="a80fb0ea6fbf8528fc130595311796358" name="a80fb0ea6fbf8528fc130595311796358"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a80fb0ea6fbf8528fc130595311796358">&#9670;&#160;</a></span>getDataPtr()</h2>
+<a id="ae35eea7df03e111b4533e600a31974b9" name="ae35eea7df03e111b4533e600a31974b9"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae35eea7df03e111b4533e600a31974b9">&#9670;&#160;</a></span>getDataPtr()</h2>
 
 <div class="memitem">
 <div class="memproto">
 <div class="memtemplate">
-template&lt;typename T , typename _Data , typename _Container  = std::list&lt;Placeholder&lt;0&gt;&gt;, typename _Storage  = Threading::GlobalStorage&gt; </div>
+template&lt;typename T , typename _Data , typename _Container  = std::list&lt;Placeholder&lt;0&gt;&gt;, typename _Storage  = Threading::GlobalStorage, typename _Base  = ResourceLoaderInterface&lt;T, _Data, _Container, _Storage&gt;&gt; </div>
 <table class="mlabels">
   <tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">static <a class="el" href="struct_engine_1_1_resources_1_1_resource_loader_interface.html#a3f2da9272ebb2b9e1c13b607196abe8f">Base::Data</a> * <a class="el" href="struct_engine_1_1_resources_1_1_virtual_resource_loader_base.html">Engine::Resources::VirtualResourceLoaderBase</a>&lt; T, _Data, _Container, _Storage &gt;::getDataPtr </td>
+          <td class="memname">static Base::Data * <a class="el" href="struct_engine_1_1_resources_1_1_virtual_resource_loader_base.html">Engine::Resources::VirtualResourceLoaderBase</a>&lt; T, _Data, _Container, _Storage, _Base &gt;::getDataPtr </td>
           <td>(</td>
-          <td class="paramtype">const typename <a class="el" href="struct_engine_1_1_resources_1_1_resource_loader_interface.html#abbfbdb55d2443fa8aca1cfd5246a97aa">Base::Handle</a> &amp;&#160;</td>
+          <td class="paramtype">const typename Base::Handle &amp;&#160;</td>
           <td class="paramname"><em>handle</em>, </td>
         </tr>
         <tr>
@@ -750,21 +807,21 @@ template&lt;typename T , typename _Data , typename _Container  = std::list&lt;Pl
 
 </div>
 </div>
-<a id="a6c7cd8e31cfd272f9ea02399fa339b37" name="a6c7cd8e31cfd272f9ea02399fa339b37"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a6c7cd8e31cfd272f9ea02399fa339b37">&#9670;&#160;</a></span>getInfo()</h2>
+<a id="ae79d3219d38be310fa50e349ffa49c3d" name="ae79d3219d38be310fa50e349ffa49c3d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae79d3219d38be310fa50e349ffa49c3d">&#9670;&#160;</a></span>getInfo()</h2>
 
 <div class="memitem">
 <div class="memproto">
 <div class="memtemplate">
-template&lt;typename T , typename _Data , typename _Container  = std::list&lt;Placeholder&lt;0&gt;&gt;, typename _Storage  = Threading::GlobalStorage&gt; </div>
+template&lt;typename T , typename _Data , typename _Container  = std::list&lt;Placeholder&lt;0&gt;&gt;, typename _Storage  = Threading::GlobalStorage, typename _Base  = ResourceLoaderInterface&lt;T, _Data, _Container, _Storage&gt;&gt; </div>
 <table class="mlabels">
   <tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">static <a class="el" href="struct_engine_1_1_resources_1_1_resource_loader_interface.html#a0c3b0b0ec838339a868b963868c42111">Base::ResourceDataInfo</a> * <a class="el" href="struct_engine_1_1_resources_1_1_virtual_resource_loader_base.html">Engine::Resources::VirtualResourceLoaderBase</a>&lt; T, _Data, _Container, _Storage &gt;::getInfo </td>
+          <td class="memname">static Base::ResourceDataInfo * <a class="el" href="struct_engine_1_1_resources_1_1_virtual_resource_loader_base.html">Engine::Resources::VirtualResourceLoaderBase</a>&lt; T, _Data, _Container, _Storage, _Base &gt;::getInfo </td>
           <td>(</td>
-          <td class="paramtype">const typename <a class="el" href="struct_engine_1_1_resources_1_1_resource_loader_interface.html#abbfbdb55d2443fa8aca1cfd5246a97aa">Base::Handle</a> &amp;&#160;</td>
+          <td class="paramtype">const typename Base::Handle &amp;&#160;</td>
           <td class="paramname"><em>handle</em>, </td>
         </tr>
         <tr>
@@ -788,21 +845,21 @@ template&lt;typename T , typename _Data , typename _Container  = std::list&lt;Pl
 
 </div>
 </div>
-<a id="a4f8f95a4ef5317661e7a1d1d5adc6359" name="a4f8f95a4ef5317661e7a1d1d5adc6359"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a4f8f95a4ef5317661e7a1d1d5adc6359">&#9670;&#160;</a></span>getControl()</h2>
+<a id="a87a4ff3ed06d7d862219bb9359d9019e" name="a87a4ff3ed06d7d862219bb9359d9019e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a87a4ff3ed06d7d862219bb9359d9019e">&#9670;&#160;</a></span>getControl()</h2>
 
 <div class="memitem">
 <div class="memproto">
 <div class="memtemplate">
-template&lt;typename T , typename _Data , typename _Container  = std::list&lt;Placeholder&lt;0&gt;&gt;, typename _Storage  = Threading::GlobalStorage&gt; </div>
+template&lt;typename T , typename _Data , typename _Container  = std::list&lt;Placeholder&lt;0&gt;&gt;, typename _Storage  = Threading::GlobalStorage, typename _Base  = ResourceLoaderInterface&lt;T, _Data, _Container, _Storage&gt;&gt; </div>
 <table class="mlabels">
   <tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">static <a class="el" href="struct_engine_1_1_resources_1_1_resource_control.html">ResourceControl</a> * <a class="el" href="struct_engine_1_1_resources_1_1_virtual_resource_loader_base.html">Engine::Resources::VirtualResourceLoaderBase</a>&lt; T, _Data, _Container, _Storage &gt;::getControl </td>
+          <td class="memname">static <a class="el" href="struct_engine_1_1_resources_1_1_resource_control.html">ResourceControl</a> * <a class="el" href="struct_engine_1_1_resources_1_1_virtual_resource_loader_base.html">Engine::Resources::VirtualResourceLoaderBase</a>&lt; T, _Data, _Container, _Storage, _Base &gt;::getControl </td>
           <td>(</td>
-          <td class="paramtype">const typename <a class="el" href="struct_engine_1_1_resources_1_1_resource_loader_interface.html#abbfbdb55d2443fa8aca1cfd5246a97aa">Base::Handle</a> &amp;&#160;</td>
+          <td class="paramtype">const typename Base::Handle &amp;&#160;</td>
           <td class="paramname"><em>handle</em>, </td>
         </tr>
         <tr>
@@ -826,19 +883,19 @@ template&lt;typename T , typename _Data , typename _Container  = std::list&lt;Pl
 
 </div>
 </div>
-<a id="a68b063947a33c929b8baf90863a1749a" name="a68b063947a33c929b8baf90863a1749a"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a68b063947a33c929b8baf90863a1749a">&#9670;&#160;</a></span>resourceTypes()</h2>
+<a id="a64a52939e9e5f1d0b45a45cddfd42d70" name="a64a52939e9e5f1d0b45a45cddfd42d70"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a64a52939e9e5f1d0b45a45cddfd42d70">&#9670;&#160;</a></span>resourceTypes()</h2>
 
 <div class="memitem">
 <div class="memproto">
 <div class="memtemplate">
-template&lt;typename T , typename _Data , typename _Container  = std::list&lt;Placeholder&lt;0&gt;&gt;, typename _Storage  = Threading::GlobalStorage&gt; </div>
+template&lt;typename T , typename _Data , typename _Container  = std::list&lt;Placeholder&lt;0&gt;&gt;, typename _Storage  = Threading::GlobalStorage, typename _Base  = ResourceLoaderInterface&lt;T, _Data, _Container, _Storage&gt;&gt; </div>
 <table class="mlabels">
   <tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">virtual std::vector&lt; const <a class="el" href="struct_engine_1_1_reflect_1_1_meta_table.html">Reflect::MetaTable</a> * &gt; <a class="el" href="struct_engine_1_1_resources_1_1_virtual_resource_loader_base.html">Engine::Resources::VirtualResourceLoaderBase</a>&lt; T, _Data, _Container, _Storage &gt;::resourceTypes </td>
+          <td class="memname">virtual std::vector&lt; const <a class="el" href="struct_engine_1_1_reflect_1_1_meta_table.html">Reflect::MetaTable</a> * &gt; <a class="el" href="struct_engine_1_1_resources_1_1_virtual_resource_loader_base.html">Engine::Resources::VirtualResourceLoaderBase</a>&lt; T, _Data, _Container, _Storage, _Base &gt;::resourceTypes </td>
           <td>(</td>
           <td class="paramname"></td><td>)</td>
           <td> const</td>
@@ -853,19 +910,19 @@ template&lt;typename T , typename _Data , typename _Container  = std::list&lt;Pl
 
 </div>
 </div>
-<a id="a05e0522b221eb25956f07be59618186f" name="a05e0522b221eb25956f07be59618186f"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a05e0522b221eb25956f07be59618186f">&#9670;&#160;</a></span>loadManualVImpl()</h2>
+<a id="af3cf58079b6d3d6c7b1bb022c9095431" name="af3cf58079b6d3d6c7b1bb022c9095431"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af3cf58079b6d3d6c7b1bb022c9095431">&#9670;&#160;</a></span>loadManualVImpl()</h2>
 
 <div class="memitem">
 <div class="memproto">
 <div class="memtemplate">
-template&lt;typename T , typename _Data , typename _Container  = std::list&lt;Placeholder&lt;0&gt;&gt;, typename _Storage  = Threading::GlobalStorage&gt; </div>
+template&lt;typename T , typename _Data , typename _Container  = std::list&lt;Placeholder&lt;0&gt;&gt;, typename _Storage  = Threading::GlobalStorage, typename _Base  = ResourceLoaderInterface&lt;T, _Data, _Container, _Storage&gt;&gt; </div>
 <table class="mlabels">
   <tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">virtual <a class="el" href="struct_engine_1_1_resources_1_1_resource_loader_interface.html#abbfbdb55d2443fa8aca1cfd5246a97aa">Base::Handle</a> <a class="el" href="struct_engine_1_1_resources_1_1_virtual_resource_loader_base.html">Engine::Resources::VirtualResourceLoaderBase</a>&lt; T, _Data, _Container, _Storage &gt;::loadManualVImpl </td>
+          <td class="memname">virtual Base::Handle <a class="el" href="struct_engine_1_1_resources_1_1_virtual_resource_loader_base.html">Engine::Resources::VirtualResourceLoaderBase</a>&lt; T, _Data, _Container, _Storage, _Base &gt;::loadManualVImpl </td>
           <td>(</td>
           <td class="paramtype">std::string_view&#160;</td>
           <td class="paramname"><em>name</em>, </td>
@@ -879,7 +936,7 @@ template&lt;typename T , typename _Data , typename _Container  = std::list&lt;Pl
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">typename <a class="el" href="struct_engine_1_1_resources_1_1_resource_loader_interface.html#aa7d53f8578cf9cd08e5d5a8fa3d1f810">Base::Ctor</a>&#160;</td>
+          <td class="paramtype">typename Base::Ctor&#160;</td>
           <td class="paramname"><em>ctor</em> = <code>{}</code>&#160;</td>
         </tr>
         <tr>
@@ -897,21 +954,21 @@ template&lt;typename T , typename _Data , typename _Container  = std::list&lt;Pl
 
 </div>
 </div>
-<a id="a5518735f3bee6b671924e5c5ec486aa7" name="a5518735f3bee6b671924e5c5ec486aa7"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a5518735f3bee6b671924e5c5ec486aa7">&#9670;&#160;</a></span>loadUnnamedVImpl()</h2>
+<a id="a2d02963a2a533bb4fd2160cc5bfbef04" name="a2d02963a2a533bb4fd2160cc5bfbef04"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2d02963a2a533bb4fd2160cc5bfbef04">&#9670;&#160;</a></span>loadUnnamedVImpl()</h2>
 
 <div class="memitem">
 <div class="memproto">
 <div class="memtemplate">
-template&lt;typename T , typename _Data , typename _Container  = std::list&lt;Placeholder&lt;0&gt;&gt;, typename _Storage  = Threading::GlobalStorage&gt; </div>
+template&lt;typename T , typename _Data , typename _Container  = std::list&lt;Placeholder&lt;0&gt;&gt;, typename _Storage  = Threading::GlobalStorage, typename _Base  = ResourceLoaderInterface&lt;T, _Data, _Container, _Storage&gt;&gt; </div>
 <table class="mlabels">
   <tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">virtual <a class="el" href="struct_engine_1_1_resources_1_1_resource_loader_interface.html#abbfbdb55d2443fa8aca1cfd5246a97aa">Base::Handle</a> <a class="el" href="struct_engine_1_1_resources_1_1_virtual_resource_loader_base.html">Engine::Resources::VirtualResourceLoaderBase</a>&lt; T, _Data, _Container, _Storage &gt;::loadUnnamedVImpl </td>
+          <td class="memname">virtual Base::Handle <a class="el" href="struct_engine_1_1_resources_1_1_virtual_resource_loader_base.html">Engine::Resources::VirtualResourceLoaderBase</a>&lt; T, _Data, _Container, _Storage, _Base &gt;::loadUnnamedVImpl </td>
           <td>(</td>
-          <td class="paramtype">typename <a class="el" href="struct_engine_1_1_resources_1_1_resource_loader_interface.html#aa7d53f8578cf9cd08e5d5a8fa3d1f810">Base::Ctor</a>&#160;</td>
+          <td class="paramtype">typename Base::Ctor&#160;</td>
           <td class="paramname"><em>ctor</em></td><td>)</td>
           <td></td>
         </tr>
@@ -925,19 +982,19 @@ template&lt;typename T , typename _Data , typename _Container  = std::list&lt;Pl
 
 </div>
 </div>
-<a id="af6bf97bc40705a04d6abb72b69da48ba" name="af6bf97bc40705a04d6abb72b69da48ba"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#af6bf97bc40705a04d6abb72b69da48ba">&#9670;&#160;</a></span>getVImpl()</h2>
+<a id="a2644ded167e70914d274992aef711726" name="a2644ded167e70914d274992aef711726"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2644ded167e70914d274992aef711726">&#9670;&#160;</a></span>getVImpl()</h2>
 
 <div class="memitem">
 <div class="memproto">
 <div class="memtemplate">
-template&lt;typename T , typename _Data , typename _Container  = std::list&lt;Placeholder&lt;0&gt;&gt;, typename _Storage  = Threading::GlobalStorage&gt; </div>
+template&lt;typename T , typename _Data , typename _Container  = std::list&lt;Placeholder&lt;0&gt;&gt;, typename _Storage  = Threading::GlobalStorage, typename _Base  = ResourceLoaderInterface&lt;T, _Data, _Container, _Storage&gt;&gt; </div>
 <table class="mlabels">
   <tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">virtual <a class="el" href="struct_engine_1_1_resources_1_1_resource_loader_interface_1_1_resource.html">Base::Resource</a> * <a class="el" href="struct_engine_1_1_resources_1_1_virtual_resource_loader_base.html">Engine::Resources::VirtualResourceLoaderBase</a>&lt; T, _Data, _Container, _Storage &gt;::getVImpl </td>
+          <td class="memname">virtual Base::Resource * <a class="el" href="struct_engine_1_1_resources_1_1_virtual_resource_loader_base.html">Engine::Resources::VirtualResourceLoaderBase</a>&lt; T, _Data, _Container, _Storage, _Base &gt;::getVImpl </td>
           <td>(</td>
           <td class="paramtype">std::string_view&#160;</td>
           <td class="paramname"><em>name</em></td><td>)</td>
@@ -953,19 +1010,63 @@ template&lt;typename T , typename _Data , typename _Container  = std::list&lt;Pl
 
 </div>
 </div>
-<a id="a8365d6e24a460b4a1119e0e003795419" name="a8365d6e24a460b4a1119e0e003795419"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a8365d6e24a460b4a1119e0e003795419">&#9670;&#160;</a></span>loadVImpl() <span class="overload">[1/2]</span></h2>
+<a id="a222f2ef6a6bda8504c52e05c0f780a72" name="a222f2ef6a6bda8504c52e05c0f780a72"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a222f2ef6a6bda8504c52e05c0f780a72">&#9670;&#160;</a></span>getOrCreateManualVImpl()</h2>
 
 <div class="memitem">
 <div class="memproto">
 <div class="memtemplate">
-template&lt;typename T , typename _Data , typename _Container  = std::list&lt;Placeholder&lt;0&gt;&gt;, typename _Storage  = Threading::GlobalStorage&gt; </div>
+template&lt;typename T , typename _Data , typename _Container  = std::list&lt;Placeholder&lt;0&gt;&gt;, typename _Storage  = Threading::GlobalStorage, typename _Base  = ResourceLoaderInterface&lt;T, _Data, _Container, _Storage&gt;&gt; </div>
 <table class="mlabels">
   <tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">virtual <a class="el" href="struct_engine_1_1_resources_1_1_resource_loader_interface.html#abbfbdb55d2443fa8aca1cfd5246a97aa">Base::Handle</a> <a class="el" href="struct_engine_1_1_resources_1_1_virtual_resource_loader_base.html">Engine::Resources::VirtualResourceLoaderBase</a>&lt; T, _Data, _Container, _Storage &gt;::loadVImpl </td>
+          <td class="memname">virtual Base::Resource * <a class="el" href="struct_engine_1_1_resources_1_1_virtual_resource_loader_base.html">Engine::Resources::VirtualResourceLoaderBase</a>&lt; T, _Data, _Container, _Storage, _Base &gt;::getOrCreateManualVImpl </td>
+          <td>(</td>
+          <td class="paramtype">std::string_view&#160;</td>
+          <td class="paramname"><em>name</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="struct_engine_1_1_platform_1_1_filesystem_1_1_path.html">Platform::Filesystem::Path</a> &amp;&#160;</td>
+          <td class="paramname"><em>path</em> = <code>{}</code>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">typename Base::Ctor&#160;</td>
+          <td class="paramname"><em>ctor</em> = <code>{}</code>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">pure virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a956addfb622b13bfde8a00a6d76981b0" name="a956addfb622b13bfde8a00a6d76981b0"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a956addfb622b13bfde8a00a6d76981b0">&#9670;&#160;</a></span>loadVImpl() <span class="overload">[1/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T , typename _Data , typename _Container  = std::list&lt;Placeholder&lt;0&gt;&gt;, typename _Storage  = Threading::GlobalStorage, typename _Base  = ResourceLoaderInterface&lt;T, _Data, _Container, _Storage&gt;&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">virtual Base::Handle <a class="el" href="struct_engine_1_1_resources_1_1_virtual_resource_loader_base.html">Engine::Resources::VirtualResourceLoaderBase</a>&lt; T, _Data, _Container, _Storage, _Base &gt;::loadVImpl </td>
           <td>(</td>
           <td class="paramtype">std::string_view&#160;</td>
           <td class="paramname"><em>name</em></td><td>)</td>
@@ -981,21 +1082,21 @@ template&lt;typename T , typename _Data , typename _Container  = std::list&lt;Pl
 
 </div>
 </div>
-<a id="ab6350b18b9eddd8b9b7e8de27297eff7" name="ab6350b18b9eddd8b9b7e8de27297eff7"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ab6350b18b9eddd8b9b7e8de27297eff7">&#9670;&#160;</a></span>loadVImpl() <span class="overload">[2/2]</span></h2>
+<a id="a3ffbe4ca23cbd0aaeed6ee37f46ad6eb" name="a3ffbe4ca23cbd0aaeed6ee37f46ad6eb"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3ffbe4ca23cbd0aaeed6ee37f46ad6eb">&#9670;&#160;</a></span>loadVImpl() <span class="overload">[2/2]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
 <div class="memtemplate">
-template&lt;typename T , typename _Data , typename _Container  = std::list&lt;Placeholder&lt;0&gt;&gt;, typename _Storage  = Threading::GlobalStorage&gt; </div>
+template&lt;typename T , typename _Data , typename _Container  = std::list&lt;Placeholder&lt;0&gt;&gt;, typename _Storage  = Threading::GlobalStorage, typename _Base  = ResourceLoaderInterface&lt;T, _Data, _Container, _Storage&gt;&gt; </div>
 <table class="mlabels">
   <tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">virtual <a class="el" href="struct_engine_1_1_resources_1_1_resource_loader_interface.html#abbfbdb55d2443fa8aca1cfd5246a97aa">Base::Handle</a> <a class="el" href="struct_engine_1_1_resources_1_1_virtual_resource_loader_base.html">Engine::Resources::VirtualResourceLoaderBase</a>&lt; T, _Data, _Container, _Storage &gt;::loadVImpl </td>
+          <td class="memname">virtual Base::Handle <a class="el" href="struct_engine_1_1_resources_1_1_virtual_resource_loader_base.html">Engine::Resources::VirtualResourceLoaderBase</a>&lt; T, _Data, _Container, _Storage, _Base &gt;::loadVImpl </td>
           <td>(</td>
-          <td class="paramtype">typename <a class="el" href="struct_engine_1_1_resources_1_1_resource_loader_interface_1_1_resource.html">Base::Resource</a> *&#160;</td>
+          <td class="paramtype">typename Base::Resource *&#160;</td>
           <td class="paramname"><em>resource</em></td><td>)</td>
           <td></td>
         </tr>
@@ -1009,19 +1110,19 @@ template&lt;typename T , typename _Data , typename _Container  = std::list&lt;Pl
 
 </div>
 </div>
-<a id="af1d7960096361c9f67de8b1992b60f13" name="af1d7960096361c9f67de8b1992b60f13"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#af1d7960096361c9f67de8b1992b60f13">&#9670;&#160;</a></span>unloadVImpl()</h2>
+<a id="a0d1846f7c058e3741dd7097b4e14b5f1" name="a0d1846f7c058e3741dd7097b4e14b5f1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0d1846f7c058e3741dd7097b4e14b5f1">&#9670;&#160;</a></span>unloadVImpl()</h2>
 
 <div class="memitem">
 <div class="memproto">
 <div class="memtemplate">
-template&lt;typename T , typename _Data , typename _Container  = std::list&lt;Placeholder&lt;0&gt;&gt;, typename _Storage  = Threading::GlobalStorage&gt; </div>
+template&lt;typename T , typename _Data , typename _Container  = std::list&lt;Placeholder&lt;0&gt;&gt;, typename _Storage  = Threading::GlobalStorage, typename _Base  = ResourceLoaderInterface&lt;T, _Data, _Container, _Storage&gt;&gt; </div>
 <table class="mlabels">
   <tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">virtual <a class="el" href="classvoid.html">void</a> <a class="el" href="struct_engine_1_1_resources_1_1_virtual_resource_loader_base.html">Engine::Resources::VirtualResourceLoaderBase</a>&lt; T, _Data, _Container, _Storage &gt;::unloadVImpl </td>
+          <td class="memname">virtual <a class="el" href="classvoid.html">void</a> <a class="el" href="struct_engine_1_1_resources_1_1_virtual_resource_loader_base.html">Engine::Resources::VirtualResourceLoaderBase</a>&lt; T, _Data, _Container, _Storage, _Base &gt;::unloadVImpl </td>
           <td>(</td>
           <td class="paramtype">std::unique_ptr&lt; _Data &gt;&#160;</td>
           <td class="paramname"><em>ptr</em></td><td>)</td>
@@ -1037,21 +1138,21 @@ template&lt;typename T , typename _Data , typename _Container  = std::list&lt;Pl
 
 </div>
 </div>
-<a id="a088f942e4df63c5f8b5c7f0e2261a043" name="a088f942e4df63c5f8b5c7f0e2261a043"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a088f942e4df63c5f8b5c7f0e2261a043">&#9670;&#160;</a></span>resetHandleVImpl()</h2>
+<a id="a3269d50b651f4d219238eae8d9b60fca" name="a3269d50b651f4d219238eae8d9b60fca"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3269d50b651f4d219238eae8d9b60fca">&#9670;&#160;</a></span>resetHandleVImpl()</h2>
 
 <div class="memitem">
 <div class="memproto">
 <div class="memtemplate">
-template&lt;typename T , typename _Data , typename _Container  = std::list&lt;Placeholder&lt;0&gt;&gt;, typename _Storage  = Threading::GlobalStorage&gt; </div>
+template&lt;typename T , typename _Data , typename _Container  = std::list&lt;Placeholder&lt;0&gt;&gt;, typename _Storage  = Threading::GlobalStorage, typename _Base  = ResourceLoaderInterface&lt;T, _Data, _Container, _Storage&gt;&gt; </div>
 <table class="mlabels">
   <tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">virtual <a class="el" href="classvoid.html">void</a> <a class="el" href="struct_engine_1_1_resources_1_1_virtual_resource_loader_base.html">Engine::Resources::VirtualResourceLoaderBase</a>&lt; T, _Data, _Container, _Storage &gt;::resetHandleVImpl </td>
+          <td class="memname">virtual <a class="el" href="classvoid.html">void</a> <a class="el" href="struct_engine_1_1_resources_1_1_virtual_resource_loader_base.html">Engine::Resources::VirtualResourceLoaderBase</a>&lt; T, _Data, _Container, _Storage, _Base &gt;::resetHandleVImpl </td>
           <td>(</td>
-          <td class="paramtype">const typename <a class="el" href="struct_engine_1_1_resources_1_1_resource_loader_interface.html#abbfbdb55d2443fa8aca1cfd5246a97aa">Base::Handle</a> &amp;&#160;</td>
+          <td class="paramtype">const typename Base::Handle &amp;&#160;</td>
           <td class="paramname"><em>handle</em></td><td>)</td>
           <td></td>
         </tr>
@@ -1065,21 +1166,21 @@ template&lt;typename T , typename _Data , typename _Container  = std::list&lt;Pl
 
 </div>
 </div>
-<a id="a4e8b7c580f65c4bb0abc27ccda6239c4" name="a4e8b7c580f65c4bb0abc27ccda6239c4"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a4e8b7c580f65c4bb0abc27ccda6239c4">&#9670;&#160;</a></span>refreshHandleVImpl()</h2>
+<a id="a35be224abdeafa8dd87b8ff1b1ed738e" name="a35be224abdeafa8dd87b8ff1b1ed738e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a35be224abdeafa8dd87b8ff1b1ed738e">&#9670;&#160;</a></span>refreshHandleVImpl()</h2>
 
 <div class="memitem">
 <div class="memproto">
 <div class="memtemplate">
-template&lt;typename T , typename _Data , typename _Container  = std::list&lt;Placeholder&lt;0&gt;&gt;, typename _Storage  = Threading::GlobalStorage&gt; </div>
+template&lt;typename T , typename _Data , typename _Container  = std::list&lt;Placeholder&lt;0&gt;&gt;, typename _Storage  = Threading::GlobalStorage, typename _Base  = ResourceLoaderInterface&lt;T, _Data, _Container, _Storage&gt;&gt; </div>
 <table class="mlabels">
   <tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">virtual <a class="el" href="struct_engine_1_1_resources_1_1_resource_loader_interface.html#abbfbdb55d2443fa8aca1cfd5246a97aa">Base::Handle</a> <a class="el" href="struct_engine_1_1_resources_1_1_virtual_resource_loader_base.html">Engine::Resources::VirtualResourceLoaderBase</a>&lt; T, _Data, _Container, _Storage &gt;::refreshHandleVImpl </td>
+          <td class="memname">virtual Base::Handle <a class="el" href="struct_engine_1_1_resources_1_1_virtual_resource_loader_base.html">Engine::Resources::VirtualResourceLoaderBase</a>&lt; T, _Data, _Container, _Storage, _Base &gt;::refreshHandleVImpl </td>
           <td>(</td>
-          <td class="paramtype">const typename <a class="el" href="struct_engine_1_1_resources_1_1_resource_loader_interface.html#abbfbdb55d2443fa8aca1cfd5246a97aa">Base::Handle</a> &amp;&#160;</td>
+          <td class="paramtype">const typename Base::Handle &amp;&#160;</td>
           <td class="paramname"><em>handle</em></td><td>)</td>
           <td></td>
         </tr>
@@ -1093,21 +1194,21 @@ template&lt;typename T , typename _Data , typename _Container  = std::list&lt;Pl
 
 </div>
 </div>
-<a id="ab20ae33aa04a0c00518266f07d3bb86e" name="ab20ae33aa04a0c00518266f07d3bb86e"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ab20ae33aa04a0c00518266f07d3bb86e">&#9670;&#160;</a></span>getDataPtrVImpl()</h2>
+<a id="a27ab5ee7f6dd28a209627800831d2a91" name="a27ab5ee7f6dd28a209627800831d2a91"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a27ab5ee7f6dd28a209627800831d2a91">&#9670;&#160;</a></span>getDataPtrVImpl()</h2>
 
 <div class="memitem">
 <div class="memproto">
 <div class="memtemplate">
-template&lt;typename T , typename _Data , typename _Container  = std::list&lt;Placeholder&lt;0&gt;&gt;, typename _Storage  = Threading::GlobalStorage&gt; </div>
+template&lt;typename T , typename _Data , typename _Container  = std::list&lt;Placeholder&lt;0&gt;&gt;, typename _Storage  = Threading::GlobalStorage, typename _Base  = ResourceLoaderInterface&lt;T, _Data, _Container, _Storage&gt;&gt; </div>
 <table class="mlabels">
   <tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">virtual <a class="el" href="struct_engine_1_1_resources_1_1_resource_loader_interface.html#a3f2da9272ebb2b9e1c13b607196abe8f">Base::Data</a> * <a class="el" href="struct_engine_1_1_resources_1_1_virtual_resource_loader_base.html">Engine::Resources::VirtualResourceLoaderBase</a>&lt; T, _Data, _Container, _Storage &gt;::getDataPtrVImpl </td>
+          <td class="memname">virtual Base::Data * <a class="el" href="struct_engine_1_1_resources_1_1_virtual_resource_loader_base.html">Engine::Resources::VirtualResourceLoaderBase</a>&lt; T, _Data, _Container, _Storage, _Base &gt;::getDataPtrVImpl </td>
           <td>(</td>
-          <td class="paramtype">const typename <a class="el" href="struct_engine_1_1_resources_1_1_resource_loader_interface.html#abbfbdb55d2443fa8aca1cfd5246a97aa">Base::Handle</a> &amp;&#160;</td>
+          <td class="paramtype">const typename Base::Handle &amp;&#160;</td>
           <td class="paramname"><em>handle</em>, </td>
         </tr>
         <tr>
@@ -1131,21 +1232,21 @@ template&lt;typename T , typename _Data , typename _Container  = std::list&lt;Pl
 
 </div>
 </div>
-<a id="a7493cd028b525aa69dad00b4c08f7825" name="a7493cd028b525aa69dad00b4c08f7825"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a7493cd028b525aa69dad00b4c08f7825">&#9670;&#160;</a></span>getInfoVImpl()</h2>
+<a id="ab2964155861d45bcf3aef3c7bf1a4cd7" name="ab2964155861d45bcf3aef3c7bf1a4cd7"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab2964155861d45bcf3aef3c7bf1a4cd7">&#9670;&#160;</a></span>getInfoVImpl()</h2>
 
 <div class="memitem">
 <div class="memproto">
 <div class="memtemplate">
-template&lt;typename T , typename _Data , typename _Container  = std::list&lt;Placeholder&lt;0&gt;&gt;, typename _Storage  = Threading::GlobalStorage&gt; </div>
+template&lt;typename T , typename _Data , typename _Container  = std::list&lt;Placeholder&lt;0&gt;&gt;, typename _Storage  = Threading::GlobalStorage, typename _Base  = ResourceLoaderInterface&lt;T, _Data, _Container, _Storage&gt;&gt; </div>
 <table class="mlabels">
   <tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">virtual <a class="el" href="struct_engine_1_1_resources_1_1_resource_loader_interface.html#a0c3b0b0ec838339a868b963868c42111">Base::ResourceDataInfo</a> * <a class="el" href="struct_engine_1_1_resources_1_1_virtual_resource_loader_base.html">Engine::Resources::VirtualResourceLoaderBase</a>&lt; T, _Data, _Container, _Storage &gt;::getInfoVImpl </td>
+          <td class="memname">virtual Base::ResourceDataInfo * <a class="el" href="struct_engine_1_1_resources_1_1_virtual_resource_loader_base.html">Engine::Resources::VirtualResourceLoaderBase</a>&lt; T, _Data, _Container, _Storage, _Base &gt;::getInfoVImpl </td>
           <td>(</td>
-          <td class="paramtype">const typename <a class="el" href="struct_engine_1_1_resources_1_1_resource_loader_interface.html#abbfbdb55d2443fa8aca1cfd5246a97aa">Base::Handle</a> &amp;&#160;</td>
+          <td class="paramtype">const typename Base::Handle &amp;&#160;</td>
           <td class="paramname"><em>handle</em></td><td>)</td>
           <td></td>
         </tr>
@@ -1159,21 +1260,21 @@ template&lt;typename T , typename _Data , typename _Container  = std::list&lt;Pl
 
 </div>
 </div>
-<a id="a290bbb7ab9c11581ce51705d3d9fd7a2" name="a290bbb7ab9c11581ce51705d3d9fd7a2"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a290bbb7ab9c11581ce51705d3d9fd7a2">&#9670;&#160;</a></span>getControlVImpl()</h2>
+<a id="aa8fbc172df695ffb711c79ab524a2f92" name="aa8fbc172df695ffb711c79ab524a2f92"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa8fbc172df695ffb711c79ab524a2f92">&#9670;&#160;</a></span>getControlVImpl()</h2>
 
 <div class="memitem">
 <div class="memproto">
 <div class="memtemplate">
-template&lt;typename T , typename _Data , typename _Container  = std::list&lt;Placeholder&lt;0&gt;&gt;, typename _Storage  = Threading::GlobalStorage&gt; </div>
+template&lt;typename T , typename _Data , typename _Container  = std::list&lt;Placeholder&lt;0&gt;&gt;, typename _Storage  = Threading::GlobalStorage, typename _Base  = ResourceLoaderInterface&lt;T, _Data, _Container, _Storage&gt;&gt; </div>
 <table class="mlabels">
   <tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">virtual <a class="el" href="struct_engine_1_1_resources_1_1_resource_control.html">ResourceControl</a> * <a class="el" href="struct_engine_1_1_resources_1_1_virtual_resource_loader_base.html">Engine::Resources::VirtualResourceLoaderBase</a>&lt; T, _Data, _Container, _Storage &gt;::getControlVImpl </td>
+          <td class="memname">virtual <a class="el" href="struct_engine_1_1_resources_1_1_resource_control.html">ResourceControl</a> * <a class="el" href="struct_engine_1_1_resources_1_1_virtual_resource_loader_base.html">Engine::Resources::VirtualResourceLoaderBase</a>&lt; T, _Data, _Container, _Storage, _Base &gt;::getControlVImpl </td>
           <td>(</td>
-          <td class="paramtype">const typename <a class="el" href="struct_engine_1_1_resources_1_1_resource_loader_interface.html#abbfbdb55d2443fa8aca1cfd5246a97aa">Base::Handle</a> &amp;&#160;</td>
+          <td class="paramtype">const typename Base::Handle &amp;&#160;</td>
           <td class="paramname"><em>handle</em></td><td>)</td>
           <td></td>
         </tr>
@@ -1193,7 +1294,7 @@ template&lt;typename T , typename _Data , typename _Container  = std::list&lt;Pl
 </div><!-- contents -->
 <!-- start footer part -->
 <hr class="footer"/><address class="footer"><small>
-Generated on Fri Dec 11 2026 14:30:44 for Madgine - Doxygen Documentation by&#160;<a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.5
+Generated on Tue Dec 15 2026 10:38:06 for Madgine - Doxygen Documentation by&#160;<a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.5
 </small></address>
 </body>
 </html>

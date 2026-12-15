@@ -161,13 +161,13 @@
 <li class="toctree-l2"><a class="reference internal" href="../../../plugins/renderer/directx12/docs/directx12.html">DirectX12</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../plugins/behavior/handler/docs/handler.html">Handler</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../plugins/resources/imageloader/docs/imageloader.html">ImageLoader</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../../plugins/resources/meshloader/docs/meshloader.html">MeshLoader</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../plugins/behavior/nodegraph/docs/nodegraph.html">NodeGraph</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../plugins/audio/oboe/docs/oboeapi.html">Oboe</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../plugins/renderer/opengl/docs/opengl.html">OpenGL</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../plugins/audio/portaudio/docs/portaudioapi.html">PortAudio</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../plugins/behavior/python3/docs/python3.html">Python3</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../plugins/renderer/api/docs/render.html">Render</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../plugins/resources/renderloaders/docs/renderloaders.html">RenderLoaders</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../plugins/resources/api/docs/resources.html">Resources</a><ul>
 <li class="toctree-l3"><a class="reference internal" href="../../../plugins/resources/api/docs/resources.html#resource-types">Resource-Types</a><ul>
 <li class="toctree-l4"><a class="reference internal" href="../../../plugins/resources/api/docs/resources.html#resourceloader">ResourceLoader</a></li>
@@ -294,7 +294,6 @@ $(function() {
 <div class="header">
   <div class="summary">
 <a href="#namespaces">Namespaces</a> &#124;
-<a href="#define-members">Macros</a> &#124;
 <a href="#var-members">Variables</a>  </div>
   <div class="headertitle"><div class="title">pipelineloader.cpp File Reference</div></div>
 </div><!--header-->
@@ -314,39 +313,15 @@ Namespaces</h2></td></tr>
 <tr class="memitem:namespace_engine_1_1_render"><td class="memItemLeft" align="right" valign="top">namespace &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespace_engine_1_1_render.html">Engine::Render</a></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
-<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="define-members" name="define-members"></a>
-Macros</h2></td></tr>
-<tr class="memitem:a64abe90a531b478a491e1088041e6b7e"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="pipelineloader_8cpp.html#a64abe90a531b478a491e1088041e6b7e">CACHED_SHADER</a>(Object)&#160;&#160;&#160;static <a class="el" href="struct_engine_1_1_guard.html">Engine::Guard</a> sGuard##__LINE__ { []() { <a class="el" href="struct_engine_1_1_render_1_1_shader_cache.html#a89214e02b3a2d6235e323578b72944ed">Engine::Render::ShaderCache::registerShader</a>([]() -&gt; <a class="el" href="struct_engine_1_1_render_1_1_shader_object_ptr.html">Engine::Render::ShaderObjectPtr</a> { return Object; }); } };</td></tr>
-<tr class="separator:a64abe90a531b478a491e1088041e6b7e"><td class="memSeparator" colspan="2">&#160;</td></tr>
-</table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="var-members" name="var-members"></a>
 Variables</h2></td></tr>
 <tr class="memitem:a0e6d637cf8ff4d1383da1ef94a7fc34e"><td class="memItemLeft" align="right" valign="top">Core::Parameter&lt; std::string &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespace_engine_1_1_render.html#a0e6d637cf8ff4d1383da1ef94a7fc34e">Engine::Render::shadergenTarget</a> { { &quot;--shadergen-target&quot; }, &quot;&quot;, &quot;Specifies the target format for shader code generation during resource baking.&quot; }</td></tr>
 <tr class="separator:a0e6d637cf8ff4d1383da1ef94a7fc34e"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
-<h2 class="groupheader">Macro Definition Documentation</h2>
-<a id="a64abe90a531b478a491e1088041e6b7e" name="a64abe90a531b478a491e1088041e6b7e"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a64abe90a531b478a491e1088041e6b7e">&#9670;&#160;</a></span>CACHED_SHADER</h2>
-
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname">#define CACHED_SHADER</td>
-          <td>(</td>
-          <td class="paramtype">&#160;</td>
-          <td class="paramname">Object</td><td>)</td>
-          <td>&#160;&#160;&#160;static <a class="el" href="struct_engine_1_1_guard.html">Engine::Guard</a> sGuard##__LINE__ { []() { <a class="el" href="struct_engine_1_1_render_1_1_shader_cache.html#a89214e02b3a2d6235e323578b72944ed">Engine::Render::ShaderCache::registerShader</a>([]() -&gt; <a class="el" href="struct_engine_1_1_render_1_1_shader_object_ptr.html">Engine::Render::ShaderObjectPtr</a> { return Object; }); } };</td>
-        </tr>
-      </table>
-</div><div class="memdoc">
-
-</div>
-</div>
 </div><!-- contents -->
 <!-- start footer part -->
 <hr class="footer"/><address class="footer"><small>
-Generated on Fri Dec 11 2026 14:30:40 for Madgine - Doxygen Documentation by&#160;<a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.5
+Generated on Tue Dec 15 2026 10:38:02 for Madgine - Doxygen Documentation by&#160;<a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.5
 </small></address>
 </body>
 </html>

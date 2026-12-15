@@ -163,13 +163,13 @@
 <li class="toctree-l2"><a class="reference internal" href="../../../plugins/renderer/directx12/docs/directx12.html">DirectX12</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../plugins/behavior/handler/docs/handler.html">Handler</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../plugins/resources/imageloader/docs/imageloader.html">ImageLoader</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../../plugins/resources/meshloader/docs/meshloader.html">MeshLoader</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../plugins/behavior/nodegraph/docs/nodegraph.html">NodeGraph</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../plugins/audio/oboe/docs/oboeapi.html">Oboe</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../plugins/renderer/opengl/docs/opengl.html">OpenGL</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../plugins/audio/portaudio/docs/portaudioapi.html">PortAudio</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../plugins/behavior/python3/docs/python3.html">Python3</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../plugins/renderer/api/docs/render.html">Render</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../plugins/resources/renderloaders/docs/renderloaders.html">RenderLoaders</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../plugins/resources/api/docs/resources.html">Resources</a><ul>
 <li class="toctree-l3"><a class="reference internal" href="../../../plugins/resources/api/docs/resources.html#resource-types">Resource-Types</a><ul>
 <li class="toctree-l4"><a class="reference internal" href="../../../plugins/resources/api/docs/resources.html#resourceloader">ResourceLoader</a></li>
@@ -311,7 +311,7 @@ $(function() {
 <li>targetSubresourceIndex()&#160;:&#160;<a class="el" href="struct_engine_1_1_render_1_1_point_shadow_render_pass.html#ac2bc91e9e11e380f643e5c66ede68a47">Engine::Render::PointShadowRenderPass</a>, <a class="el" href="struct_engine_1_1_render_1_1_render_pass.html#a95cd5c6422bb3a19171d6c7622283d32">Engine::Render::RenderPass</a></li>
 <li>Task()&#160;:&#160;<a class="el" href="struct_engine_1_1_threading_1_1_task.html#a42de15f3dbff795cd5fc5f20015d1552">Engine::Threading::Task&lt; _T, Immediate &gt;</a></li>
 <li>TaskAwaiterGuard()&#160;:&#160;<a class="el" href="struct_engine_1_1_threading_1_1_task_awaiter_guard.html#a8dc8b8e682ed2464e0de64fe1058ca49">Engine::Threading::TaskAwaiterGuard&lt; Awaiter &gt;</a></li>
-<li>TaskFuture()&#160;:&#160;<a class="el" href="struct_engine_1_1_threading_1_1_task_future.html#af9c3d210e292235d70272a877eb0fbf3">Engine::Threading::TaskFuture&lt; T &gt;</a>, <a class="el" href="struct_engine_1_1_threading_1_1_task_future_3_01void_01_4.html#aacf4bbbdd8d7bee9decd1a2da9296f23">Engine::Threading::TaskFuture&lt; void &gt;</a></li>
+<li>TaskFuture()&#160;:&#160;<a class="el" href="struct_engine_1_1_threading_1_1_task_future.html#a2104fbf79c3ba250fa38282000eb6945">Engine::Threading::TaskFuture&lt; T &gt;</a>, <a class="el" href="struct_engine_1_1_threading_1_1_task_future_3_01void_01_4.html#aacf4bbbdd8d7bee9decd1a2da9296f23">Engine::Threading::TaskFuture&lt; void &gt;</a></li>
 <li>TaskFutureAwaitable()&#160;:&#160;<a class="el" href="struct_engine_1_1_threading_1_1_task_future_awaitable.html#a0c4c09ccdc231afaf64791e52b300e0a">Engine::Threading::TaskFutureAwaitable&lt; T &gt;</a></li>
 <li>TaskHandle()&#160;:&#160;<a class="el" href="struct_engine_1_1_threading_1_1_task_handle.html#addd640c000cbe0bb6504211b08ee2192">Engine::Threading::TaskHandle</a></li>
 <li>taskInFlightCount()&#160;:&#160;<a class="el" href="struct_engine_1_1_threading_1_1_task_queue.html#af1df47a8dee2d63890f3855fbab5933c">Engine::Threading::TaskQueue</a></li>
@@ -342,19 +342,17 @@ $(function() {
 <li>then()&#160;:&#160;<a class="el" href="struct_engine_1_1_threading_1_1_task.html#a8e57badb5183de9f5f6bfc9fcd297908">Engine::Threading::Task&lt; _T, Immediate &gt;</a>, <a class="el" href="struct_engine_1_1_threading_1_1_task_future.html#a7dfb3145fd7a5511fb74235a093ac543">Engine::Threading::TaskFuture&lt; T &gt;</a>, <a class="el" href="struct_engine_1_1_threading_1_1_task_future_3_01void_01_4.html#a193402297094ded615bca0c6e91377c4">Engine::Threading::TaskFuture&lt; void &gt;</a></li>
 <li>then_return()&#160;:&#160;<a class="el" href="struct_engine_1_1_threading_1_1_task_promise_base.html#a31fc61e643fb9bffb6e48d7cc37fbf02">Engine::Threading::TaskPromiseBase</a></li>
 <li>then_task()&#160;:&#160;<a class="el" href="struct_engine_1_1_threading_1_1_task_future.html#a4fb533b2fc047b3d2ff9560b2602bd4b">Engine::Threading::TaskFuture&lt; T &gt;</a>, <a class="el" href="struct_engine_1_1_threading_1_1_task_future_3_01void_01_4.html#ac98f5e31df5d7c642736a2bff9885f1b">Engine::Threading::TaskFuture&lt; void &gt;</a></li>
-<li>ThreadData()&#160;:&#160;<a class="el" href="struct_engine_1_1_platform_1_1_thread_data.html#a238880fa52f29b32c0ed10d85f734359">Engine::Platform::ThreadData</a></li>
 <li>tick()&#160;:&#160;<a class="el" href="struct_engine_1_1_execution_1_1_interval_clock.html#a79d5be514099d6ff75258c9098b9b513">Engine::Execution::IntervalClock&lt; Timepoint &gt;</a></li>
 <li>time_since_epoch()&#160;:&#160;<a class="el" href="struct_engine_1_1_threading_1_1_custom_timepoint.html#aef40f62491826460813dc6ce7bc847bd">Engine::Threading::CustomTimepoint</a></li>
 <li>TimeOut()&#160;:&#160;<a class="el" href="struct_engine_1_1_time_out.html#a51789d187acd957f043e9d25c2e11772">Engine::TimeOut</a></li>
 <li>timestamp()&#160;:&#160;<a class="el" href="struct_engine_1_1_render_1_1_shader_object_base.html#aa74cd30eb1a9c4badd6ebc716339d2fd">Engine::Render::ShaderObjectBase</a></li>
-<li>TinyVector()&#160;:&#160;<a class="el" href="struct_engine_1_1_containers_1_1_tiny_vector.html#aeb14ea932cd92e78f132ab59cc3b7f0e">Engine::Containers::TinyVector&lt; T &gt;</a></li>
+<li>TinyVector()&#160;:&#160;<a class="el" href="struct_engine_1_1_containers_1_1_tiny_vector.html#a182d12a6f8986ede21ee5a52a5d302ea">Engine::Containers::TinyVector&lt; T &gt;</a></li>
 <li>title()&#160;:&#160;<a class="el" href="struct_engine_1_1_platform_1_1_window_1_1_o_s_window.html#a2178628b67d8705a10aa139ba20a90a5">Engine::Platform::Window::OSWindow</a></li>
 <li>to_cmp_type()&#160;:&#160;<a class="el" href="struct_engine_1_1comparator__traits_3_01_key_compare_3_01___ty_01_4_01_4.html#a6b351b5eb46ecaf27816f57ecac8403a">Engine::comparator_traits&lt; KeyCompare&lt; _Ty &gt; &gt;</a>, <a class="el" href="struct_engine_1_1_core_1_1_main_window_component_comparator_1_1traits.html#a5ec2fd444cd352d149ce1b5d8f3542e0">Engine::Core::MainWindowComponentComparator::traits</a></li>
 <li>toArgumentList()&#160;:&#160;<a class="el" href="struct_engine_1_1_behavior_1_1_dynamic_parameter_tuple.html#a71eb2d9c3b764dfede56913fb3caba45">Engine::Behavior::DynamicParameterTuple</a>, <a class="el" href="struct_engine_1_1_behavior_1_1_parameter_tuple_base.html#aa087549eee390b22b7d0194abd02cd52">Engine::Behavior::ParameterTupleBase</a>, <a class="el" href="struct_engine_1_1_behavior_1_1_typed_parameter_tuple_instance.html#a0d7b86e99df88355f9ad2aaa6a7558ba">Engine::Behavior::TypedParameterTupleInstance&lt; Names, Ty &gt;</a></li>
 <li>toCtor()&#160;:&#160;<a class="el" href="struct_engine_1_1_resources_1_1_instance_loader_interface.html#ae4a3b9dd4173cf3985f8271221e7065e">Engine::Resources::InstanceLoaderInterface&lt; T, _Data, _Base &gt;</a>, <a class="el" href="struct_engine_1_1_resources_1_1_resource_loader_interface.html#a0b6916bed6873e9ac50ea9ceee6b1b11">Engine::Resources::ResourceLoaderInterface&lt; T, _Data, _Container, _Storage, _Base &gt;</a></li>
 <li>toDegrees()&#160;:&#160;<a class="el" href="struct_engine_1_1_math_1_1_quaternion.html#ac9b39ed0f0a040714894383d7cb14a96">Engine::Math::Quaternion</a></li>
-<li>toHLSL()&#160;:&#160;<a class="el" href="struct_engine_1_1_render_1_1_merged_shader_object.html#ab664820fb89ae856329c40a98b06381c">Engine::Render::MergedShaderObject&lt; R, In, ConstantBuffers &gt;</a>, <a class="el" href="struct_engine_1_1_render_1_1_shader_file_object_base.html#ad1735d9acae21ae2b13daa38fa61a3e4">Engine::Render::ShaderFileObjectBase</a>, <a class="el" href="struct_engine_1_1_render_1_1_shader_object_base.html#ae29394fc628d172f1b1203e9f2cfd558">Engine::Render::ShaderObjectBase</a></li>
-<li>toHLSLImpl()&#160;:&#160;<a class="el" href="struct_engine_1_1_render_1_1_merged_shader_object_base.html#ab5737a4fc5c021c05b44bf1c2b3cbd0b">Engine::Render::MergedShaderObjectBase</a></li>
+<li>toHLSL()&#160;:&#160;<a class="el" href="struct_engine_1_1_render_1_1_merged_shader_object.html#a1c8e5ed20dad7546effcace02b3d40fd">Engine::Render::MergedShaderObject</a>, <a class="el" href="struct_engine_1_1_render_1_1_shader_file_object_base.html#ad1735d9acae21ae2b13daa38fa61a3e4">Engine::Render::ShaderFileObjectBase</a>, <a class="el" href="struct_engine_1_1_render_1_1_shader_object_base.html#ae29394fc628d172f1b1203e9f2cfd558">Engine::Render::ShaderObjectBase</a></li>
 <li>toImpl()&#160;:&#160;<a class="el" href="struct_engine_1_1_debug_1_1_continuation.html#ae656337b8e920b3e0069c17913360ebc">Engine::Debug::Continuation</a></li>
 <li>ToMat3()&#160;:&#160;<a class="el" href="struct_engine_1_1_math_1_1_matrix4.html#ab49bb77ea8902137fbebd9baf909bd88">Engine::Math::Matrix4</a></li>
 <li>toMatrix()&#160;:&#160;<a class="el" href="struct_engine_1_1_math_1_1_quaternion.html#af5d54d8598eef9208feaaabb787ce8a1">Engine::Math::Quaternion</a></li>
@@ -363,7 +361,7 @@ $(function() {
 <li>ToolWindow()&#160;:&#160;<a class="el" href="struct_engine_1_1_core_1_1_tool_window.html#a0bcc0a67bcf4a72a14c3b915ae9d89e3">Engine::Core::ToolWindow</a></li>
 <li>top()&#160;:&#160;<a class="el" href="struct_engine_1_1_math_1_1_bounds.html#a5d078d94c925eabfad7cbec31d3d3005">Engine::Math::Bounds</a>, <a class="el" href="struct_engine_1_1_math_1_1_rect2.html#aaf4b53aef0f7dfdd23754fd1248859ac">Engine::Math::Rect2</a></li>
 <li>topLeft()&#160;:&#160;<a class="el" href="struct_engine_1_1_math_1_1_bounds.html#a01e1b0146aa3efd957e4f158f25f1d65">Engine::Math::Bounds</a></li>
-<li>TopLevelUnitBase()&#160;:&#160;<a class="el" href="struct_engine_1_1_serialize_1_1_top_level_unit_base.html#a9d9933d84c1493ecbf9f419e253146a2">Engine::Serialize::TopLevelUnitBase</a></li>
+<li>TopLevelUnitBase()&#160;:&#160;<a class="el" href="struct_engine_1_1_serialize_1_1_top_level_unit_base.html#a9058257f029877f61b2f64ec32885f61">Engine::Serialize::TopLevelUnitBase</a></li>
 <li>topLine()&#160;:&#160;<a class="el" href="struct_engine_1_1_math_1_1_rect2.html#a6cb238ba992a8391167c632a003abac6">Engine::Math::Rect2</a></li>
 <li>toPNG()&#160;:&#160;<a class="el" href="struct_engine_1_1_widgets_1_1_preprocessed_u_i_atlas.html#ae60961b9b6c22d37ad3d70de14a291b6">Engine::Widgets::PreprocessedUIAtlas</a></li>
 <li>topRight()&#160;:&#160;<a class="el" href="struct_engine_1_1_math_1_1_bounds.html#a4b12a56beaf23405f108616823460408">Engine::Math::Bounds</a>, <a class="el" href="struct_engine_1_1_math_1_1_rect2.html#aa4cf8e6c1d4b9e3501eaa838d427b762">Engine::Math::Rect2</a></li>
@@ -390,9 +388,10 @@ $(function() {
 <li>TypeAnnotation()&#160;:&#160;<a class="el" href="struct_engine_1_1_reflect_1_1_type_annotation.html#acf9dc5159fe6ebdd86924ad0eba15fc5">Engine::Reflect::TypeAnnotation</a>, <a class="el" href="struct_engine_1_1_serialize_1_1_type_annotation.html#a81add2f09b4f1f3c7b3c94eeebec3730">Engine::Serialize::TypeAnnotation</a></li>
 <li>typed()&#160;:&#160;<a class="el" href="struct_engine_1_1_reflect_1_1_binding_base.html#ae29b7ec52db0f59a576e476a9941f961">Engine::Reflect::BindingBase&lt; TypeInfo &gt;</a></li>
 <li>TypedBoundApiFunction()&#160;:&#160;<a class="el" href="struct_engine_1_1_reflect_1_1_typed_bound_api_function.html#a70ad9de193a87687c93b824c02e10ccd">Engine::Reflect::TypedBoundApiFunction&lt; f &gt;</a></li>
-<li>TypedByteBuffer()&#160;:&#160;<a class="el" href="struct_engine_1_1_memory_1_1_typed_byte_buffer.html#a53671a2a93d3924701315dd79211f09b">Engine::Memory::TypedByteBuffer&lt; Data &gt;</a></li>
+<li>TypedByteBuffer()&#160;:&#160;<a class="el" href="struct_engine_1_1_memory_1_1_typed_byte_buffer.html#abd82a956b76907bb30ed77677bfe2fae">Engine::Memory::TypedByteBuffer&lt; Data &gt;</a></li>
 <li>TypedPtr()&#160;:&#160;<a class="el" href="struct_engine_1_1_typed_ptr.html#ae8c177987908bdc6b37c17012460c4f0">Engine::TypedPtr</a></li>
 <li>typedResources()&#160;:&#160;<a class="el" href="struct_engine_1_1_resources_1_1_instance_loader_impl.html#ab20cf631d6ed556c2aa875b9bdab6b03">Engine::Resources::InstanceLoaderImpl&lt; T, _Data, _Base &gt;</a>, <a class="el" href="struct_engine_1_1_resources_1_1_resource_loader_base.html#a7d759de21968a1b9799f6e08055a26b0">Engine::Resources::ResourceLoaderBase</a>, <a class="el" href="struct_engine_1_1_resources_1_1_resource_loader_impl.html#a2c55a0baa861265340fa8ca03e7e7a18">Engine::Resources::ResourceLoaderImpl&lt; T, _Data, _Base &gt;</a></li>
+<li>TypedShaderObjectPtr()&#160;:&#160;<a class="el" href="struct_engine_1_1_render_1_1_typed_shader_object_ptr.html#a9589acbf591e614e0782f14aeab86c7a">Engine::Render::TypedShaderObjectPtr&lt; R, In, ResourceBlockTypePack, ConstantBuffers &gt;</a></li>
 <li>typeFace()&#160;:&#160;<a class="el" href="struct_engine_1_1_widgets_1_1_formatting_stack.html#a3aa16a78f51fbce25af3c6374d5f1f1f">Engine::Widgets::FormattingStack</a></li>
 <li>TypeIndex()&#160;:&#160;<a class="el" href="struct_engine_1_1_reflect_1_1_type_index.html#a29e67483a0ac1effd2720e8d33f88d78">Engine::Reflect::TypeIndex</a></li>
 <li>TypeInfo()&#160;:&#160;<a class="el" href="struct_engine_1_1_plugins_1_1_type_info.html#a1cd609a5cb30a6706e9866708a3ccf68">Engine::Plugins::TypeInfo</a></li>
@@ -401,7 +400,7 @@ $(function() {
 </div><!-- contents -->
 <!-- start footer part -->
 <hr class="footer"/><address class="footer"><small>
-Generated on Fri Dec 11 2026 14:30:46 for Madgine - Doxygen Documentation by&#160;<a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.5
+Generated on Tue Dec 15 2026 10:38:08 for Madgine - Doxygen Documentation by&#160;<a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.5
 </small></address>
 </body>
 </html>

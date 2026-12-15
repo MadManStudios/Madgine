@@ -46,7 +46,7 @@ if (edges && edges.length) {
         </defs>
 
 <script type="text/javascript">
-var viewWidth = 557;
+var viewWidth = 561;
 var viewHeight = 104;
 var sectionId = 'dynsection-1';
 </script>
@@ -58,59 +58,59 @@ var sectionId = 'dynsection-1';
 <g id="node1" class="node">
 <title>Node1</title>
 <g id="a_node1"><a xlink:title=" ">
-<polygon fill="#999999" stroke="#666666" points="361,-96 254,-96 254,-66 361,-66 361,-96"/>
-<text text-anchor="start" x="262" y="-84" font-family="Helvetica,sans-Serif" font-size="10.00">src/Platform/process</text>
-<text text-anchor="middle" x="307.5" y="-73" font-family="Helvetica,sans-Serif" font-size="10.00">/processapi.h</text>
+<polygon fill="#999999" stroke="#666666" points="365,-96 258,-96 258,-66 365,-66 365,-96"/>
+<text text-anchor="start" x="266" y="-84" font-family="Helvetica,sans-Serif" font-size="10.00">src/Platform/process</text>
+<text text-anchor="middle" x="311.5" y="-73" font-family="Helvetica,sans-Serif" font-size="10.00">/processapi.h</text>
 </a>
 </g>
 </g>
 <!-- Node2 -->
 <g id="node2" class="node">
 <title>Node2</title>
-<g id="a_node2"><a xlink:href="shadercache_8cpp.html" target="_top" xlink:title=" ">
-<polygon fill="white" stroke="#666666" points="179,-30 0,-30 0,0 179,0 179,-30"/>
+<g id="a_node2"><a xlink:href="pipelineloader_8cpp.html" target="_top" xlink:title=" ">
+<polygon fill="white" stroke="#666666" points="183,-30 0,-30 0,0 183,0 183,-30"/>
 <text text-anchor="start" x="8" y="-18" font-family="Helvetica,sans-Serif" font-size="10.00">plugins/renderer/api</text>
-<text text-anchor="middle" x="89.5" y="-7" font-family="Helvetica,sans-Serif" font-size="10.00">/src/Madgine/render/shadercache.cpp</text>
+<text text-anchor="middle" x="91.5" y="-7" font-family="Helvetica,sans-Serif" font-size="10.00">/src/Madgine/render/pipelineloader.cpp</text>
 </a>
 </g>
 </g>
 <!-- Node1&#45;&gt;Node2 -->
 <g id="edge1" class="edge">
 <title>Node1&#45;&gt;Node2</title>
-<path fill="none" stroke="#63b8ff" d="M247.49,-62.38C213.21,-52.32 170.77,-39.86 138.52,-30.39"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="246.27,-65.67 256.85,-65.13 248.24,-58.96 246.27,-65.67"/>
+<path fill="none" stroke="#63b8ff" d="M250.94,-62.38C216.34,-52.32 173.52,-39.86 140.97,-30.39"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="249.82,-65.7 260.4,-65.13 251.78,-58.98 249.82,-65.7"/>
 </g>
 <!-- Node3 -->
 <g id="node3" class="node">
 <title>Node3</title>
 <g id="a_node3"><a xlink:href="directx12vertexshaderloader_8cpp.html" target="_top" xlink:title=" ">
-<polygon fill="white" stroke="#666666" points="418,-30 197,-30 197,0 418,0 418,-30"/>
-<text text-anchor="start" x="205" y="-18" font-family="Helvetica,sans-Serif" font-size="10.00">plugins/renderer/directx12</text>
-<text text-anchor="middle" x="307.5" y="-7" font-family="Helvetica,sans-Serif" font-size="10.00">/src/DirectX12/directx12vertexshaderloader.cpp</text>
+<polygon fill="white" stroke="#666666" points="422,-30 201,-30 201,0 422,0 422,-30"/>
+<text text-anchor="start" x="209" y="-18" font-family="Helvetica,sans-Serif" font-size="10.00">plugins/renderer/directx12</text>
+<text text-anchor="middle" x="311.5" y="-7" font-family="Helvetica,sans-Serif" font-size="10.00">/src/DirectX12/directx12vertexshaderloader.cpp</text>
 </a>
 </g>
 </g>
 <!-- Node1&#45;&gt;Node3 -->
 <g id="edge2" class="edge">
 <title>Node1&#45;&gt;Node3</title>
-<path fill="none" stroke="#63b8ff" d="M307.5,-54.39C307.5,-46.13 307.5,-37.28 307.5,-30.16"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="304,-54.28 307.5,-64.28 311,-54.28 304,-54.28"/>
+<path fill="none" stroke="#63b8ff" d="M311.5,-54.39C311.5,-46.13 311.5,-37.28 311.5,-30.16"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="308,-54.28 311.5,-64.28 315,-54.28 308,-54.28"/>
 </g>
 <!-- Node4 -->
 <g id="node4" class="node">
 <title>Node4</title>
 <g id="a_node4"><a xlink:href="root_8cpp.html" target="_top" xlink:title=" ">
-<polygon fill="white" stroke="#666666" points="549,-30 436,-30 436,0 549,0 549,-30"/>
-<text text-anchor="start" x="444" y="-18" font-family="Helvetica,sans-Serif" font-size="10.00">plugins/root/api/src</text>
-<text text-anchor="middle" x="492.5" y="-7" font-family="Helvetica,sans-Serif" font-size="10.00">/Madgine/root/root.cpp</text>
+<polygon fill="white" stroke="#666666" points="553,-30 440,-30 440,0 553,0 553,-30"/>
+<text text-anchor="start" x="448" y="-18" font-family="Helvetica,sans-Serif" font-size="10.00">plugins/root/api/src</text>
+<text text-anchor="middle" x="496.5" y="-7" font-family="Helvetica,sans-Serif" font-size="10.00">/Madgine/root/root.cpp</text>
 </a>
 </g>
 </g>
 <!-- Node1&#45;&gt;Node4 -->
 <g id="edge3" class="edge">
 <title>Node1&#45;&gt;Node4</title>
-<path fill="none" stroke="#63b8ff" d="M359.72,-61.94C388.54,-51.97 423.84,-39.75 450.8,-30.43"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="358.75,-58.57 350.45,-65.14 361.04,-65.18 358.75,-58.57"/>
+<path fill="none" stroke="#63b8ff" d="M363.72,-61.94C392.54,-51.97 427.84,-39.75 454.8,-30.43"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="362.75,-58.57 354.45,-65.14 365.04,-65.18 362.75,-58.57"/>
 </g>
 </g>
 </svg>

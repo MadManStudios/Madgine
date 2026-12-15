@@ -161,13 +161,13 @@
 <li class="toctree-l2"><a class="reference internal" href="../../../plugins/renderer/directx12/docs/directx12.html">DirectX12</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../plugins/behavior/handler/docs/handler.html">Handler</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../plugins/resources/imageloader/docs/imageloader.html">ImageLoader</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../../plugins/resources/meshloader/docs/meshloader.html">MeshLoader</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../plugins/behavior/nodegraph/docs/nodegraph.html">NodeGraph</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../plugins/audio/oboe/docs/oboeapi.html">Oboe</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../plugins/renderer/opengl/docs/opengl.html">OpenGL</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../plugins/audio/portaudio/docs/portaudioapi.html">PortAudio</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../plugins/behavior/python3/docs/python3.html">Python3</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../plugins/renderer/api/docs/render.html">Render</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../plugins/resources/renderloaders/docs/renderloaders.html">RenderLoaders</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../plugins/resources/api/docs/resources.html">Resources</a><ul>
 <li class="toctree-l3"><a class="reference internal" href="../../../plugins/resources/api/docs/resources.html#resource-types">Resource-Types</a><ul>
 <li class="toctree-l4"><a class="reference internal" href="../../../plugins/resources/api/docs/resources.html#resourceloader">ResourceLoader</a></li>
@@ -311,8 +311,10 @@ Inheritance diagram for Engine::Render::RenderPass:</div>
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public Member Functions</h2></td></tr>
-<tr class="memitem:a3f48f7106a87c14a82d178f691351a43"><td class="memItemLeft" align="right" valign="top">virtual&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="struct_engine_1_1_render_1_1_render_pass.html#a3f48f7106a87c14a82d178f691351a43">~RenderPass</a> ()=default</td></tr>
-<tr class="separator:a3f48f7106a87c14a82d178f691351a43"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aafdcb78efb7a6f6c01bc714b2df47f84"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="struct_engine_1_1_render_1_1_render_pass.html#aafdcb78efb7a6f6c01bc714b2df47f84">RenderPass</a> ()</td></tr>
+<tr class="separator:aafdcb78efb7a6f6c01bc714b2df47f84"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a3f55a00cde4a9c6138f4270a303b0b28"><td class="memItemLeft" align="right" valign="top">virtual&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="struct_engine_1_1_render_1_1_render_pass.html#a3f55a00cde4a9c6138f4270a303b0b28">~RenderPass</a> ()</td></tr>
+<tr class="separator:a3f55a00cde4a9c6138f4270a303b0b28"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a9bf8ab2e40afcee724591bfa21d5b8a6"><td class="memItemLeft" align="right" valign="top">const std::vector&lt; <a class="el" href="struct_engine_1_1_render_1_1_render_data.html">RenderData</a> * &gt; &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="struct_engine_1_1_render_1_1_render_pass.html#a9bf8ab2e40afcee724591bfa21d5b8a6">dependencies</a> () const</td></tr>
 <tr class="separator:a9bf8ab2e40afcee724591bfa21d5b8a6"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:adf8d2bbdfba8e8147786f6a8e08c5206"><td class="memItemLeft" align="right" valign="top">virtual size_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="struct_engine_1_1_render_1_1_render_pass.html#adf8d2bbdfba8e8147786f6a8e08c5206">iterations</a> () const</td></tr>
@@ -351,17 +353,19 @@ Protected Member Functions</h2></td></tr>
 <tr class="separator:a9bb814447635eeee9642f4c8213f4042"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a88d63e477c496ea4e94de634f55943de"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classvoid.html">void</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="struct_engine_1_1_render_1_1_render_pass.html#a88d63e477c496ea4e94de634f55943de">removeDependency</a> (<a class="el" href="struct_engine_1_1_render_1_1_render_data.html">RenderData</a> *dep)</td></tr>
 <tr class="separator:a88d63e477c496ea4e94de634f55943de"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:aea0c047fde6108f4558f4b246d776110"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classvoid.html">void</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="struct_engine_1_1_render_1_1_render_pass.html#aea0c047fde6108f4558f4b246d776110">setupImpl</a> (<a class="el" href="struct_engine_1_1_render_1_1_render_target.html">RenderTarget</a> *target, <a class="el" href="struct_engine_1_1_render_1_1_shader_object_ptr.html">ShaderObjectPtr</a> vs, <a class="el" href="struct_engine_1_1_render_1_1_shader_object_ptr.html">ShaderObjectPtr</a> ps, std::vector&lt; size_t &gt; bufferSizes, bool depthChecking=true)</td></tr>
-<tr class="separator:aea0c047fde6108f4558f4b246d776110"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a1a629188eaa622840337dc189bbedef2"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classvoid.html">void</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="struct_engine_1_1_render_1_1_render_pass.html#a1a629188eaa622840337dc189bbedef2">setupImpl</a> (<a class="el" href="struct_engine_1_1_render_1_1_render_target.html">RenderTarget</a> *target, <a class="el" href="namespace_engine_1_1_render.html#a0143088dce7dcd9d6e14b33df51c677c">ShaderObjectPtr</a> vs, <a class="el" href="namespace_engine_1_1_render.html#a0143088dce7dcd9d6e14b33df51c677c">ShaderObjectPtr</a> ps, bool depthChecking=true)</td></tr>
+<tr class="separator:a1a629188eaa622840337dc189bbedef2"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pro-attribs" name="pro-attribs"></a>
 Protected Attributes</h2></td></tr>
-<tr class="memitem:ab11687ad9479443010b07863d2da95a5"><td class="memItemLeft" align="right" valign="top"><a class="el" href="struct_engine_1_1_render_1_1_pipeline_loader_1_1_instance.html">PipelineLoader::Instance</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="struct_engine_1_1_render_1_1_render_pass.html#ab11687ad9479443010b07863d2da95a5">mPipeline</a></td></tr>
-<tr class="separator:ab11687ad9479443010b07863d2da95a5"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a67114e7159b9a31d6c285a5e19eea308"><td class="memItemLeft" align="right" valign="top"><a class="el" href="struct_engine_1_1_render_1_1_pipeline_loader_1_1_handle.html">PipelineLoader::Handle</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="struct_engine_1_1_render_1_1_render_pass.html#a67114e7159b9a31d6c285a5e19eea308">mDefaultPipeline</a></td></tr>
+<tr class="separator:a67114e7159b9a31d6c285a5e19eea308"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a048488e262a0afe9ffc7cad69e771041"><td class="memItemLeft" align="right" valign="top"><a class="el" href="struct_engine_1_1_render_1_1_pipeline_loader.html#a66f991d70d98b6d083ff3d3b74df8cab">PipelineLoader::Instance</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="struct_engine_1_1_render_1_1_render_pass.html#a048488e262a0afe9ffc7cad69e771041">mPipelineInstance</a></td></tr>
+<tr class="separator:a048488e262a0afe9ffc7cad69e771041"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
 <h2 class="groupheader">Constructor &amp; Destructor Documentation</h2>
-<a id="a3f48f7106a87c14a82d178f691351a43" name="a3f48f7106a87c14a82d178f691351a43"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a3f48f7106a87c14a82d178f691351a43">&#9670;&#160;</a></span>~RenderPass()</h2>
+<a id="aafdcb78efb7a6f6c01bc714b2df47f84" name="aafdcb78efb7a6f6c01bc714b2df47f84"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aafdcb78efb7a6f6c01bc714b2df47f84">&#9670;&#160;</a></span>RenderPass()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -370,7 +374,32 @@ Protected Attributes</h2></td></tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">virtual Engine::Render::RenderPass::~RenderPass </td>
+          <td class="memname">Engine::Render::RenderPass::RenderPass </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">default</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a3f55a00cde4a9c6138f4270a303b0b28" name="a3f55a00cde4a9c6138f4270a303b0b28"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3f55a00cde4a9c6138f4270a303b0b28">&#9670;&#160;</a></span>~RenderPass()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">Engine::Render::RenderPass::~RenderPass </td>
           <td>(</td>
           <td class="paramname"></td><td>)</td>
           <td></td>
@@ -806,8 +835,8 @@ Protected Attributes</h2></td></tr>
 
 </div>
 </div>
-<a id="aea0c047fde6108f4558f4b246d776110" name="aea0c047fde6108f4558f4b246d776110"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#aea0c047fde6108f4558f4b246d776110">&#9670;&#160;</a></span>setupImpl()</h2>
+<a id="a1a629188eaa622840337dc189bbedef2" name="a1a629188eaa622840337dc189bbedef2"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1a629188eaa622840337dc189bbedef2">&#9670;&#160;</a></span>setupImpl()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -824,20 +853,14 @@ Protected Attributes</h2></td></tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype"><a class="el" href="struct_engine_1_1_render_1_1_shader_object_ptr.html">ShaderObjectPtr</a>&#160;</td>
+          <td class="paramtype"><a class="el" href="namespace_engine_1_1_render.html#a0143088dce7dcd9d6e14b33df51c677c">ShaderObjectPtr</a>&#160;</td>
           <td class="paramname"><em>vs</em>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype"><a class="el" href="struct_engine_1_1_render_1_1_shader_object_ptr.html">ShaderObjectPtr</a>&#160;</td>
+          <td class="paramtype"><a class="el" href="namespace_engine_1_1_render.html#a0143088dce7dcd9d6e14b33df51c677c">ShaderObjectPtr</a>&#160;</td>
           <td class="paramname"><em>ps</em>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">std::vector&lt; size_t &gt;&#160;</td>
-          <td class="paramname"><em>bufferSizes</em>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
@@ -861,8 +884,8 @@ Protected Attributes</h2></td></tr>
 </div>
 </div>
 <h2 class="groupheader">Member Data Documentation</h2>
-<a id="ab11687ad9479443010b07863d2da95a5" name="ab11687ad9479443010b07863d2da95a5"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ab11687ad9479443010b07863d2da95a5">&#9670;&#160;</a></span>mPipeline</h2>
+<a id="a048488e262a0afe9ffc7cad69e771041" name="a048488e262a0afe9ffc7cad69e771041"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a048488e262a0afe9ffc7cad69e771041">&#9670;&#160;</a></span>mPipelineInstance</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -871,7 +894,29 @@ Protected Attributes</h2></td></tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname"><a class="el" href="struct_engine_1_1_render_1_1_pipeline_loader_1_1_instance.html">PipelineLoader::Instance</a> Engine::Render::RenderPass::mPipeline</td>
+          <td class="memname"><a class="el" href="struct_engine_1_1_render_1_1_pipeline_loader.html#a66f991d70d98b6d083ff3d3b74df8cab">PipelineLoader::Instance</a> Engine::Render::RenderPass::mPipelineInstance</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">protected</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a67114e7159b9a31d6c285a5e19eea308" name="a67114e7159b9a31d6c285a5e19eea308"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a67114e7159b9a31d6c285a5e19eea308">&#9670;&#160;</a></span>mDefaultPipeline</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="struct_engine_1_1_render_1_1_pipeline_loader_1_1_handle.html">PipelineLoader::Handle</a> Engine::Render::RenderPass::mDefaultPipeline</td>
         </tr>
       </table>
   </td>
@@ -890,7 +935,7 @@ Protected Attributes</h2></td></tr>
 </div><!-- contents -->
 <!-- start footer part -->
 <hr class="footer"/><address class="footer"><small>
-Generated on Fri Dec 11 2026 14:30:44 for Madgine - Doxygen Documentation by&#160;<a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.5
+Generated on Tue Dec 15 2026 10:38:06 for Madgine - Doxygen Documentation by&#160;<a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.5
 </small></address>
 </body>
 </html>

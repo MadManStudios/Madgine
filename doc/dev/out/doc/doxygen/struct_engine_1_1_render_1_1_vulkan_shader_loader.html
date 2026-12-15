@@ -161,13 +161,13 @@
 <li class="toctree-l2"><a class="reference internal" href="../../../plugins/renderer/directx12/docs/directx12.html">DirectX12</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../plugins/behavior/handler/docs/handler.html">Handler</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../plugins/resources/imageloader/docs/imageloader.html">ImageLoader</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../../plugins/resources/meshloader/docs/meshloader.html">MeshLoader</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../plugins/behavior/nodegraph/docs/nodegraph.html">NodeGraph</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../plugins/audio/oboe/docs/oboeapi.html">Oboe</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../plugins/renderer/opengl/docs/opengl.html">OpenGL</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../plugins/audio/portaudio/docs/portaudioapi.html">PortAudio</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../plugins/behavior/python3/docs/python3.html">Python3</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../plugins/renderer/api/docs/render.html">Render</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../plugins/resources/renderloaders/docs/renderloaders.html">RenderLoaders</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../plugins/resources/api/docs/resources.html">Resources</a><ul>
 <li class="toctree-l3"><a class="reference internal" href="../../../plugins/resources/api/docs/resources.html#resource-types">Resource-Types</a><ul>
 <li class="toctree-l4"><a class="reference internal" href="../../../plugins/resources/api/docs/resources.html#resourceloader">ResourceLoader</a></li>
@@ -317,7 +317,7 @@ Classes</h2></td></tr>
 Public Member Functions</h2></td></tr>
 <tr class="memitem:a7f7e1a7191dd744c21b01ca7992f943a"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="struct_engine_1_1_render_1_1_vulkan_shader_loader.html#a7f7e1a7191dd744c21b01ca7992f943a">VulkanShaderLoader</a> ()</td></tr>
 <tr class="separator:a7f7e1a7191dd744c21b01ca7992f943a"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:ab9643a8ff2e2f0a5b9484cdf541322d5"><td class="memItemLeft" align="right" valign="top"><a class="el" href="struct_engine_1_1_threading_1_1_task.html">Threading::Task</a>&lt; bool &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="struct_engine_1_1_render_1_1_vulkan_shader_loader.html#ab9643a8ff2e2f0a5b9484cdf541322d5">generate</a> (<a class="el" href="struct_engine_1_1_render_1_1_vulkan_shader.html">VulkanShader</a> &amp;shader, const ResourceDataInfo &amp;info, <a class="el" href="namespace_engine_1_1_render.html#aca15bb3bf29d2afc8394dca2a093a6d4">ShaderType</a> type, <a class="el" href="struct_engine_1_1_render_1_1_shader_object_ptr.html">ShaderObjectPtr</a> object={})</td></tr>
+<tr class="memitem:ab9643a8ff2e2f0a5b9484cdf541322d5"><td class="memItemLeft" align="right" valign="top"><a class="el" href="struct_engine_1_1_threading_1_1_task.html">Threading::Task</a>&lt; bool &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="struct_engine_1_1_render_1_1_vulkan_shader_loader.html#ab9643a8ff2e2f0a5b9484cdf541322d5">generate</a> (<a class="el" href="struct_engine_1_1_render_1_1_vulkan_shader.html">VulkanShader</a> &amp;shader, const ResourceDataInfo &amp;info, <a class="el" href="namespace_engine_1_1_render.html#aca15bb3bf29d2afc8394dca2a093a6d4">ShaderType</a> type, <a class="el" href="namespace_engine_1_1_render.html#a0143088dce7dcd9d6e14b33df51c677c">ShaderObjectPtr</a> object={})</td></tr>
 <tr class="separator:ab9643a8ff2e2f0a5b9484cdf541322d5"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a9cc1ee1fb359df431b481dad04cd37f3"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="struct_engine_1_1_render_1_1_vulkan_shader_loader.html#a9cc1ee1fb359df431b481dad04cd37f3">loadFromSource</a> (<a class="el" href="struct_engine_1_1_render_1_1_vulkan_shader.html">VulkanShader</a> &amp;shader, std::string_view name, std::vector&lt; unsigned char &gt; source, <a class="el" href="namespace_engine_1_1_render.html#aca15bb3bf29d2afc8394dca2a093a6d4">ShaderType</a> type, const <a class="el" href="struct_engine_1_1_platform_1_1_filesystem_1_1_path.html">Platform::Filesystem::Path</a> &amp;path)</td></tr>
 <tr class="separator:a9cc1ee1fb359df431b481dad04cd37f3"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -402,7 +402,7 @@ Public Member Functions</h2></td></tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype"><a class="el" href="struct_engine_1_1_render_1_1_shader_object_ptr.html">ShaderObjectPtr</a>&#160;</td>
+          <td class="paramtype"><a class="el" href="namespace_engine_1_1_render.html#a0143088dce7dcd9d6e14b33df51c677c">ShaderObjectPtr</a>&#160;</td>
           <td class="paramname"><em>object</em> = <code>{}</code>&#160;</td>
         </tr>
         <tr>
@@ -511,7 +511,7 @@ Public Member Functions</h2></td></tr>
 </div><!-- contents -->
 <!-- start footer part -->
 <hr class="footer"/><address class="footer"><small>
-Generated on Fri Dec 11 2026 14:30:44 for Madgine - Doxygen Documentation by&#160;<a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.5
+Generated on Tue Dec 15 2026 10:38:06 for Madgine - Doxygen Documentation by&#160;<a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.5
 </small></address>
 </body>
 </html>

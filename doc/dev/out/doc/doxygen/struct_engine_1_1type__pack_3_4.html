@@ -161,13 +161,13 @@
 <li class="toctree-l2"><a class="reference internal" href="../../../plugins/renderer/directx12/docs/directx12.html">DirectX12</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../plugins/behavior/handler/docs/handler.html">Handler</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../plugins/resources/imageloader/docs/imageloader.html">ImageLoader</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../../plugins/resources/meshloader/docs/meshloader.html">MeshLoader</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../plugins/behavior/nodegraph/docs/nodegraph.html">NodeGraph</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../plugins/audio/oboe/docs/oboeapi.html">Oboe</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../plugins/renderer/opengl/docs/opengl.html">OpenGL</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../plugins/audio/portaudio/docs/portaudioapi.html">PortAudio</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../plugins/behavior/python3/docs/python3.html">Python3</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../plugins/renderer/api/docs/render.html">Render</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../plugins/resources/renderloaders/docs/renderloaders.html">RenderLoaders</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../plugins/resources/api/docs/resources.html">Resources</a><ul>
 <li class="toctree-l3"><a class="reference internal" href="../../../plugins/resources/api/docs/resources.html#resource-types">Resource-Types</a><ul>
 <li class="toctree-l4"><a class="reference internal" href="../../../plugins/resources/api/docs/resources.html#resourceloader">ResourceLoader</a></li>
@@ -335,9 +335,9 @@ Public Types</h2></td></tr>
 <tr class="memitem:afe4e968d0ddeadc236d83478e56ec9cd"><td class="memTemplParams" colspan="2">template&lt;bool Cond, typename T &gt; </td></tr>
 <tr class="memitem:afe4e968d0ddeadc236d83478e56ec9cd"><td class="memTemplItemLeft" align="right" valign="top">using&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="struct_engine_1_1type__pack_3_4.html#afe4e968d0ddeadc236d83478e56ec9cd">prepend_if</a> = std::conditional_t&lt; Cond, <a class="el" href="struct_engine_1_1type__pack.html">type_pack</a>&lt; T &gt;, <a class="el" href="struct_engine_1_1type__pack.html">type_pack</a>&lt;&gt; &gt;</td></tr>
 <tr class="separator:afe4e968d0ddeadc236d83478e56ec9cd"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:adef3e87e077b8b24342636e28fab292b"><td class="memTemplParams" colspan="2">template&lt;size_t n, typename Fill  = void&gt; </td></tr>
-<tr class="memitem:adef3e87e077b8b24342636e28fab292b"><td class="memTemplItemLeft" align="right" valign="top">using&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="struct_engine_1_1type__pack_3_4.html#adef3e87e077b8b24342636e28fab292b">resize</a> = helpers::resize_helper&lt; n, Fill &gt;</td></tr>
-<tr class="separator:adef3e87e077b8b24342636e28fab292b"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ad7a1c13c91329f524e41dfd6323dd71d"><td class="memTemplParams" colspan="2">template&lt;size_t n, typename Fill  = void&gt; </td></tr>
+<tr class="memitem:ad7a1c13c91329f524e41dfd6323dd71d"><td class="memTemplItemLeft" align="right" valign="top">using&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="struct_engine_1_1type__pack_3_4.html#ad7a1c13c91329f524e41dfd6323dd71d">resize</a> = helpers::resize_helper&lt; n, Fill &gt;::type</td></tr>
+<tr class="separator:ad7a1c13c91329f524e41dfd6323dd71d"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a0eaa13879e4fe5c4d88a52a0e806e1c0"><td class="memTemplParams" colspan="2">template&lt;size_t I&gt; </td></tr>
 <tr class="memitem:a0eaa13879e4fe5c4d88a52a0e806e1c0"><td class="memTemplItemLeft" align="right" valign="top">using&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="struct_engine_1_1type__pack_3_4.html#a0eaa13879e4fe5c4d88a52a0e806e1c0">select</a> = std::enable_if_t&lt; <a class="el" href="struct_engine_1_1dependent__bool.html">dependent_bool</a>&lt; std::integral_constant&lt; size_t, I &gt;, false &gt;::value &gt;</td></tr>
 <tr class="separator:a0eaa13879e4fe5c4d88a52a0e806e1c0"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -447,8 +447,8 @@ template&lt;typename Pack2 &gt; </div>
 
 </div>
 </div>
-<a id="adef3e87e077b8b24342636e28fab292b" name="adef3e87e077b8b24342636e28fab292b"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#adef3e87e077b8b24342636e28fab292b">&#9670;&#160;</a></span>resize</h2>
+<a id="ad7a1c13c91329f524e41dfd6323dd71d" name="ad7a1c13c91329f524e41dfd6323dd71d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad7a1c13c91329f524e41dfd6323dd71d">&#9670;&#160;</a></span>resize</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -456,7 +456,7 @@ template&lt;typename Pack2 &gt; </div>
 template&lt;size_t n, typename Fill  = void&gt; </div>
       <table class="memname">
         <tr>
-          <td class="memname">using <a class="el" href="struct_engine_1_1type__pack.html">Engine::type_pack</a>&lt;&gt;::resize =  helpers::resize_helper&lt;n, Fill&gt;</td>
+          <td class="memname">using <a class="el" href="struct_engine_1_1type__pack.html">Engine::type_pack</a>&lt;&gt;::resize =  helpers::resize_helper&lt;n, Fill&gt;::type</td>
         </tr>
       </table>
 </div><div class="memdoc">
@@ -682,7 +682,7 @@ template&lt;size_t I&gt; </div>
 </div><!-- contents -->
 <!-- start footer part -->
 <hr class="footer"/><address class="footer"><small>
-Generated on Fri Dec 11 2026 14:30:42 for Madgine - Doxygen Documentation by&#160;<a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.5
+Generated on Tue Dec 15 2026 10:38:04 for Madgine - Doxygen Documentation by&#160;<a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.5
 </small></address>
 </body>
 </html>

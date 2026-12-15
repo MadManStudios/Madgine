@@ -1,4 +1,0 @@
-MeshLoader
-==========
-
-.. plugin:: MeshLoader

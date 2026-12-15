@@ -163,13 +163,13 @@
 <li class="toctree-l2"><a class="reference internal" href="../../../plugins/renderer/directx12/docs/directx12.html">DirectX12</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../plugins/behavior/handler/docs/handler.html">Handler</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../plugins/resources/imageloader/docs/imageloader.html">ImageLoader</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../../plugins/resources/meshloader/docs/meshloader.html">MeshLoader</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../plugins/behavior/nodegraph/docs/nodegraph.html">NodeGraph</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../plugins/audio/oboe/docs/oboeapi.html">Oboe</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../plugins/renderer/opengl/docs/opengl.html">OpenGL</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../plugins/audio/portaudio/docs/portaudioapi.html">PortAudio</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../plugins/behavior/python3/docs/python3.html">Python3</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../plugins/renderer/api/docs/render.html">Render</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../plugins/resources/renderloaders/docs/renderloaders.html">RenderLoaders</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../plugins/resources/api/docs/resources.html">Resources</a><ul>
 <li class="toctree-l3"><a class="reference internal" href="../../../plugins/resources/api/docs/resources.html#resource-types">Resource-Types</a><ul>
 <li class="toctree-l4"><a class="reference internal" href="../../../plugins/resources/api/docs/resources.html#resourceloader">ResourceLoader</a></li>
@@ -442,7 +442,7 @@ $(function() {
 <li>~Registrator()&#160;:&#160;<a class="el" href="struct_engine_1_1_plugins_1_1_virtual_component_impl_1_1_registrator.html#a969729ab3f1adb898bf9be1ff62393ce">Engine::Plugins::VirtualComponentImpl&lt; _T, _Base, _VBase &gt;::Registrator&lt; ActualType &gt;</a></li>
 <li>~RegistryBase()&#160;:&#160;<a class="el" href="struct_engine_1_1_plugins_1_1_registry_base.html#aa60296bd6a16ea6baa9b3e185720a8f9">Engine::Plugins::RegistryBase</a></li>
 <li>~RenderContext()&#160;:&#160;<a class="el" href="struct_engine_1_1_render_1_1_render_context.html#a110733ceb593ee90905e10f6f133d808">Engine::Render::RenderContext</a></li>
-<li>~RenderPass()&#160;:&#160;<a class="el" href="struct_engine_1_1_render_1_1_render_pass.html#a3f48f7106a87c14a82d178f691351a43">Engine::Render::RenderPass</a></li>
+<li>~RenderPass()&#160;:&#160;<a class="el" href="struct_engine_1_1_render_1_1_render_pass.html#a3f55a00cde4a9c6138f4270a303b0b28">Engine::Render::RenderPass</a></li>
 <li>~RenderTarget()&#160;:&#160;<a class="el" href="struct_engine_1_1_render_1_1_render_target.html#a20fe88691669b697b4779be732536573">Engine::Render::RenderTarget</a></li>
 <li>~ResourceBase()&#160;:&#160;<a class="el" href="struct_engine_1_1_resources_1_1_resource_base.html#adcb2390cf2b0c269dd7060c5ccc2453a">Engine::Resources::ResourceBase</a></li>
 <li>~ResourceLoaderBase()&#160;:&#160;<a class="el" href="struct_engine_1_1_resources_1_1_resource_loader_base.html#af8f6fbea990bf643fd32afc884eb5408">Engine::Resources::ResourceLoaderBase</a></li>
@@ -484,7 +484,6 @@ $(function() {
 <li>~TempWidgetState()&#160;:&#160;<a class="el" href="struct_engine_1_1_widgets_1_1_temp_widget_state.html#afab6d9fa9bde209b776e3f454d063f96">Engine::Widgets::TempWidgetState</a></li>
 <li>~Textbox()&#160;:&#160;<a class="el" href="struct_engine_1_1_widgets_1_1_textbox.html#a0edb71d0bad93c2e8dd56409cb4a94cb">Engine::Widgets::Textbox</a></li>
 <li>~TextEdit()&#160;:&#160;<a class="el" href="struct_engine_1_1_widgets_1_1_text_edit.html#a26bbb138e146800831d5df3a04e1bd6d">Engine::Widgets::TextEdit</a></li>
-<li>~ThreadData()&#160;:&#160;<a class="el" href="struct_engine_1_1_platform_1_1_thread_data.html#ac809ad917e13829f1ba42c210d217014">Engine::Platform::ThreadData</a></li>
 <li>~ToolWindow()&#160;:&#160;<a class="el" href="struct_engine_1_1_core_1_1_tool_window.html#ac58e9def2f137d97c46aa2e1da354617">Engine::Core::ToolWindow</a></li>
 <li>~TopLevelUnitBase()&#160;:&#160;<a class="el" href="struct_engine_1_1_serialize_1_1_top_level_unit_base.html#a7a02712d20b6da5ed9d9f40d647c666c">Engine::Serialize::TopLevelUnitBase</a></li>
 <li>~TrackedAllocator()&#160;:&#160;<a class="el" href="struct_engine_1_1_memory_1_1_tracked_allocator.html#a759adbb64ae6c48887c8e3438fcce134">Engine::Memory::TrackedAllocator&lt; Parent &gt;</a></li>
@@ -510,13 +509,12 @@ $(function() {
 <li>~WidgetTemplate()&#160;:&#160;<a class="el" href="struct_engine_1_1_widgets_1_1_widget_template.html#a35b226138ac9af3ba889761c6d38a673">Engine::Widgets::WidgetTemplate</a></li>
 <li>~WorkGroup()&#160;:&#160;<a class="el" href="struct_engine_1_1_threading_1_1_work_group.html#acf1066433585f29ce44bf20144a65e2e">Engine::Threading::WorkGroup</a></li>
 <li>~WorkGroupHandle()&#160;:&#160;<a class="el" href="struct_engine_1_1_threading_1_1_work_group_handle.html#a88e2f6de7241869e16266fab6c4f2223">Engine::Threading::WorkGroupHandle</a></li>
-<li>~Wrapper()&#160;:&#160;<a class="el" href="struct_engine_1_1_render_1_1_wrapper.html#a98d1f273a16a09ff3342db8c572a26f4">Engine::Render::Wrapper</a></li>
 <li>~WriteMessage()&#160;:&#160;<a class="el" href="struct_engine_1_1_serialize_1_1_write_message.html#a5a9508ace306568d1c0297afca3a4cb7">Engine::Serialize::WriteMessage</a></li>
 </ul>
 </div><!-- contents -->
 <!-- start footer part -->
 <hr class="footer"/><address class="footer"><small>
-Generated on Fri Dec 11 2026 14:30:46 for Madgine - Doxygen Documentation by&#160;<a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.5
+Generated on Tue Dec 15 2026 10:38:08 for Madgine - Doxygen Documentation by&#160;<a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.5
 </small></address>
 </body>
 </html>

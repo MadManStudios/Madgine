@@ -161,13 +161,13 @@
 <li class="toctree-l2"><a class="reference internal" href="../../../plugins/renderer/directx12/docs/directx12.html">DirectX12</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../plugins/behavior/handler/docs/handler.html">Handler</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../plugins/resources/imageloader/docs/imageloader.html">ImageLoader</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../../plugins/resources/meshloader/docs/meshloader.html">MeshLoader</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../plugins/behavior/nodegraph/docs/nodegraph.html">NodeGraph</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../plugins/audio/oboe/docs/oboeapi.html">Oboe</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../plugins/renderer/opengl/docs/opengl.html">OpenGL</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../plugins/audio/portaudio/docs/portaudioapi.html">PortAudio</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../plugins/behavior/python3/docs/python3.html">Python3</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../plugins/renderer/api/docs/render.html">Render</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../plugins/resources/renderloaders/docs/renderloaders.html">RenderLoaders</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../plugins/resources/api/docs/resources.html">Resources</a><ul>
 <li class="toctree-l3"><a class="reference internal" href="../../../plugins/resources/api/docs/resources.html#resource-types">Resource-Types</a><ul>
 <li class="toctree-l4"><a class="reference internal" href="../../../plugins/resources/api/docs/resources.html#resourceloader">ResourceLoader</a></li>
@@ -299,14 +299,17 @@ $(function() {
 <p>This is the complete list of members for <a class="el" href="struct_engine_1_1_render_1_1_pipeline_loader.html">Engine::Render::PipelineLoader</a>, including all inherited members.</p>
 <table class="directory">
   <tr class="even"><td class="entry"><a class="el" href="struct_engine_1_1_render_1_1_pipeline_loader.html#a273fea69a193e8f446285a37111f2a35">bakeResources</a>(std::vector&lt; Platform::Filesystem::Path &gt; &amp;resourcesToBake, const Platform::Filesystem::Path &amp;intermediateDir) override</td><td class="entry"><a class="el" href="struct_engine_1_1_render_1_1_pipeline_loader.html">Engine::Render::PipelineLoader</a></td><td class="entry"></td></tr>
-  <tr class="odd"><td class="entry"><a class="el" href="struct_engine_1_1_render_1_1_pipeline_loader.html#a5aca116fced56aa342e7837b98e5ff5e">Base</a> typedef</td><td class="entry"><a class="el" href="struct_engine_1_1_render_1_1_pipeline_loader.html">Engine::Render::PipelineLoader</a></td><td class="entry"></td></tr>
-  <tr class="even"><td class="entry"><a class="el" href="struct_engine_1_1_render_1_1_pipeline_loader.html#a6f454bb30a86c95d54fa6e760c4ad8d1">create</a>(Instance &amp;instance, PipelineConfiguration config)=0</td><td class="entry"><a class="el" href="struct_engine_1_1_render_1_1_pipeline_loader.html">Engine::Render::PipelineLoader</a></td><td class="entry"><span class="mlabel">pure virtual</span></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="struct_engine_1_1_render_1_1_pipeline_loader.html#adfa65d7aafa6486db8d7392964164ea9">Base</a> typedef</td><td class="entry"><a class="el" href="struct_engine_1_1_render_1_1_pipeline_loader.html">Engine::Render::PipelineLoader</a></td><td class="entry"></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="struct_engine_1_1_render_1_1_pipeline_loader.html#a4c390b5476018847eda5758598d2866d">createInstance</a>(InstanceConfiguration config)=0</td><td class="entry"><a class="el" href="struct_engine_1_1_render_1_1_pipeline_loader.html">Engine::Render::PipelineLoader</a></td><td class="entry"><span class="mlabel">pure virtual</span></td></tr>
   <tr class="odd"><td class="entry"><a class="el" href="struct_engine_1_1_render_1_1_pipeline_loader.html#ad5c87ff38feda60be8e692e214bc004e">extensionForTarget</a>(std::string_view target, ShaderType type)=0</td><td class="entry"><a class="el" href="struct_engine_1_1_render_1_1_pipeline_loader.html">Engine::Render::PipelineLoader</a></td><td class="entry"><span class="mlabel">pure virtual</span></td></tr>
-  <tr class="even"><td class="entry"><a class="el" href="struct_engine_1_1_render_1_1_pipeline_loader.html#a15c5d8a48b3a14d72f7b9a9992a6dca4">PipelineLoader</a>()</td><td class="entry"><a class="el" href="struct_engine_1_1_render_1_1_pipeline_loader.html">Engine::Render::PipelineLoader</a></td><td class="entry"></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="struct_engine_1_1_render_1_1_pipeline_loader.html#a50022d14ba137e8a8331b58c35b8e183">generate</a>(const Platform::Filesystem::Path &amp;path, ShaderObjectRef object, std::string_view target, ShaderType type)</td><td class="entry"><a class="el" href="struct_engine_1_1_render_1_1_pipeline_loader.html">Engine::Render::PipelineLoader</a></td><td class="entry"><span class="mlabel">static</span></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="struct_engine_1_1_render_1_1_pipeline_loader.html#a7cf16e851fb0334aba76f6aa7c513d34">get</a>(PipelineConfiguration config, PipelineLoader *loader=nullptr)</td><td class="entry"><a class="el" href="struct_engine_1_1_render_1_1_pipeline_loader.html">Engine::Render::PipelineLoader</a></td><td class="entry"><span class="mlabel">static</span></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="struct_engine_1_1_render_1_1_pipeline_loader.html#a66f991d70d98b6d083ff3d3b74df8cab">Instance</a> typedef</td><td class="entry"><a class="el" href="struct_engine_1_1_render_1_1_pipeline_loader.html">Engine::Render::PipelineLoader</a></td><td class="entry"></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="struct_engine_1_1_render_1_1_pipeline_loader.html#a15c5d8a48b3a14d72f7b9a9992a6dca4">PipelineLoader</a>()</td><td class="entry"><a class="el" href="struct_engine_1_1_render_1_1_pipeline_loader.html">Engine::Render::PipelineLoader</a></td><td class="entry"></td></tr>
 </table></div><!-- contents -->
 <!-- start footer part -->
 <hr class="footer"/><address class="footer"><small>
-Generated on Fri Dec 11 2026 14:30:44 for Madgine - Doxygen Documentation by&#160;<a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.5
+Generated on Tue Dec 15 2026 10:38:06 for Madgine - Doxygen Documentation by&#160;<a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.5
 </small></address>
 </body>
 </html>

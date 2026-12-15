@@ -161,13 +161,13 @@
 <li class="toctree-l2"><a class="reference internal" href="../../../plugins/renderer/directx12/docs/directx12.html">DirectX12</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../plugins/behavior/handler/docs/handler.html">Handler</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../plugins/resources/imageloader/docs/imageloader.html">ImageLoader</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../../plugins/resources/meshloader/docs/meshloader.html">MeshLoader</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../plugins/behavior/nodegraph/docs/nodegraph.html">NodeGraph</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../plugins/audio/oboe/docs/oboeapi.html">Oboe</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../plugins/renderer/opengl/docs/opengl.html">OpenGL</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../plugins/audio/portaudio/docs/portaudioapi.html">PortAudio</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../plugins/behavior/python3/docs/python3.html">Python3</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../plugins/renderer/api/docs/render.html">Render</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../plugins/resources/renderloaders/docs/renderloaders.html">RenderLoaders</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../plugins/resources/api/docs/resources.html">Resources</a><ul>
 <li class="toctree-l3"><a class="reference internal" href="../../../plugins/resources/api/docs/resources.html#resource-types">Resource-Types</a><ul>
 <li class="toctree-l4"><a class="reference internal" href="../../../plugins/resources/api/docs/resources.html#resourceloader">ResourceLoader</a></li>
@@ -296,6 +296,7 @@ $(function() {
 <a href="#nested-classes">Classes</a> &#124;
 <a href="#pub-types">Public Types</a> &#124;
 <a href="#pub-methods">Public Member Functions</a> &#124;
+<a href="#pub-static-methods">Static Public Member Functions</a> &#124;
 <a href="struct_engine_1_1_render_1_1_pipeline_loader-members.html">List of all members</a>  </div>
   <div class="headertitle"><div class="title">Engine::Render::PipelineLoader Struct Reference<span class="mlabels"><span class="mlabel">abstract</span></span></div></div>
 </div><!--header-->
@@ -305,19 +306,21 @@ $(function() {
 <div class="dynheader">
 Inheritance diagram for Engine::Render::PipelineLoader:</div>
 <div class="dyncontent">
-<div class="center"><div class="zoom"><iframe scrolling="no" frameborder="0" src="struct_engine_1_1_render_1_1_pipeline_loader__inherit__graph.svg" width="100%" height="371"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+<div class="center"><div class="zoom"><iframe scrolling="no" frameborder="0" src="struct_engine_1_1_render_1_1_pipeline_loader__inherit__graph.svg" width="100%" height="382"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
 <center><span class="legend">[<a href="graph_legend.html">legend</a>]</span></center></div>
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="nested-classes" name="nested-classes"></a>
 Classes</h2></td></tr>
-<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="struct_engine_1_1_render_1_1_pipeline_loader_1_1_instance.html">Instance</a></td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="struct_engine_1_1_render_1_1_pipeline_loader_1_1_handle.html">Handle</a></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-types" name="pub-types"></a>
 Public Types</h2></td></tr>
-<tr class="memitem:a5aca116fced56aa342e7837b98e5ff5e"><td class="memItemLeft" align="right" valign="top">using&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="struct_engine_1_1_render_1_1_pipeline_loader.html#a5aca116fced56aa342e7837b98e5ff5e">Base</a> = <a class="el" href="struct_engine_1_1_resources_1_1_virtual_resource_loader_base.html">Resources::VirtualResourceLoaderBase</a>&lt; <a class="el" href="struct_engine_1_1_render_1_1_pipeline_loader.html">PipelineLoader</a>, <a class="el" href="struct_engine_1_1_render_1_1_pipeline.html">Pipeline</a>, std::list&lt; <a class="el" href="namespace_engine.html#a73b9d8892b6e907a3def79b7e26353e4">Placeholder</a>&lt; 0 &gt; &gt;, <a class="el" href="struct_engine_1_1_threading_1_1_work_group_storage.html">Threading::WorkGroupStorage</a> &gt;</td></tr>
-<tr class="separator:a5aca116fced56aa342e7837b98e5ff5e"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:adfa65d7aafa6486db8d7392964164ea9"><td class="memItemLeft" align="right" valign="top">using&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="struct_engine_1_1_render_1_1_pipeline_loader.html#adfa65d7aafa6486db8d7392964164ea9">Base</a> = <a class="el" href="struct_engine_1_1_resources_1_1_virtual_resource_loader_base.html">Resources::VirtualResourceLoaderBase</a>&lt; <a class="el" href="struct_engine_1_1_render_1_1_pipeline_loader.html">PipelineLoader</a>, <a class="el" href="struct_engine_1_1_render_1_1_pipeline.html">Pipeline</a>, std::list&lt; <a class="el" href="namespace_engine.html#a73b9d8892b6e907a3def79b7e26353e4">Placeholder</a>&lt; 0 &gt; &gt;, <a class="el" href="struct_engine_1_1_threading_1_1_work_group_storage.html">Threading::WorkGroupStorage</a>, <a class="el" href="struct_engine_1_1_render_1_1_pipeline_loader_interface.html">PipelineLoaderInterface</a> &gt;</td></tr>
+<tr class="separator:adfa65d7aafa6486db8d7392964164ea9"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a66f991d70d98b6d083ff3d3b74df8cab"><td class="memItemLeft" align="right" valign="top">using&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="struct_engine_1_1_render_1_1_pipeline_loader.html#a66f991d70d98b6d083ff3d3b74df8cab">Instance</a> = std::unique_ptr&lt; <a class="el" href="struct_engine_1_1_render_1_1_pipeline_instance.html">PipelineInstance</a> &gt;</td></tr>
+<tr class="separator:a66f991d70d98b6d083ff3d3b74df8cab"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public Member Functions</h2></td></tr>
@@ -325,20 +328,41 @@ Public Member Functions</h2></td></tr>
 <tr class="separator:a15c5d8a48b3a14d72f7b9a9992a6dca4"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a273fea69a193e8f446285a37111f2a35"><td class="memItemLeft" align="right" valign="top"><a class="el" href="struct_engine_1_1_threading_1_1_task.html">Threading::Task</a>&lt; Resources::BakeResult &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="struct_engine_1_1_render_1_1_pipeline_loader.html#a273fea69a193e8f446285a37111f2a35">bakeResources</a> (std::vector&lt; <a class="el" href="struct_engine_1_1_platform_1_1_filesystem_1_1_path.html">Platform::Filesystem::Path</a> &gt; &amp;resourcesToBake, const <a class="el" href="struct_engine_1_1_platform_1_1_filesystem_1_1_path.html">Platform::Filesystem::Path</a> &amp;intermediateDir) override</td></tr>
 <tr class="separator:a273fea69a193e8f446285a37111f2a35"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a6f454bb30a86c95d54fa6e760c4ad8d1"><td class="memItemLeft" align="right" valign="top">virtual <a class="el" href="struct_engine_1_1_threading_1_1_task.html">Threading::Task</a>&lt; bool &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="struct_engine_1_1_render_1_1_pipeline_loader.html#a6f454bb30a86c95d54fa6e760c4ad8d1">create</a> (<a class="el" href="struct_engine_1_1_render_1_1_pipeline_loader_1_1_instance.html">Instance</a> &amp;instance, <a class="el" href="struct_engine_1_1_render_1_1_pipeline_configuration.html">PipelineConfiguration</a> config)=0</td></tr>
-<tr class="separator:a6f454bb30a86c95d54fa6e760c4ad8d1"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a4c390b5476018847eda5758598d2866d"><td class="memItemLeft" align="right" valign="top">virtual <a class="el" href="struct_engine_1_1_render_1_1_pipeline_loader.html#a66f991d70d98b6d083ff3d3b74df8cab">Instance</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="struct_engine_1_1_render_1_1_pipeline_loader.html#a4c390b5476018847eda5758598d2866d">createInstance</a> (<a class="el" href="struct_engine_1_1_render_1_1_instance_configuration.html">InstanceConfiguration</a> config)=0</td></tr>
+<tr class="separator:a4c390b5476018847eda5758598d2866d"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ad5c87ff38feda60be8e692e214bc004e"><td class="memItemLeft" align="right" valign="top">virtual std::string_view&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="struct_engine_1_1_render_1_1_pipeline_loader.html#ad5c87ff38feda60be8e692e214bc004e">extensionForTarget</a> (std::string_view target, <a class="el" href="namespace_engine_1_1_render.html#aca15bb3bf29d2afc8394dca2a093a6d4">ShaderType</a> type)=0</td></tr>
 <tr class="separator:ad5c87ff38feda60be8e692e214bc004e"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-static-methods" name="pub-static-methods"></a>
+Static Public Member Functions</h2></td></tr>
+<tr class="memitem:a50022d14ba137e8a8331b58c35b8e183"><td class="memItemLeft" align="right" valign="top">static <a class="el" href="struct_engine_1_1_threading_1_1_task.html">Threading::Task</a>&lt; bool &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="struct_engine_1_1_render_1_1_pipeline_loader.html#a50022d14ba137e8a8331b58c35b8e183">generate</a> (const <a class="el" href="struct_engine_1_1_platform_1_1_filesystem_1_1_path.html">Platform::Filesystem::Path</a> &amp;path, <a class="el" href="namespace_engine_1_1_render.html#a29704fa1833e8d5b9384df27f4347d35">ShaderObjectRef</a> object, std::string_view target, <a class="el" href="namespace_engine_1_1_render.html#aca15bb3bf29d2afc8394dca2a093a6d4">ShaderType</a> type)</td></tr>
+<tr class="separator:a50022d14ba137e8a8331b58c35b8e183"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a7cf16e851fb0334aba76f6aa7c513d34"><td class="memItemLeft" align="right" valign="top">static Resource *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="struct_engine_1_1_render_1_1_pipeline_loader.html#a7cf16e851fb0334aba76f6aa7c513d34">get</a> (<a class="el" href="struct_engine_1_1_render_1_1_pipeline_configuration.html">PipelineConfiguration</a> config, <a class="el" href="struct_engine_1_1_render_1_1_pipeline_loader.html">PipelineLoader</a> *loader=nullptr)</td></tr>
+<tr class="separator:a7cf16e851fb0334aba76f6aa7c513d34"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
 <h2 class="groupheader">Member Typedef Documentation</h2>
-<a id="a5aca116fced56aa342e7837b98e5ff5e" name="a5aca116fced56aa342e7837b98e5ff5e"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a5aca116fced56aa342e7837b98e5ff5e">&#9670;&#160;</a></span>Base</h2>
+<a id="adfa65d7aafa6486db8d7392964164ea9" name="adfa65d7aafa6486db8d7392964164ea9"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#adfa65d7aafa6486db8d7392964164ea9">&#9670;&#160;</a></span>Base</h2>
 
 <div class="memitem">
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">using <a class="el" href="struct_engine_1_1_render_1_1_pipeline_loader.html#a5aca116fced56aa342e7837b98e5ff5e">Engine::Render::PipelineLoader::Base</a> =  <a class="el" href="struct_engine_1_1_resources_1_1_virtual_resource_loader_base.html">Resources::VirtualResourceLoaderBase</a>&lt;<a class="el" href="struct_engine_1_1_render_1_1_pipeline_loader.html">PipelineLoader</a>, <a class="el" href="struct_engine_1_1_render_1_1_pipeline.html">Pipeline</a>, std::list&lt;<a class="el" href="namespace_engine.html#a73b9d8892b6e907a3def79b7e26353e4">Placeholder</a>&lt;0&gt; &gt;, <a class="el" href="struct_engine_1_1_threading_1_1_work_group_storage.html">Threading::WorkGroupStorage</a>&gt;</td>
+          <td class="memname">using <a class="el" href="struct_engine_1_1_render_1_1_pipeline_loader.html#adfa65d7aafa6486db8d7392964164ea9">Engine::Render::PipelineLoader::Base</a> =  <a class="el" href="struct_engine_1_1_resources_1_1_virtual_resource_loader_base.html">Resources::VirtualResourceLoaderBase</a>&lt;<a class="el" href="struct_engine_1_1_render_1_1_pipeline_loader.html">PipelineLoader</a>, <a class="el" href="struct_engine_1_1_render_1_1_pipeline.html">Pipeline</a>, std::list&lt;<a class="el" href="namespace_engine.html#a73b9d8892b6e907a3def79b7e26353e4">Placeholder</a>&lt;0&gt; &gt;, <a class="el" href="struct_engine_1_1_threading_1_1_work_group_storage.html">Threading::WorkGroupStorage</a>, <a class="el" href="struct_engine_1_1_render_1_1_pipeline_loader_interface.html">PipelineLoaderInterface</a>&gt;</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a66f991d70d98b6d083ff3d3b74df8cab" name="a66f991d70d98b6d083ff3d3b74df8cab"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a66f991d70d98b6d083ff3d3b74df8cab">&#9670;&#160;</a></span>Instance</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">using <a class="el" href="struct_engine_1_1_render_1_1_pipeline_loader.html#a66f991d70d98b6d083ff3d3b74df8cab">Engine::Render::PipelineLoader::Instance</a> =  std::unique_ptr&lt;<a class="el" href="struct_engine_1_1_render_1_1_pipeline_instance.html">PipelineInstance</a>&gt;</td>
         </tr>
       </table>
 </div><div class="memdoc">
@@ -364,8 +388,8 @@ Public Member Functions</h2></td></tr>
 </div>
 </div>
 <h2 class="groupheader">Member Function Documentation</h2>
-<a id="a6f454bb30a86c95d54fa6e760c4ad8d1" name="a6f454bb30a86c95d54fa6e760c4ad8d1"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a6f454bb30a86c95d54fa6e760c4ad8d1">&#9670;&#160;</a></span>create()</h2>
+<a id="a4c390b5476018847eda5758598d2866d" name="a4c390b5476018847eda5758598d2866d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4c390b5476018847eda5758598d2866d">&#9670;&#160;</a></span>createInstance()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -374,21 +398,11 @@ Public Member Functions</h2></td></tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">virtual <a class="el" href="struct_engine_1_1_threading_1_1_task.html">Threading::Task</a>&lt; bool &gt; Engine::Render::PipelineLoader::create </td>
+          <td class="memname">virtual <a class="el" href="struct_engine_1_1_render_1_1_pipeline_loader.html#a66f991d70d98b6d083ff3d3b74df8cab">Instance</a> Engine::Render::PipelineLoader::createInstance </td>
           <td>(</td>
-          <td class="paramtype"><a class="el" href="struct_engine_1_1_render_1_1_pipeline_loader_1_1_instance.html">Instance</a> &amp;&#160;</td>
-          <td class="paramname"><em>instance</em>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
+          <td class="paramtype"><a class="el" href="struct_engine_1_1_render_1_1_instance_configuration.html">InstanceConfiguration</a>&#160;</td>
+          <td class="paramname"><em>config</em></td><td>)</td>
           <td></td>
-          <td class="paramtype"><a class="el" href="struct_engine_1_1_render_1_1_pipeline_configuration.html">PipelineConfiguration</a>&#160;</td>
-          <td class="paramname"><em>config</em>&#160;</td>
-        </tr>
-        <tr>
-          <td></td>
-          <td>)</td>
-          <td></td><td></td>
         </tr>
       </table>
   </td>
@@ -472,6 +486,90 @@ Public Member Functions</h2></td></tr>
 
 </div>
 </div>
+<a id="a7cf16e851fb0334aba76f6aa7c513d34" name="a7cf16e851fb0334aba76f6aa7c513d34"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7cf16e851fb0334aba76f6aa7c513d34">&#9670;&#160;</a></span>get()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">PipelineLoader::Resource * Engine::Render::PipelineLoader::get </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="struct_engine_1_1_render_1_1_pipeline_configuration.html">PipelineConfiguration</a>&#160;</td>
+          <td class="paramname"><em>config</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="struct_engine_1_1_render_1_1_pipeline_loader.html">PipelineLoader</a> *&#160;</td>
+          <td class="paramname"><em>loader</em> = <code>nullptr</code>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a50022d14ba137e8a8331b58c35b8e183" name="a50022d14ba137e8a8331b58c35b8e183"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a50022d14ba137e8a8331b58c35b8e183">&#9670;&#160;</a></span>generate()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="struct_engine_1_1_threading_1_1_task.html">Threading::Task</a>&lt; bool &gt; Engine::Render::PipelineLoader::generate </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="struct_engine_1_1_platform_1_1_filesystem_1_1_path.html">Platform::Filesystem::Path</a> &amp;&#160;</td>
+          <td class="paramname"><em>path</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="namespace_engine_1_1_render.html#a29704fa1833e8d5b9384df27f4347d35">ShaderObjectRef</a>&#160;</td>
+          <td class="paramname"><em>object</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::string_view&#160;</td>
+          <td class="paramname"><em>target</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="namespace_engine_1_1_render.html#aca15bb3bf29d2afc8394dca2a093a6d4">ShaderType</a>&#160;</td>
+          <td class="paramname"><em>type</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
 <hr/>The documentation for this struct was generated from the following files:<ul>
 <li>plugins/renderer/api/src/Madgine/render/<a class="el" href="pipelineloader_8h.html">pipelineloader.h</a></li>
 <li>plugins/renderer/api/src/Madgine/render/<a class="el" href="pipelineloader_8cpp.html">pipelineloader.cpp</a></li>
@@ -479,7 +577,7 @@ Public Member Functions</h2></td></tr>
 </div><!-- contents -->
 <!-- start footer part -->
 <hr class="footer"/><address class="footer"><small>
-Generated on Fri Dec 11 2026 14:30:44 for Madgine - Doxygen Documentation by&#160;<a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.5
+Generated on Tue Dec 15 2026 10:38:06 for Madgine - Doxygen Documentation by&#160;<a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.5
 </small></address>
 </body>
 </html>

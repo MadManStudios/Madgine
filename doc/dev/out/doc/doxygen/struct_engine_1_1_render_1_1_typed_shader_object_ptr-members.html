@@ -161,13 +161,13 @@
 <li class="toctree-l2"><a class="reference internal" href="../../../plugins/renderer/directx12/docs/directx12.html">DirectX12</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../plugins/behavior/handler/docs/handler.html">Handler</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../plugins/resources/imageloader/docs/imageloader.html">ImageLoader</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../../plugins/resources/meshloader/docs/meshloader.html">MeshLoader</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../plugins/behavior/nodegraph/docs/nodegraph.html">NodeGraph</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../plugins/audio/oboe/docs/oboeapi.html">Oboe</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../plugins/renderer/opengl/docs/opengl.html">OpenGL</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../plugins/audio/portaudio/docs/portaudioapi.html">PortAudio</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../plugins/behavior/python3/docs/python3.html">Python3</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../plugins/renderer/api/docs/render.html">Render</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../plugins/resources/renderloaders/docs/renderloaders.html">RenderLoaders</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../plugins/resources/api/docs/resources.html">Resources</a><ul>
 <li class="toctree-l3"><a class="reference internal" href="../../../plugins/resources/api/docs/resources.html#resource-types">Resource-Types</a><ul>
 <li class="toctree-l4"><a class="reference internal" href="../../../plugins/resources/api/docs/resources.html#resourceloader">ResourceLoader</a></li>
@@ -292,25 +292,23 @@ $(function() {
 </div>
 </div><!-- top -->
 <div class="header">
-  <div class="headertitle"><div class="title">Engine::Render::TypedShaderObjectPtr&lt; R, In, ConstantBuffers &gt; Member List</div></div>
+  <div class="headertitle"><div class="title">Engine::Render::TypedShaderObjectPtr&lt; R, In, ResourceBlockTypePack, ConstantBuffers &gt; Member List</div></div>
 </div><!--header-->
 <div class="contents">
 
-<p>This is the complete list of members for <a class="el" href="struct_engine_1_1_render_1_1_typed_shader_object_ptr.html">Engine::Render::TypedShaderObjectPtr&lt; R, In, ConstantBuffers &gt;</a>, including all inherited members.</p>
+<p>This is the complete list of members for <a class="el" href="struct_engine_1_1_render_1_1_typed_shader_object_ptr.html">Engine::Render::TypedShaderObjectPtr&lt; R, In, ResourceBlockTypePack, ConstantBuffers &gt;</a>, including all inherited members.</p>
 <table class="directory">
-  <tr class="even"><td class="entry"><a class="el" href="struct_engine_1_1_render_1_1_typed_shader_object_ptr.html#a07d2be8495912b754ba76c108d4616bb">F</a> typedef</td><td class="entry"><a class="el" href="struct_engine_1_1_render_1_1_typed_shader_object_ptr.html">Engine::Render::TypedShaderObjectPtr&lt; R, In, ConstantBuffers &gt;</a></td><td class="entry"></td></tr>
-  <tr class="odd"><td class="entry"><a class="el" href="struct_engine_1_1_render_1_1_shader_object_ptr.html#ac3b73cbd27979823782fe49ce2e7b4de">mObject</a></td><td class="entry"><a class="el" href="struct_engine_1_1_render_1_1_shader_object_ptr.html">Engine::Render::ShaderObjectPtr</a></td><td class="entry"></td></tr>
-  <tr class="even"><td class="entry"><a class="el" href="struct_engine_1_1_render_1_1_shader_object_ptr.html#ac5b0cb5e6e34d220cc6a09086b57163b">operator bool</a>() const</td><td class="entry"><a class="el" href="struct_engine_1_1_render_1_1_shader_object_ptr.html">Engine::Render::ShaderObjectPtr</a></td><td class="entry"><span class="mlabel">explicit</span></td></tr>
-  <tr class="odd"><td class="entry"><a class="el" href="struct_engine_1_1_render_1_1_shader_object_ptr.html#a63a9289354d08c0e5bc88e56bf20090b">operator-&gt;</a>() const</td><td class="entry"><a class="el" href="struct_engine_1_1_render_1_1_shader_object_ptr.html">Engine::Render::ShaderObjectPtr</a></td><td class="entry"></td></tr>
-  <tr class="even"><td class="entry"><a class="el" href="struct_engine_1_1_render_1_1_typed_shader_object_ptr.html#ac932646067d3dd40c19b9796900f6875">operator|</a>(const ShaderObject&lt; Base, R2, In2, ConstantBuffers2... &gt; &amp;o)</td><td class="entry"><a class="el" href="struct_engine_1_1_render_1_1_typed_shader_object_ptr.html">Engine::Render::TypedShaderObjectPtr&lt; R, In, ConstantBuffers &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
-  <tr class="odd"><td class="entry"><a class="el" href="struct_engine_1_1_render_1_1_typed_shader_object_ptr.html#a89ff75230fe0e8be7b29798e73665883">operator|</a>(const TypedShaderObjectPtr&lt; R2, R, ConstantBuffers2... &gt; &amp;o)</td><td class="entry"><a class="el" href="struct_engine_1_1_render_1_1_typed_shader_object_ptr.html">Engine::Render::TypedShaderObjectPtr&lt; R, In, ConstantBuffers &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
-  <tr class="even"><td class="entry"><a class="el" href="struct_engine_1_1_render_1_1_shader_object_ptr.html#a7b7cba12d798919511a40bbe350ca530">ShaderObjectPtr</a>()=default</td><td class="entry"><a class="el" href="struct_engine_1_1_render_1_1_shader_object_ptr.html">Engine::Render::ShaderObjectPtr</a></td><td class="entry"></td></tr>
-  <tr class="odd"><td class="entry"><a class="el" href="struct_engine_1_1_render_1_1_shader_object_ptr.html#ae343164db935d488c85479a5d53aaf1e">ShaderObjectPtr</a>(O &amp;&amp;object)</td><td class="entry"><a class="el" href="struct_engine_1_1_render_1_1_shader_object_ptr.html">Engine::Render::ShaderObjectPtr</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
-  <tr class="even"><td class="entry"><a class="el" href="struct_engine_1_1_render_1_1_shader_object_ptr.html#a3b02b2202d88a27256c3299fd2f47660">ShaderObjectPtr</a>(O &amp;&amp;object)</td><td class="entry"><a class="el" href="struct_engine_1_1_render_1_1_shader_object_ptr.html">Engine::Render::ShaderObjectPtr</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="struct_engine_1_1_render_1_1_typed_shader_object_ptr.html#ae920c3cbad27d515c494654d5e452004">customScopePtr</a>()</td><td class="entry"><a class="el" href="struct_engine_1_1_render_1_1_typed_shader_object_ptr.html">Engine::Render::TypedShaderObjectPtr&lt; R, In, ResourceBlockTypePack, ConstantBuffers &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="struct_engine_1_1_render_1_1_typed_shader_object_ptr.html#a7900a8e33b3a7a2ed3cb10767c56572c">meta_t</a> typedef</td><td class="entry"><a class="el" href="struct_engine_1_1_render_1_1_typed_shader_object_ptr.html">Engine::Render::TypedShaderObjectPtr&lt; R, In, ResourceBlockTypePack, ConstantBuffers &gt;</a></td><td class="entry"></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="struct_engine_1_1_render_1_1_typed_shader_object_ptr.html#ac8814ad39845e76a0919108911992ab3">mPtr</a></td><td class="entry"><a class="el" href="struct_engine_1_1_render_1_1_typed_shader_object_ptr.html">Engine::Render::TypedShaderObjectPtr&lt; R, In, ResourceBlockTypePack, ConstantBuffers &gt;</a></td><td class="entry"></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="struct_engine_1_1_render_1_1_typed_shader_object_ptr.html#a311efad91203599e33bfc0bd89e78e13">operator ShaderObjectPtr</a>() const</td><td class="entry"><a class="el" href="struct_engine_1_1_render_1_1_typed_shader_object_ptr.html">Engine::Render::TypedShaderObjectPtr&lt; R, In, ResourceBlockTypePack, ConstantBuffers &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="struct_engine_1_1_render_1_1_typed_shader_object_ptr.html#a04f46c1125bf8002b40bbc120c611b7e">operator*</a>() const</td><td class="entry"><a class="el" href="struct_engine_1_1_render_1_1_typed_shader_object_ptr.html">Engine::Render::TypedShaderObjectPtr&lt; R, In, ResourceBlockTypePack, ConstantBuffers &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="struct_engine_1_1_render_1_1_typed_shader_object_ptr.html#a9589acbf591e614e0782f14aeab86c7a">TypedShaderObjectPtr</a>()=default</td><td class="entry"><a class="el" href="struct_engine_1_1_render_1_1_typed_shader_object_ptr.html">Engine::Render::TypedShaderObjectPtr&lt; R, In, ResourceBlockTypePack, ConstantBuffers &gt;</a></td><td class="entry"></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="struct_engine_1_1_render_1_1_typed_shader_object_ptr.html#a9a6c0c1520069836bd2813245699e2ec">TypedShaderObjectPtr</a>(ShaderObjectPtr ptr)</td><td class="entry"><a class="el" href="struct_engine_1_1_render_1_1_typed_shader_object_ptr.html">Engine::Render::TypedShaderObjectPtr&lt; R, In, ResourceBlockTypePack, ConstantBuffers &gt;</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
 </table></div><!-- contents -->
 <!-- start footer part -->
 <hr class="footer"/><address class="footer"><small>
-Generated on Fri Dec 11 2026 14:30:44 for Madgine - Doxygen Documentation by&#160;<a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.5
+Generated on Tue Dec 15 2026 10:38:06 for Madgine - Doxygen Documentation by&#160;<a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.5
 </small></address>
 </body>
 </html>

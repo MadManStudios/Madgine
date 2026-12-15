@@ -161,13 +161,13 @@
 <li class="toctree-l2"><a class="reference internal" href="../../../plugins/renderer/directx12/docs/directx12.html">DirectX12</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../plugins/behavior/handler/docs/handler.html">Handler</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../plugins/resources/imageloader/docs/imageloader.html">ImageLoader</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../../plugins/resources/meshloader/docs/meshloader.html">MeshLoader</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../plugins/behavior/nodegraph/docs/nodegraph.html">NodeGraph</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../plugins/audio/oboe/docs/oboeapi.html">Oboe</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../plugins/renderer/opengl/docs/opengl.html">OpenGL</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../plugins/audio/portaudio/docs/portaudioapi.html">PortAudio</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../plugins/behavior/python3/docs/python3.html">Python3</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../plugins/renderer/api/docs/render.html">Render</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../plugins/resources/renderloaders/docs/renderloaders.html">RenderLoaders</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../plugins/resources/api/docs/resources.html">Resources</a><ul>
 <li class="toctree-l3"><a class="reference internal" href="../../../plugins/resources/api/docs/resources.html#resource-types">Resource-Types</a><ul>
 <li class="toctree-l4"><a class="reference internal" href="../../../plugins/resources/api/docs/resources.html#resourceloader">ResourceLoader</a></li>
@@ -306,8 +306,8 @@ $(function() {
 Public Member Functions</h2></td></tr>
 <tr class="memitem:a7b3869a1fa671bfec289418a7844135e"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="struct_engine_1_1_render_1_1_pipeline_signature.html#a7b3869a1fa671bfec289418a7844135e">PipelineSignature</a> ()=default</td></tr>
 <tr class="separator:a7b3869a1fa671bfec289418a7844135e"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a2b8e0c8f185ff6d2f612441541569eec"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="struct_engine_1_1_render_1_1_pipeline_signature.html#a2b8e0c8f185ff6d2f612441541569eec">PipelineSignature</a> (std::initializer_list&lt; <a class="el" href="struct_engine_1_1_render_1_1_resource_block_signature.html">ResourceBlockSignature</a> &gt;)</td></tr>
-<tr class="separator:a2b8e0c8f185ff6d2f612441541569eec"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aac0aa68c3bf1f100b18c8ab816af20b9"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="struct_engine_1_1_render_1_1_pipeline_signature.html#aac0aa68c3bf1f100b18c8ab816af20b9">PipelineSignature</a> (std::string_view resultType, std::string_view inType, std::initializer_list&lt; <a class="el" href="struct_engine_1_1_render_1_1_resource_block_signature.html">ResourceBlockSignature</a> &gt;, std::initializer_list&lt; size_t &gt; bufferSizes)</td></tr>
+<tr class="separator:aac0aa68c3bf1f100b18c8ab816af20b9"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a3b2ddc820d161be68c450586104e4b58"><td class="memItemLeft" align="right" valign="top"><a class="el" href="struct_engine_1_1_render_1_1_pipeline_signature.html">PipelineSignature</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="struct_engine_1_1_render_1_1_pipeline_signature.html#a3b2ddc820d161be68c450586104e4b58">merge</a> (const <a class="el" href="struct_engine_1_1_render_1_1_pipeline_signature.html">PipelineSignature</a> &amp;other) const</td></tr>
 <tr class="separator:a3b2ddc820d161be68c450586104e4b58"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a26a9eada727998920f35b75be978011b"><td class="memItemLeft" align="right" valign="top">auto&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="struct_engine_1_1_render_1_1_pipeline_signature.html#a26a9eada727998920f35b75be978011b">operator&lt;=&gt;</a> (const <a class="el" href="struct_engine_1_1_render_1_1_pipeline_signature.html">PipelineSignature</a> &amp;) const =default</td></tr>
@@ -315,8 +315,14 @@ Public Member Functions</h2></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-attribs" name="pub-attribs"></a>
 Public Attributes</h2></td></tr>
+<tr class="memitem:a8686650fe9cf6e6ce12f2e83d3f6c556"><td class="memItemLeft" align="right" valign="top">std::vector&lt; size_t &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="struct_engine_1_1_render_1_1_pipeline_signature.html#a8686650fe9cf6e6ce12f2e83d3f6c556">mBufferSizes</a></td></tr>
+<tr class="separator:a8686650fe9cf6e6ce12f2e83d3f6c556"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a24bafa54a380559cd76e78a1ae894efe"><td class="memItemLeft" align="right" valign="top">std::string_view&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="struct_engine_1_1_render_1_1_pipeline_signature.html#a24bafa54a380559cd76e78a1ae894efe">mInType</a></td></tr>
+<tr class="separator:a24bafa54a380559cd76e78a1ae894efe"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a24e95d2dd9ca3c2afbf99baefec951a5"><td class="memItemLeft" align="right" valign="top">std::vector&lt; <a class="el" href="struct_engine_1_1_render_1_1_resource_block_signature.html">ResourceBlockSignature</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="struct_engine_1_1_render_1_1_pipeline_signature.html#a24e95d2dd9ca3c2afbf99baefec951a5">mResourceBlocks</a></td></tr>
 <tr class="separator:a24e95d2dd9ca3c2afbf99baefec951a5"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a4f8f523446fc7c2243dbef19a4dd5b79"><td class="memItemLeft" align="right" valign="top">std::string_view&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="struct_engine_1_1_render_1_1_pipeline_signature.html#a4f8f523446fc7c2243dbef19a4dd5b79">mResultType</a></td></tr>
+<tr class="separator:a4f8f523446fc7c2243dbef19a4dd5b79"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
 <h2 class="groupheader">Constructor &amp; Destructor Documentation</h2>
 <a id="a7b3869a1fa671bfec289418a7844135e" name="a7b3869a1fa671bfec289418a7844135e"></a>
@@ -344,8 +350,8 @@ Public Attributes</h2></td></tr>
 
 </div>
 </div>
-<a id="a2b8e0c8f185ff6d2f612441541569eec" name="a2b8e0c8f185ff6d2f612441541569eec"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a2b8e0c8f185ff6d2f612441541569eec">&#9670;&#160;</a></span>PipelineSignature() <span class="overload">[2/2]</span></h2>
+<a id="aac0aa68c3bf1f100b18c8ab816af20b9" name="aac0aa68c3bf1f100b18c8ab816af20b9"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aac0aa68c3bf1f100b18c8ab816af20b9">&#9670;&#160;</a></span>PipelineSignature() <span class="overload">[2/2]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -353,9 +359,31 @@ Public Attributes</h2></td></tr>
         <tr>
           <td class="memname">Engine::Render::PipelineSignature::PipelineSignature </td>
           <td>(</td>
-          <td class="paramtype">std::initializer_list&lt; <a class="el" href="struct_engine_1_1_render_1_1_resource_block_signature.html">ResourceBlockSignature</a> &gt;&#160;</td>
-          <td class="paramname"><em>blocks</em></td><td>)</td>
+          <td class="paramtype">std::string_view&#160;</td>
+          <td class="paramname"><em>resultType</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
           <td></td>
+          <td class="paramtype">std::string_view&#160;</td>
+          <td class="paramname"><em>inType</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::initializer_list&lt; <a class="el" href="struct_engine_1_1_render_1_1_resource_block_signature.html">ResourceBlockSignature</a> &gt;&#160;</td>
+          <td class="paramname"><em>blocks</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::initializer_list&lt; size_t &gt;&#160;</td>
+          <td class="paramname"><em>bufferSizes</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
         </tr>
       </table>
 </div><div class="memdoc">
@@ -408,6 +436,34 @@ Public Attributes</h2></td></tr>
 </div>
 </div>
 <h2 class="groupheader">Member Data Documentation</h2>
+<a id="a4f8f523446fc7c2243dbef19a4dd5b79" name="a4f8f523446fc7c2243dbef19a4dd5b79"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4f8f523446fc7c2243dbef19a4dd5b79">&#9670;&#160;</a></span>mResultType</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::string_view Engine::Render::PipelineSignature::mResultType</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a24bafa54a380559cd76e78a1ae894efe" name="a24bafa54a380559cd76e78a1ae894efe"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a24bafa54a380559cd76e78a1ae894efe">&#9670;&#160;</a></span>mInType</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::string_view Engine::Render::PipelineSignature::mInType</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
 <a id="a24e95d2dd9ca3c2afbf99baefec951a5" name="a24e95d2dd9ca3c2afbf99baefec951a5"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a24e95d2dd9ca3c2afbf99baefec951a5">&#9670;&#160;</a></span>mResourceBlocks</h2>
 
@@ -422,14 +478,28 @@ Public Attributes</h2></td></tr>
 
 </div>
 </div>
+<a id="a8686650fe9cf6e6ce12f2e83d3f6c556" name="a8686650fe9cf6e6ce12f2e83d3f6c556"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8686650fe9cf6e6ce12f2e83d3f6c556">&#9670;&#160;</a></span>mBufferSizes</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::vector&lt;size_t&gt; Engine::Render::PipelineSignature::mBufferSizes</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
 <hr/>The documentation for this struct was generated from the following files:<ul>
-<li>plugins/renderer/api/src/Madgine/render/<a class="el" href="shaderobject_8h.html">shaderobject.h</a></li>
-<li>plugins/renderer/api/src/Madgine/render/<a class="el" href="shaderobject_8cpp.html">shaderobject.cpp</a></li>
+<li>plugins/resources/renderloaders/src/Madgine/renderloaders/<a class="el" href="shaderobject_8h.html">shaderobject.h</a></li>
+<li>plugins/resources/renderloaders/src/Madgine/renderloaders/<a class="el" href="shaderobject_8cpp.html">shaderobject.cpp</a></li>
 </ul>
 </div><!-- contents -->
 <!-- start footer part -->
 <hr class="footer"/><address class="footer"><small>
-Generated on Fri Dec 11 2026 14:30:44 for Madgine - Doxygen Documentation by&#160;<a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.5
+Generated on Tue Dec 15 2026 10:38:06 for Madgine - Doxygen Documentation by&#160;<a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.5
 </small></address>
 </body>
 </html>

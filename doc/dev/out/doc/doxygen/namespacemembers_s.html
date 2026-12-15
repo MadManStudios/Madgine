@@ -163,13 +163,13 @@
 <li class="toctree-l2"><a class="reference internal" href="../../../plugins/renderer/directx12/docs/directx12.html">DirectX12</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../plugins/behavior/handler/docs/handler.html">Handler</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../plugins/resources/imageloader/docs/imageloader.html">ImageLoader</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../../plugins/resources/meshloader/docs/meshloader.html">MeshLoader</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../plugins/behavior/nodegraph/docs/nodegraph.html">NodeGraph</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../plugins/audio/oboe/docs/oboeapi.html">Oboe</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../plugins/renderer/opengl/docs/opengl.html">OpenGL</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../plugins/audio/portaudio/docs/portaudioapi.html">PortAudio</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../plugins/behavior/python3/docs/python3.html">Python3</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../plugins/renderer/api/docs/render.html">Render</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../plugins/resources/renderloaders/docs/renderloaders.html">RenderLoaders</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../plugins/resources/api/docs/resources.html">Resources</a><ul>
 <li class="toctree-l3"><a class="reference internal" href="../../../plugins/resources/api/docs/resources.html#resource-types">Resource-Types</a><ul>
 <li class="toctree-l4"><a class="reference internal" href="../../../plugins/resources/api/docs/resources.html#resourceloader">ResourceLoader</a></li>
@@ -341,12 +341,14 @@ $(function() {
 <li>sFunctionList()&#160;:&#160;<a class="el" href="namespace_engine_1_1_reflect.html#a33630c8cd2b8630aa38c88072677f8a0">Engine::Reflect</a></li>
 <li>sGlobalLog&#160;:&#160;<a class="el" href="namespace_engine_1_1_platform_1_1_log.html#aa671963b24538f3a8477ceedd7a788a5">Engine::Platform::Log</a></li>
 <li>sGlobalRegistry&#160;:&#160;<a class="el" href="namespace_engine_1_1_core.html#a6fc405ba577a864ce6ee6bf62dd0abeb">Engine::Core</a></li>
-<li>shaderCacheInternal()&#160;:&#160;<a class="el" href="namespace_engine_1_1_render.html#a1333012cf0e6f2bfec8a09b1d7d1d3df">Engine::Render</a></li>
-<li>ShaderFileObject&#160;:&#160;<a class="el" href="namespace_engine_1_1_render.html#aaa9f5fccfe23cb531c13439c40432700">Engine::Render</a></li>
+<li>shaderCache()&#160;:&#160;<a class="el" href="namespace_engine_1_1_render.html#a9533750b8fc657a223a3181149b7b1f0">Engine::Render</a></li>
+<li>shaderCacheDirectory()&#160;:&#160;<a class="el" href="namespace_engine_1_1_render.html#a2fcc9af698da546e724fd559546ff198">Engine::Render</a></li>
 <li>shadergenTarget&#160;:&#160;<a class="el" href="namespace_engine_1_1_render.html#a0e6d637cf8ff4d1383da1ef94a7fc34e">Engine::Render</a></li>
+<li>ShaderObjectPtr&#160;:&#160;<a class="el" href="namespace_engine_1_1_render.html#a0143088dce7dcd9d6e14b33df51c677c">Engine::Render</a></li>
+<li>ShaderObjectRef&#160;:&#160;<a class="el" href="namespace_engine_1_1_render.html#a29704fa1833e8d5b9384df27f4347d35">Engine::Render</a></li>
 <li>ShaderType&#160;:&#160;<a class="el" href="namespace_engine_1_1_render.html#aca15bb3bf29d2afc8394dca2a093a6d4">Engine::Render</a></li>
 <li>Shift&#160;:&#160;<a class="el" href="namespace_engine_1_1_platform_1_1_input_1_1_key.html#acc830e29a87e19a7d2f97672dab85b07ac707846a93bf40201c3638910be0ceac">Engine::Platform::Input::Key</a></li>
-<li>shiftTupleReference()&#160;:&#160;<a class="el" href="namespace_engine_1_1_tuple_unpacker.html#ade9a97b2ea8186b68ae6cfd4b932c3d8">Engine::TupleUnpacker</a></li>
+<li>shiftTupleReference()&#160;:&#160;<a class="el" href="namespace_engine_1_1_tuple_unpacker.html#a9dd6b1d940ffad3f7649de864736c094">Engine::TupleUnpacker</a></li>
 <li>shippingPath()&#160;:&#160;<a class="el" href="namespace_engine_1_1_platform_1_1_filesystem.html#a6c3b495c672a185bb56823bbc20b9e50">Engine::Platform::Filesystem</a></li>
 <li>showHelp&#160;:&#160;<a class="el" href="namespace_engine_1_1_core.html#a4bd17d7c3695ccaaae65490b2c4c10a7">Engine::Core</a></li>
 <li>sign()&#160;:&#160;<a class="el" href="namespace_engine_1_1_math.html#a99157d577a7152370d9efa19fea2edd9">Engine::Math</a></li>
@@ -402,7 +404,7 @@ $(function() {
 </div><!-- contents -->
 <!-- start footer part -->
 <hr class="footer"/><address class="footer"><small>
-Generated on Fri Dec 11 2026 14:30:46 for Madgine - Doxygen Documentation by&#160;<a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.5
+Generated on Tue Dec 15 2026 10:38:07 for Madgine - Doxygen Documentation by&#160;<a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.5
 </small></address>
 </body>
 </html>

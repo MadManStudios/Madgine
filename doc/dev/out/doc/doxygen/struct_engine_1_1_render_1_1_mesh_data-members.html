@@ -161,13 +161,13 @@
 <li class="toctree-l2"><a class="reference internal" href="../../../plugins/renderer/directx12/docs/directx12.html">DirectX12</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../plugins/behavior/handler/docs/handler.html">Handler</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../plugins/resources/imageloader/docs/imageloader.html">ImageLoader</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../../plugins/resources/meshloader/docs/meshloader.html">MeshLoader</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../plugins/behavior/nodegraph/docs/nodegraph.html">NodeGraph</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../plugins/audio/oboe/docs/oboeapi.html">Oboe</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../plugins/renderer/opengl/docs/opengl.html">OpenGL</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../plugins/audio/portaudio/docs/portaudioapi.html">PortAudio</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../plugins/behavior/python3/docs/python3.html">Python3</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../plugins/renderer/api/docs/render.html">Render</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../plugins/resources/renderloaders/docs/renderloaders.html">RenderLoaders</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../plugins/resources/api/docs/resources.html">Resources</a><ul>
 <li class="toctree-l3"><a class="reference internal" href="../../../plugins/resources/api/docs/resources.html#resource-types">Resource-Types</a><ul>
 <li class="toctree-l4"><a class="reference internal" href="../../../plugins/resources/api/docs/resources.html#resourceloader">ResourceLoader</a></li>
@@ -301,16 +301,15 @@ $(function() {
   <tr class="even"><td class="entry"><a class="el" href="struct_engine_1_1_render_1_1_mesh_data.html#afcb8085f17b4f431f3a6002d43617838">calculateAABB</a>(const std::vector&lt; VertexType &gt; &amp;vertices)</td><td class="entry"><a class="el" href="struct_engine_1_1_render_1_1_mesh_data.html">Engine::Render::MeshData</a></td><td class="entry"><span class="mlabel">inline</span><span class="mlabel">static</span></td></tr>
   <tr class="odd"><td class="entry"><a class="el" href="struct_engine_1_1_render_1_1_mesh_data.html#ae26e8ae76b59f47b3524a6c66ad1cae2">mAABB</a></td><td class="entry"><a class="el" href="struct_engine_1_1_render_1_1_mesh_data.html">Engine::Render::MeshData</a></td><td class="entry"></td></tr>
   <tr class="even"><td class="entry"><a class="el" href="struct_engine_1_1_render_1_1_mesh_data.html#a4299635bd602fdfed29dc4dded44226f">MeshData</a>()=default</td><td class="entry"><a class="el" href="struct_engine_1_1_render_1_1_mesh_data.html">Engine::Render::MeshData</a></td><td class="entry"></td></tr>
-  <tr class="odd"><td class="entry"><a class="el" href="struct_engine_1_1_render_1_1_mesh_data.html#a9ada4050d5c6f25581e9f1dbd9e9ebc7">MeshData</a>(size_t groupSize, std::vector&lt; VertexType &gt; vertices, std::vector&lt; uint32_t &gt; indices={}, std::vector&lt; Material &gt; materials={})</td><td class="entry"><a class="el" href="struct_engine_1_1_render_1_1_mesh_data.html">Engine::Render::MeshData</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="struct_engine_1_1_render_1_1_mesh_data.html#a8e746785e9300221c61fe58b4e1343b5">MeshData</a>(size_t groupSize, std::vector&lt; VertexType &gt; vertices, std::vector&lt; uint32_t &gt; indices={})</td><td class="entry"><a class="el" href="struct_engine_1_1_render_1_1_mesh_data.html">Engine::Render::MeshData</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
   <tr class="even"><td class="entry"><a class="el" href="struct_engine_1_1_render_1_1_mesh_data.html#a838c4297433eb0c678c15a1a73990be0">mFormat</a></td><td class="entry"><a class="el" href="struct_engine_1_1_render_1_1_mesh_data.html">Engine::Render::MeshData</a></td><td class="entry"></td></tr>
   <tr class="odd"><td class="entry"><a class="el" href="struct_engine_1_1_render_1_1_mesh_data.html#aa72b89a3ce679a77ddd8f1f3e71fbff3">mGroupSize</a></td><td class="entry"><a class="el" href="struct_engine_1_1_render_1_1_mesh_data.html">Engine::Render::MeshData</a></td><td class="entry"></td></tr>
   <tr class="even"><td class="entry"><a class="el" href="struct_engine_1_1_render_1_1_mesh_data.html#a3d3d720d85ba7b309faf031c5289a54c">mIndices</a></td><td class="entry"><a class="el" href="struct_engine_1_1_render_1_1_mesh_data.html">Engine::Render::MeshData</a></td><td class="entry"></td></tr>
-  <tr class="odd"><td class="entry"><a class="el" href="struct_engine_1_1_render_1_1_mesh_data.html#a2aba5f47a730ef33240d3ff1b170685d">mMaterials</a></td><td class="entry"><a class="el" href="struct_engine_1_1_render_1_1_mesh_data.html">Engine::Render::MeshData</a></td><td class="entry"></td></tr>
-  <tr class="even"><td class="entry"><a class="el" href="struct_engine_1_1_render_1_1_mesh_data.html#a19d970a15c2186c0ae8cdfb6e7b0bd44">mVertices</a></td><td class="entry"><a class="el" href="struct_engine_1_1_render_1_1_mesh_data.html">Engine::Render::MeshData</a></td><td class="entry"></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="struct_engine_1_1_render_1_1_mesh_data.html#a19d970a15c2186c0ae8cdfb6e7b0bd44">mVertices</a></td><td class="entry"><a class="el" href="struct_engine_1_1_render_1_1_mesh_data.html">Engine::Render::MeshData</a></td><td class="entry"></td></tr>
 </table></div><!-- contents -->
 <!-- start footer part -->
 <hr class="footer"/><address class="footer"><small>
-Generated on Fri Dec 11 2026 14:30:44 for Madgine - Doxygen Documentation by&#160;<a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.5
+Generated on Tue Dec 15 2026 10:38:06 for Madgine - Doxygen Documentation by&#160;<a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.5
 </small></address>
 </body>
 </html>

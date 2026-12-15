@@ -161,13 +161,13 @@
 <li class="toctree-l2"><a class="reference internal" href="../../../plugins/renderer/directx12/docs/directx12.html">DirectX12</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../plugins/behavior/handler/docs/handler.html">Handler</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../plugins/resources/imageloader/docs/imageloader.html">ImageLoader</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../../plugins/resources/meshloader/docs/meshloader.html">MeshLoader</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../plugins/behavior/nodegraph/docs/nodegraph.html">NodeGraph</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../plugins/audio/oboe/docs/oboeapi.html">Oboe</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../plugins/renderer/opengl/docs/opengl.html">OpenGL</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../plugins/audio/portaudio/docs/portaudioapi.html">PortAudio</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../plugins/behavior/python3/docs/python3.html">Python3</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../plugins/renderer/api/docs/render.html">Render</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../plugins/resources/renderloaders/docs/renderloaders.html">RenderLoaders</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../plugins/resources/api/docs/resources.html">Resources</a><ul>
 <li class="toctree-l3"><a class="reference internal" href="../../../plugins/resources/api/docs/resources.html#resource-types">Resource-Types</a><ul>
 <li class="toctree-l4"><a class="reference internal" href="../../../plugins/resources/api/docs/resources.html#resourceloader">ResourceLoader</a></li>
@@ -299,19 +299,13 @@ $(function() {
 </div><!--header-->
 <div class="contents">
 
-<p><code>#include &lt;pipelineinstance.h&gt;</code></p>
+<p><code>#include &lt;pipelineloader.h&gt;</code></p>
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-attribs" name="pub-attribs"></a>
 Public Attributes</h2></td></tr>
-<tr class="memitem:a8c7debd4620157972e3a346b0671712c"><td class="memItemLeft" align="right" valign="top">std::vector&lt; size_t &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="struct_engine_1_1_render_1_1_pipeline_configuration.html#a8c7debd4620157972e3a346b0671712c">bufferSizes</a></td></tr>
-<tr class="separator:a8c7debd4620157972e3a346b0671712c"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a203382c29b3b10af239abf6bfab09d78"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="struct_engine_1_1_render_1_1_pipeline_configuration.html#a203382c29b3b10af239abf6bfab09d78">depthChecking</a> = true</td></tr>
-<tr class="separator:a203382c29b3b10af239abf6bfab09d78"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:aeb7e1e6f88b7d280e67951dc03ffa373"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="struct_engine_1_1_render_1_1_pipeline_configuration.html#aeb7e1e6f88b7d280e67951dc03ffa373">depthWriting</a> = true</td></tr>
-<tr class="separator:aeb7e1e6f88b7d280e67951dc03ffa373"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:aba9bb64facf8c1420409bd4a227e11a7"><td class="memItemLeft" align="right" valign="top"><a class="el" href="struct_engine_1_1_render_1_1_shader_object_ptr.html">ShaderObjectPtr</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="struct_engine_1_1_render_1_1_pipeline_configuration.html#aba9bb64facf8c1420409bd4a227e11a7">ps</a></td></tr>
+<tr class="memitem:aba9bb64facf8c1420409bd4a227e11a7"><td class="memItemLeft" align="right" valign="top"><a class="el" href="namespace_engine_1_1_render.html#a0143088dce7dcd9d6e14b33df51c677c">ShaderObjectPtr</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="struct_engine_1_1_render_1_1_pipeline_configuration.html#aba9bb64facf8c1420409bd4a227e11a7">ps</a></td></tr>
 <tr class="separator:aba9bb64facf8c1420409bd4a227e11a7"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:ab9485a17f54ff9b732a412a0dc7a816d"><td class="memItemLeft" align="right" valign="top"><a class="el" href="struct_engine_1_1_render_1_1_shader_object_ptr.html">ShaderObjectPtr</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="struct_engine_1_1_render_1_1_pipeline_configuration.html#ab9485a17f54ff9b732a412a0dc7a816d">vs</a></td></tr>
+<tr class="memitem:ab9485a17f54ff9b732a412a0dc7a816d"><td class="memItemLeft" align="right" valign="top"><a class="el" href="namespace_engine_1_1_render.html#a0143088dce7dcd9d6e14b33df51c677c">ShaderObjectPtr</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="struct_engine_1_1_render_1_1_pipeline_configuration.html#ab9485a17f54ff9b732a412a0dc7a816d">vs</a></td></tr>
 <tr class="separator:ab9485a17f54ff9b732a412a0dc7a816d"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
 <h2 class="groupheader">Member Data Documentation</h2>
@@ -322,7 +316,7 @@ Public Attributes</h2></td></tr>
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname"><a class="el" href="struct_engine_1_1_render_1_1_shader_object_ptr.html">ShaderObjectPtr</a> Engine::Render::PipelineConfiguration::vs</td>
+          <td class="memname"><a class="el" href="namespace_engine_1_1_render.html#a0143088dce7dcd9d6e14b33df51c677c">ShaderObjectPtr</a> Engine::Render::PipelineConfiguration::vs</td>
         </tr>
       </table>
 </div><div class="memdoc">
@@ -336,49 +330,7 @@ Public Attributes</h2></td></tr>
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname"><a class="el" href="struct_engine_1_1_render_1_1_shader_object_ptr.html">ShaderObjectPtr</a> Engine::Render::PipelineConfiguration::ps</td>
-        </tr>
-      </table>
-</div><div class="memdoc">
-
-</div>
-</div>
-<a id="a8c7debd4620157972e3a346b0671712c" name="a8c7debd4620157972e3a346b0671712c"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a8c7debd4620157972e3a346b0671712c">&#9670;&#160;</a></span>bufferSizes</h2>
-
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname">std::vector&lt;size_t&gt; Engine::Render::PipelineConfiguration::bufferSizes</td>
-        </tr>
-      </table>
-</div><div class="memdoc">
-
-</div>
-</div>
-<a id="a203382c29b3b10af239abf6bfab09d78" name="a203382c29b3b10af239abf6bfab09d78"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a203382c29b3b10af239abf6bfab09d78">&#9670;&#160;</a></span>depthChecking</h2>
-
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname">bool Engine::Render::PipelineConfiguration::depthChecking = true</td>
-        </tr>
-      </table>
-</div><div class="memdoc">
-
-</div>
-</div>
-<a id="aeb7e1e6f88b7d280e67951dc03ffa373" name="aeb7e1e6f88b7d280e67951dc03ffa373"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#aeb7e1e6f88b7d280e67951dc03ffa373">&#9670;&#160;</a></span>depthWriting</h2>
-
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname">bool Engine::Render::PipelineConfiguration::depthWriting = true</td>
+          <td class="memname"><a class="el" href="namespace_engine_1_1_render.html#a0143088dce7dcd9d6e14b33df51c677c">ShaderObjectPtr</a> Engine::Render::PipelineConfiguration::ps</td>
         </tr>
       </table>
 </div><div class="memdoc">
@@ -386,12 +338,12 @@ Public Attributes</h2></td></tr>
 </div>
 </div>
 <hr/>The documentation for this struct was generated from the following file:<ul>
-<li>plugins/renderer/api/src/Madgine/render/<a class="el" href="pipelineinstance_8h.html">pipelineinstance.h</a></li>
+<li>plugins/renderer/api/src/Madgine/render/<a class="el" href="pipelineloader_8h.html">pipelineloader.h</a></li>
 </ul>
 </div><!-- contents -->
 <!-- start footer part -->
 <hr class="footer"/><address class="footer"><small>
-Generated on Fri Dec 11 2026 14:30:44 for Madgine - Doxygen Documentation by&#160;<a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.5
+Generated on Tue Dec 15 2026 10:38:06 for Madgine - Doxygen Documentation by&#160;<a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.5
 </small></address>
 </body>
 </html>

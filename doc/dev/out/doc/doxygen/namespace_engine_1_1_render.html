@@ -161,13 +161,13 @@
 <li class="toctree-l2"><a class="reference internal" href="../../../plugins/renderer/directx12/docs/directx12.html">DirectX12</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../plugins/behavior/handler/docs/handler.html">Handler</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../plugins/resources/imageloader/docs/imageloader.html">ImageLoader</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../../plugins/resources/meshloader/docs/meshloader.html">MeshLoader</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../plugins/behavior/nodegraph/docs/nodegraph.html">NodeGraph</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../plugins/audio/oboe/docs/oboeapi.html">Oboe</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../plugins/renderer/opengl/docs/opengl.html">OpenGL</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../plugins/audio/portaudio/docs/portaudioapi.html">PortAudio</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../plugins/behavior/python3/docs/python3.html">Python3</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../plugins/renderer/api/docs/render.html">Render</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../plugins/resources/renderloaders/docs/renderloaders.html">RenderLoaders</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../plugins/resources/api/docs/resources.html">Resources</a><ul>
 <li class="toctree-l3"><a class="reference internal" href="../../../plugins/resources/api/docs/resources.html#resource-types">Resource-Types</a><ul>
 <li class="toctree-l4"><a class="reference internal" href="../../../plugins/resources/api/docs/resources.html#resourceloader">ResourceLoader</a></li>
@@ -400,11 +400,11 @@ Classes</h2></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="struct_engine_1_1_render_1_1_g_p_u_ptr_3_01_void_0f_0e_4.html">GPUPtr&lt; Void[]&gt;</a></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="struct_engine_1_1_render_1_1_instance_configuration.html">InstanceConfiguration</a></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="struct_engine_1_1_render_1_1_key_frame.html">KeyFrame</a></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="struct_engine_1_1_render_1_1_merged_shader_object.html">MergedShaderObject</a></td></tr>
-<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="struct_engine_1_1_render_1_1_merged_shader_object_base.html">MergedShaderObjectBase</a></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="struct_engine_1_1_render_1_1_mesh_data.html">MeshData</a></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -448,6 +448,8 @@ Classes</h2></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="struct_engine_1_1_render_1_1_pipeline_loader.html">PipelineLoader</a></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="struct_engine_1_1_render_1_1_pipeline_loader_interface.html">PipelineLoaderInterface</a></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="struct_engine_1_1_render_1_1_pipeline_signature.html">PipelineSignature</a></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="struct_engine_1_1_render_1_1_point_shadow_render_data.html">PointShadowRenderData</a></td></tr>
@@ -486,6 +488,8 @@ Classes</h2></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="struct_engine_1_1_render_1_1_shader_cache.html">ShaderCache</a></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="struct_engine_1_1_render_1_1_shader_file_object.html">ShaderFileObject</a></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="struct_engine_1_1_render_1_1_shader_file_object_base.html">ShaderFileObjectBase</a></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="struct_engine_1_1_render_1_1_shader_metadata.html">ShaderMetadata</a></td></tr>
@@ -494,11 +498,13 @@ Classes</h2></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="struct_engine_1_1_render_1_1_shader_object_base.html">ShaderObjectBase</a></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="struct_engine_1_1_render_1_1_shader_object_ptr.html">ShaderObjectPtr</a></td></tr>
-<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="struct_engine_1_1_render_1_1_shadow_render_pass.html">ShadowRenderPass</a></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="struct_engine_1_1_render_1_1_shadow_scene_render_data.html">ShadowSceneRenderData</a></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="struct_engine_1_1_render_1_1sizeof__helper.html">sizeof_helper</a></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="struct_engine_1_1_render_1_1sizeof__helper_3_01void_01_4.html">sizeof_helper&lt; void &gt;</a></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="struct_engine_1_1_render_1_1_skeleton_descriptor.html">SkeletonDescriptor</a></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -509,6 +515,8 @@ Classes</h2></td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="struct_engine_1_1_render_1_1_texture.html">Texture</a></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="struct_engine_1_1_render_1_1_typed_shader_object_ptr.html">TypedShaderObjectPtr</a></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="struct_engine_1_1_render_1_1_typed_shader_object_ref.html">TypedShaderObjectRef</a></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="struct_engine_1_1_render_1_1_type_face.html">TypeFace</a></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -564,8 +572,6 @@ Classes</h2></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="struct_engine_1_1_render_1_1_vulkan_texture.html">VulkanTexture</a></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="struct_engine_1_1_render_1_1_wrapper.html">Wrapper</a></td></tr>
-<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="typedef-members" name="typedef-members"></a>
 Typedefs</h2></td></tr>
@@ -578,9 +584,10 @@ Typedefs</h2></td></tr>
 <tr class="separator:a172810e416b451b19ea81816b7fa93b6"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a50cb6392f53a7495b36bb34cc29937f6"><td class="memItemLeft" align="right" valign="top">typedef <a class="el" href="classint.html">int</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespace_engine_1_1_render.html#a50cb6392f53a7495b36bb34cc29937f6">RenderPassFlags</a></td></tr>
 <tr class="separator:a50cb6392f53a7495b36bb34cc29937f6"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:aaa9f5fccfe23cb531c13439c40432700"><td class="memTemplParams" colspan="2">template&lt;<a class="el" href="struct_engine_1_1fixed__string.html">fixed_string</a> R, <a class="el" href="struct_engine_1_1fixed__string.html">fixed_string</a> In, typename... ConstantBuffers&gt; </td></tr>
-<tr class="memitem:aaa9f5fccfe23cb531c13439c40432700"><td class="memTemplItemLeft" align="right" valign="top">using&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="namespace_engine_1_1_render.html#aaa9f5fccfe23cb531c13439c40432700">ShaderFileObject</a> = <a class="el" href="struct_engine_1_1_render_1_1_shader_object.html">ShaderObject</a>&lt; <a class="el" href="struct_engine_1_1_render_1_1_shader_file_object_base.html">ShaderFileObjectBase</a>, R, In, ConstantBuffers... &gt;</td></tr>
-<tr class="separator:aaa9f5fccfe23cb531c13439c40432700"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a0143088dce7dcd9d6e14b33df51c677c"><td class="memItemLeft" align="right" valign="top">using&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespace_engine_1_1_render.html#a0143088dce7dcd9d6e14b33df51c677c">ShaderObjectPtr</a> = <a class="el" href="struct_engine_1_1_render_1_1_shader_object_base.html">ShaderObjectBase</a> *</td></tr>
+<tr class="separator:a0143088dce7dcd9d6e14b33df51c677c"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a29704fa1833e8d5b9384df27f4347d35"><td class="memItemLeft" align="right" valign="top">using&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespace_engine_1_1_render.html#a29704fa1833e8d5b9384df27f4347d35">ShaderObjectRef</a> = <a class="el" href="struct_engine_1_1_render_1_1_shader_object_base.html">ShaderObjectBase</a> &amp;</td></tr>
+<tr class="separator:a29704fa1833e8d5b9384df27f4347d35"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:acf4d21ad6f42937445a8ef1b6ff82655"><td class="memItemLeft" align="right" valign="top">using&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespace_engine_1_1_render.html#acf4d21ad6f42937445a8ef1b6ff82655">TexturePtr</a> = std::shared_ptr&lt; <a class="el" href="struct_engine_1_1_render_1_1_texture.html">Texture</a> &gt;</td></tr>
 <tr class="separator:acf4d21ad6f42937445a8ef1b6ff82655"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a67ac27d003951332f998928a7f95e2c1"><td class="memItemLeft" align="right" valign="top">using&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespace_engine_1_1_render.html#a67ac27d003951332f998928a7f95e2c1">VectorKeyFrame</a> = <a class="el" href="struct_engine_1_1_render_1_1_key_frame.html">KeyFrame</a>&lt; <a class="el" href="struct_engine_1_1_math_1_1_vector3.html">Math::Vector3</a> &gt;</td></tr>
@@ -700,21 +707,25 @@ Functions</h2></td></tr>
 <tr class="separator:a4857c941b215cbfdbf09aec61ebb032d"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a89bf77ff630adad8bce72c606fcf8518"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespace_engine_1_1_render.html#a89bf77ff630adad8bce72c606fcf8518">isDeviceSuitable</a> (VkPhysicalDevice device)</td></tr>
 <tr class="separator:a89bf77ff630adad8bce72c606fcf8518"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a4229ad73728ffadad737f4a6ab59d127"><td class="memTemplParams" colspan="2">template&lt;typename V &gt; </td></tr>
-<tr class="memitem:a4229ad73728ffadad737f4a6ab59d127"><td class="memTemplItemLeft" align="right" valign="top">bool&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="namespace_engine_1_1_render.html#a4229ad73728ffadad737f4a6ab59d127">loadVertices</a> (<a class="el" href="struct_engine_1_1_render_1_1_mesh_data.html">MeshData</a> &amp;mesh, <a class="el" href="struct_engine_1_1_render_1_1_mesh_loader.html">MeshLoader</a> &amp;loader, const aiScene *scene, std::vector&lt; <a class="el" href="struct_engine_1_1_render_1_1_mesh_data_1_1_material.html">MeshData::Material</a> &gt; materials)</td></tr>
-<tr class="separator:a4229ad73728ffadad737f4a6ab59d127"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ac65f510ce803436e967afee48df4351e"><td class="memTemplParams" colspan="2">template&lt;typename V &gt; </td></tr>
+<tr class="memitem:ac65f510ce803436e967afee48df4351e"><td class="memTemplItemLeft" align="right" valign="top">bool&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="namespace_engine_1_1_render.html#ac65f510ce803436e967afee48df4351e">loadVertices</a> (<a class="el" href="struct_engine_1_1_render_1_1_mesh_data.html">MeshData</a> &amp;mesh, <a class="el" href="struct_engine_1_1_render_1_1_mesh_loader.html">MeshLoader</a> &amp;loader, const aiScene *scene)</td></tr>
+<tr class="separator:ac65f510ce803436e967afee48df4351e"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a0abc8dd7360f2ade6d62fef72937d7c9"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classvoid.html">void</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespace_engine_1_1_render.html#a0abc8dd7360f2ade6d62fef72937d7c9">makeCurrent</a> (SurfaceHandle surface, ContextHandle context)</td></tr>
 <tr class="separator:a0abc8dd7360f2ade6d62fef72937d7c9"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:aaaf3d3fe9f201732d5accc9b5ad16eea"><td class="memItemLeft" align="right" valign="top">std::ostream &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespace_engine_1_1_render.html#aaaf3d3fe9f201732d5accc9b5ad16eea">operator&lt;&lt;</a> (std::ostream &amp;out, const <a class="el" href="struct_engine_1_1_render_1_1_shader_object_ptr.html">ShaderObjectPtr</a> &amp;p)</td></tr>
-<tr class="separator:aaaf3d3fe9f201732d5accc9b5ad16eea"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a4f17b66ee7ee395cb09007b811fc280b"><td class="memItemLeft" align="right" valign="top">std::ostream &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespace_engine_1_1_render.html#a4f17b66ee7ee395cb09007b811fc280b">operator&lt;&lt;</a> (std::ostream &amp;out, const <a class="el" href="namespace_engine_1_1_render.html#a0143088dce7dcd9d6e14b33df51c677c">ShaderObjectPtr</a> &amp;p)</td></tr>
+<tr class="separator:a4f17b66ee7ee395cb09007b811fc280b"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a221bcfaae4b449c73817b20e5b46ed05"><td class="memItemLeft" align="right" valign="top"><a class="el" href="struct_engine_1_1_render_1_1_swap_chain_support_details.html">SwapChainSupportDetails</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespace_engine_1_1_render.html#a221bcfaae4b449c73817b20e5b46ed05">querySwapChainSupport</a> (VkPhysicalDevice device, VkSurfaceKHR surface)</td></tr>
 <tr class="separator:a221bcfaae4b449c73817b20e5b46ed05"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a64e2d993f098e14a94959b7418081a94"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classvoid.html">void</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespace_engine_1_1_render.html#a64e2d993f098e14a94959b7418081a94">registerShader</a> (std::string_view name, <a class="el" href="namespace_engine_1_1_render.html#a29704fa1833e8d5b9384df27f4347d35">ShaderObjectRef</a> object)</td></tr>
+<tr class="separator:a64e2d993f098e14a94959b7418081a94"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ac394a7b91464d7e18d15faa19af3af66"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classvoid.html">void</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespace_engine_1_1_render.html#ac394a7b91464d7e18d15faa19af3af66">resetContext</a> ()</td></tr>
 <tr class="separator:ac394a7b91464d7e18d15faa19af3af66"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ae064c4dee8123f49ea31864bf78d141d"><td class="memItemLeft" align="right" valign="top">VkPhysicalDevice&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespace_engine_1_1_render.html#ae064c4dee8123f49ea31864bf78d141d">selectPhysicalDevice</a> (VkInstance instance)</td></tr>
 <tr class="separator:ae064c4dee8123f49ea31864bf78d141d"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a1333012cf0e6f2bfec8a09b1d7d1d3df"><td class="memItemLeft" align="right" valign="top">std::list&lt; <a class="el" href="struct_engine_1_1_render_1_1_shader_object_ptr.html">ShaderObjectPtr</a>(*)()&gt; &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespace_engine_1_1_render.html#a1333012cf0e6f2bfec8a09b1d7d1d3df">shaderCacheInternal</a> ()</td></tr>
-<tr class="separator:a1333012cf0e6f2bfec8a09b1d7d1d3df"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a9533750b8fc657a223a3181149b7b1f0"><td class="memItemLeft" align="right" valign="top">const <a class="el" href="struct_engine_1_1_render_1_1_shader_cache.html">ShaderCache</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespace_engine_1_1_render.html#a9533750b8fc657a223a3181149b7b1f0">shaderCache</a> ()</td></tr>
+<tr class="separator:a9533750b8fc657a223a3181149b7b1f0"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a2fcc9af698da546e724fd559546ff198"><td class="memItemLeft" align="right" valign="top"><a class="el" href="struct_engine_1_1_platform_1_1_filesystem_1_1_path.html">Platform::Filesystem::Path</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespace_engine_1_1_render.html#a2fcc9af698da546e724fd559546ff198">shaderCacheDirectory</a> ()</td></tr>
+<tr class="separator:a2fcc9af698da546e724fd559546ff198"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:aced1b1f4284236db2772ad4470921a26"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classvoid.html">void</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespace_engine_1_1_render.html#aced1b1f4284236db2772ad4470921a26">swapBuffers</a> (SurfaceHandle surface, ContextHandle context)</td></tr>
 <tr class="separator:aced1b1f4284236db2772ad4470921a26"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a48c585d92508a7832a50e9948ce0693d"><td class="memItemLeft" align="right" valign="top">GLenum&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespace_engine_1_1_render.html#a48c585d92508a7832a50e9948ce0693d">toGLFormat</a> (<a class="el" href="namespace_engine_1_1_render.html#ad4f85580b5cfb0cb84748f6f4b47153f">TextureFormat</a> format)</td></tr>
@@ -910,22 +921,6 @@ template&lt;typename T &gt; </div>
 
 </div>
 </div>
-<a id="aaa9f5fccfe23cb531c13439c40432700" name="aaa9f5fccfe23cb531c13439c40432700"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#aaa9f5fccfe23cb531c13439c40432700">&#9670;&#160;</a></span>ShaderFileObject</h2>
-
-<div class="memitem">
-<div class="memproto">
-<div class="memtemplate">
-template&lt;<a class="el" href="struct_engine_1_1fixed__string.html">fixed_string</a> R, <a class="el" href="struct_engine_1_1fixed__string.html">fixed_string</a> In, typename... ConstantBuffers&gt; </div>
-      <table class="memname">
-        <tr>
-          <td class="memname">using <a class="el" href="namespace_engine_1_1_render.html#aaa9f5fccfe23cb531c13439c40432700">Engine::Render::ShaderFileObject</a> = typedef <a class="el" href="struct_engine_1_1_render_1_1_shader_object.html">ShaderObject</a>&lt;<a class="el" href="struct_engine_1_1_render_1_1_shader_file_object_base.html">ShaderFileObjectBase</a>, R, In, ConstantBuffers...&gt;</td>
-        </tr>
-      </table>
-</div><div class="memdoc">
-
-</div>
-</div>
 <a id="aef999500f2e2f43fd56081a7818ede1f" name="aef999500f2e2f43fd56081a7818ede1f"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#aef999500f2e2f43fd56081a7818ede1f">&#9670;&#160;</a></span>VulkanPtr2</h2>
 
@@ -980,6 +975,34 @@ template&lt;typename T , auto D&gt; </div>
       <table class="memname">
         <tr>
           <td class="memname">using <a class="el" href="namespace_engine_1_1_render.html#a172810e416b451b19ea81816b7fa93b6">Engine::Render::QuaternionKeyFrame</a> = typedef <a class="el" href="struct_engine_1_1_render_1_1_key_frame.html">KeyFrame</a>&lt;<a class="el" href="struct_engine_1_1_math_1_1_quaternion.html">Math::Quaternion</a>&gt;</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a0143088dce7dcd9d6e14b33df51c677c" name="a0143088dce7dcd9d6e14b33df51c677c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0143088dce7dcd9d6e14b33df51c677c">&#9670;&#160;</a></span>ShaderObjectPtr</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">using <a class="el" href="namespace_engine_1_1_render.html#a0143088dce7dcd9d6e14b33df51c677c">Engine::Render::ShaderObjectPtr</a> = typedef <a class="el" href="struct_engine_1_1_render_1_1_shader_object_base.html">ShaderObjectBase</a> *</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a29704fa1833e8d5b9384df27f4347d35" name="a29704fa1833e8d5b9384df27f4347d35"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a29704fa1833e8d5b9384df27f4347d35">&#9670;&#160;</a></span>ShaderObjectRef</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">using <a class="el" href="namespace_engine_1_1_render.html#a29704fa1833e8d5b9384df27f4347d35">Engine::Render::ShaderObjectRef</a> = typedef <a class="el" href="struct_engine_1_1_render_1_1_shader_object_base.html">ShaderObjectBase</a> &amp;</td>
         </tr>
       </table>
 </div><div class="memdoc">
@@ -1149,51 +1172,6 @@ template&lt;typename T , auto D&gt; </div>
           <td></td>
           <td class="paramtype">Light&#160;</td>
           <td class="paramname">&#160;</td>
-        </tr>
-        <tr>
-          <td></td>
-          <td>)</td>
-          <td></td><td></td>
-        </tr>
-      </table>
-</div><div class="memdoc">
-
-</div>
-</div>
-<a id="a1333012cf0e6f2bfec8a09b1d7d1d3df" name="a1333012cf0e6f2bfec8a09b1d7d1d3df"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a1333012cf0e6f2bfec8a09b1d7d1d3df">&#9670;&#160;</a></span>shaderCacheInternal()</h2>
-
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname">std::list&lt; <a class="el" href="struct_engine_1_1_render_1_1_shader_object_ptr.html">ShaderObjectPtr</a>(*)()&gt; &amp; Engine::Render::shaderCacheInternal </td>
-          <td>(</td>
-          <td class="paramname"></td><td>)</td>
-          <td></td>
-        </tr>
-      </table>
-</div><div class="memdoc">
-
-</div>
-</div>
-<a id="aaaf3d3fe9f201732d5accc9b5ad16eea" name="aaaf3d3fe9f201732d5accc9b5ad16eea"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#aaaf3d3fe9f201732d5accc9b5ad16eea">&#9670;&#160;</a></span>operator&lt;&lt;()</h2>
-
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname">std::ostream &amp; Engine::Render::operator&lt;&lt; </td>
-          <td>(</td>
-          <td class="paramtype">std::ostream &amp;&#160;</td>
-          <td class="paramname"><em>out</em>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">const <a class="el" href="struct_engine_1_1_render_1_1_shader_object_ptr.html">ShaderObjectPtr</a> &amp;&#160;</td>
-          <td class="paramname"><em>p</em>&#160;</td>
         </tr>
         <tr>
           <td></td>
@@ -2181,8 +2159,8 @@ template&lt;typename F &gt; </div>
 
 </div>
 </div>
-<a id="a4229ad73728ffadad737f4a6ab59d127" name="a4229ad73728ffadad737f4a6ab59d127"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a4229ad73728ffadad737f4a6ab59d127">&#9670;&#160;</a></span>loadVertices()</h2>
+<a id="ac65f510ce803436e967afee48df4351e" name="ac65f510ce803436e967afee48df4351e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac65f510ce803436e967afee48df4351e">&#9670;&#160;</a></span>loadVertices()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -2205,13 +2183,97 @@ template&lt;typename V &gt; </div>
           <td class="paramkey"></td>
           <td></td>
           <td class="paramtype">const aiScene *&#160;</td>
-          <td class="paramname"><em>scene</em>, </td>
+          <td class="paramname"><em>scene</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a4f17b66ee7ee395cb09007b811fc280b" name="a4f17b66ee7ee395cb09007b811fc280b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4f17b66ee7ee395cb09007b811fc280b">&#9670;&#160;</a></span>operator&lt;&lt;()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="renderloaderslib_8h.html#a3b297c45036a7fc7b04e1d33c82f21cb">MADGINE_RENDERLOADERS_EXPORT</a> std::ostream &amp; Engine::Render::operator&lt;&lt; </td>
+          <td>(</td>
+          <td class="paramtype">std::ostream &amp;&#160;</td>
+          <td class="paramname"><em>out</em>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">std::vector&lt; <a class="el" href="struct_engine_1_1_render_1_1_mesh_data_1_1_material.html">MeshData::Material</a> &gt;&#160;</td>
-          <td class="paramname"><em>materials</em>&#160;</td>
+          <td class="paramtype">const <a class="el" href="namespace_engine_1_1_render.html#a0143088dce7dcd9d6e14b33df51c677c">ShaderObjectPtr</a> &amp;&#160;</td>
+          <td class="paramname"><em>p</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a9533750b8fc657a223a3181149b7b1f0" name="a9533750b8fc657a223a3181149b7b1f0"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9533750b8fc657a223a3181149b7b1f0">&#9670;&#160;</a></span>shaderCache()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="renderloaderslib_8h.html#a3b297c45036a7fc7b04e1d33c82f21cb">MADGINE_RENDERLOADERS_EXPORT</a> const <a class="el" href="struct_engine_1_1_render_1_1_shader_cache.html">ShaderCache</a> &amp; Engine::Render::shaderCache </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a2fcc9af698da546e724fd559546ff198" name="a2fcc9af698da546e724fd559546ff198"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2fcc9af698da546e724fd559546ff198">&#9670;&#160;</a></span>shaderCacheDirectory()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="renderloaderslib_8h.html#a3b297c45036a7fc7b04e1d33c82f21cb">MADGINE_RENDERLOADERS_EXPORT</a> <a class="el" href="struct_engine_1_1_platform_1_1_filesystem_1_1_path.html">Platform::Filesystem::Path</a> Engine::Render::shaderCacheDirectory </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a64e2d993f098e14a94959b7418081a94" name="a64e2d993f098e14a94959b7418081a94"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a64e2d993f098e14a94959b7418081a94">&#9670;&#160;</a></span>registerShader()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="renderloaderslib_8h.html#a3b297c45036a7fc7b04e1d33c82f21cb">MADGINE_RENDERLOADERS_EXPORT</a> <a class="el" href="classvoid.html">void</a> Engine::Render::registerShader </td>
+          <td>(</td>
+          <td class="paramtype">std::string_view&#160;</td>
+          <td class="paramname"><em>name</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="namespace_engine_1_1_render.html#a29704fa1833e8d5b9384df27f4347d35">ShaderObjectRef</a>&#160;</td>
+          <td class="paramname"><em>object</em>&#160;</td>
         </tr>
         <tr>
           <td></td>
@@ -2397,7 +2459,7 @@ template&lt;typename V &gt; </div>
 </div><!-- contents -->
 <!-- start footer part -->
 <hr class="footer"/><address class="footer"><small>
-Generated on Fri Dec 11 2026 14:30:44 for Madgine - Doxygen Documentation by&#160;<a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.5
+Generated on Tue Dec 15 2026 10:38:05 for Madgine - Doxygen Documentation by&#160;<a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.5
 </small></address>
 </body>
 </html>

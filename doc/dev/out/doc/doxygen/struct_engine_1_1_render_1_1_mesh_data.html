@@ -161,13 +161,13 @@
 <li class="toctree-l2"><a class="reference internal" href="../../../plugins/renderer/directx12/docs/directx12.html">DirectX12</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../plugins/behavior/handler/docs/handler.html">Handler</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../plugins/resources/imageloader/docs/imageloader.html">ImageLoader</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../../plugins/resources/meshloader/docs/meshloader.html">MeshLoader</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../plugins/behavior/nodegraph/docs/nodegraph.html">NodeGraph</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../plugins/audio/oboe/docs/oboeapi.html">Oboe</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../plugins/renderer/opengl/docs/opengl.html">OpenGL</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../plugins/audio/portaudio/docs/portaudioapi.html">PortAudio</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../plugins/behavior/python3/docs/python3.html">Python3</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../plugins/renderer/api/docs/render.html">Render</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../plugins/resources/renderloaders/docs/renderloaders.html">RenderLoaders</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../plugins/resources/api/docs/resources.html">Resources</a><ul>
 <li class="toctree-l3"><a class="reference internal" href="../../../plugins/resources/api/docs/resources.html#resource-types">Resource-Types</a><ul>
 <li class="toctree-l4"><a class="reference internal" href="../../../plugins/resources/api/docs/resources.html#resourceloader">ResourceLoader</a></li>
@@ -293,7 +293,6 @@ $(function() {
 </div><!-- top -->
 <div class="header">
   <div class="summary">
-<a href="#nested-classes">Classes</a> &#124;
 <a href="#pub-methods">Public Member Functions</a> &#124;
 <a href="#pub-static-methods">Static Public Member Functions</a> &#124;
 <a href="#pub-attribs">Public Attributes</a> &#124;
@@ -304,18 +303,13 @@ $(function() {
 
 <p><code>#include &lt;meshdata.h&gt;</code></p>
 <table class="memberdecls">
-<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="nested-classes" name="nested-classes"></a>
-Classes</h2></td></tr>
-<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="struct_engine_1_1_render_1_1_mesh_data_1_1_material.html">Material</a></td></tr>
-<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
-</table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public Member Functions</h2></td></tr>
 <tr class="memitem:a4299635bd602fdfed29dc4dded44226f"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="struct_engine_1_1_render_1_1_mesh_data.html#a4299635bd602fdfed29dc4dded44226f">MeshData</a> ()=default</td></tr>
 <tr class="separator:a4299635bd602fdfed29dc4dded44226f"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a9ada4050d5c6f25581e9f1dbd9e9ebc7"><td class="memTemplParams" colspan="2">template&lt;typename VertexType &gt; </td></tr>
-<tr class="memitem:a9ada4050d5c6f25581e9f1dbd9e9ebc7"><td class="memTemplItemLeft" align="right" valign="top">&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="struct_engine_1_1_render_1_1_mesh_data.html#a9ada4050d5c6f25581e9f1dbd9e9ebc7">MeshData</a> (size_t groupSize, std::vector&lt; VertexType &gt; vertices, std::vector&lt; uint32_t &gt; indices={}, std::vector&lt; <a class="el" href="struct_engine_1_1_render_1_1_mesh_data_1_1_material.html">Material</a> &gt; materials={})</td></tr>
-<tr class="separator:a9ada4050d5c6f25581e9f1dbd9e9ebc7"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a8e746785e9300221c61fe58b4e1343b5"><td class="memTemplParams" colspan="2">template&lt;typename VertexType &gt; </td></tr>
+<tr class="memitem:a8e746785e9300221c61fe58b4e1343b5"><td class="memTemplItemLeft" align="right" valign="top">&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="struct_engine_1_1_render_1_1_mesh_data.html#a8e746785e9300221c61fe58b4e1343b5">MeshData</a> (size_t groupSize, std::vector&lt; VertexType &gt; vertices, std::vector&lt; uint32_t &gt; indices={})</td></tr>
+<tr class="separator:a8e746785e9300221c61fe58b4e1343b5"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-static-methods" name="pub-static-methods"></a>
 Static Public Member Functions</h2></td></tr>
@@ -333,8 +327,6 @@ Public Attributes</h2></td></tr>
 <tr class="separator:aa72b89a3ce679a77ddd8f1f3e71fbff3"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a3d3d720d85ba7b309faf031c5289a54c"><td class="memItemLeft" align="right" valign="top">std::vector&lt; uint32_t &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="struct_engine_1_1_render_1_1_mesh_data.html#a3d3d720d85ba7b309faf031c5289a54c">mIndices</a></td></tr>
 <tr class="separator:a3d3d720d85ba7b309faf031c5289a54c"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a2aba5f47a730ef33240d3ff1b170685d"><td class="memItemLeft" align="right" valign="top">std::vector&lt; <a class="el" href="struct_engine_1_1_render_1_1_mesh_data_1_1_material.html">Material</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="struct_engine_1_1_render_1_1_mesh_data.html#a2aba5f47a730ef33240d3ff1b170685d">mMaterials</a></td></tr>
-<tr class="separator:a2aba5f47a730ef33240d3ff1b170685d"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a19d970a15c2186c0ae8cdfb6e7b0bd44"><td class="memItemLeft" align="right" valign="top"><a class="el" href="namespace_engine_1_1_memory.html#a38c77c0ee95b21d49869c266e211de78">Memory::ByteBuffer</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="struct_engine_1_1_render_1_1_mesh_data.html#a19d970a15c2186c0ae8cdfb6e7b0bd44">mVertices</a></td></tr>
 <tr class="separator:a19d970a15c2186c0ae8cdfb6e7b0bd44"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
@@ -364,8 +356,8 @@ Public Attributes</h2></td></tr>
 
 </div>
 </div>
-<a id="a9ada4050d5c6f25581e9f1dbd9e9ebc7" name="a9ada4050d5c6f25581e9f1dbd9e9ebc7"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a9ada4050d5c6f25581e9f1dbd9e9ebc7">&#9670;&#160;</a></span>MeshData() <span class="overload">[2/2]</span></h2>
+<a id="a8e746785e9300221c61fe58b4e1343b5" name="a8e746785e9300221c61fe58b4e1343b5"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8e746785e9300221c61fe58b4e1343b5">&#9670;&#160;</a></span>MeshData() <span class="overload">[2/2]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -391,13 +383,7 @@ template&lt;typename VertexType &gt; </div>
           <td class="paramkey"></td>
           <td></td>
           <td class="paramtype">std::vector&lt; uint32_t &gt;&#160;</td>
-          <td class="paramname"><em>indices</em> = <code>{}</code>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">std::vector&lt; <a class="el" href="struct_engine_1_1_render_1_1_mesh_data_1_1_material.html">Material</a> &gt;&#160;</td>
-          <td class="paramname"><em>materials</em> = <code>{}</code>&#160;</td>
+          <td class="paramname"><em>indices</em> = <code>{}</code>&#160;</td>
         </tr>
         <tr>
           <td></td>
@@ -514,27 +500,13 @@ template&lt;typename VertexType &gt; </div>
 
 </div>
 </div>
-<a id="a2aba5f47a730ef33240d3ff1b170685d" name="a2aba5f47a730ef33240d3ff1b170685d"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a2aba5f47a730ef33240d3ff1b170685d">&#9670;&#160;</a></span>mMaterials</h2>
-
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname">std::vector&lt;<a class="el" href="struct_engine_1_1_render_1_1_mesh_data_1_1_material.html">Material</a>&gt; Engine::Render::MeshData::mMaterials</td>
-        </tr>
-      </table>
-</div><div class="memdoc">
-
-</div>
-</div>
 <hr/>The documentation for this struct was generated from the following file:<ul>
-<li>plugins/resources/meshloader/src/Madgine/meshloader/<a class="el" href="meshdata_8h.html">meshdata.h</a></li>
+<li>plugins/resources/renderloaders/src/Madgine/renderloaders/<a class="el" href="meshdata_8h.html">meshdata.h</a></li>
 </ul>
 </div><!-- contents -->
 <!-- start footer part -->
 <hr class="footer"/><address class="footer"><small>
-Generated on Fri Dec 11 2026 14:30:44 for Madgine - Doxygen Documentation by&#160;<a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.5
+Generated on Tue Dec 15 2026 10:38:06 for Madgine - Doxygen Documentation by&#160;<a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.5
 </small></address>
 </body>
 </html>

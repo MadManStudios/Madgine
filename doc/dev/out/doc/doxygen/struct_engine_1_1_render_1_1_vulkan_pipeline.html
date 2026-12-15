@@ -161,13 +161,13 @@
 <li class="toctree-l2"><a class="reference internal" href="../../../plugins/renderer/directx12/docs/directx12.html">DirectX12</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../plugins/behavior/handler/docs/handler.html">Handler</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../plugins/resources/imageloader/docs/imageloader.html">ImageLoader</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../../plugins/resources/meshloader/docs/meshloader.html">MeshLoader</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../plugins/behavior/nodegraph/docs/nodegraph.html">NodeGraph</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../plugins/audio/oboe/docs/oboeapi.html">Oboe</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../plugins/renderer/opengl/docs/opengl.html">OpenGL</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../plugins/audio/portaudio/docs/portaudioapi.html">PortAudio</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../plugins/behavior/python3/docs/python3.html">Python3</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../plugins/renderer/api/docs/render.html">Render</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../plugins/resources/renderloaders/docs/renderloaders.html">RenderLoaders</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../plugins/resources/api/docs/resources.html">Resources</a><ul>
 <li class="toctree-l3"><a class="reference internal" href="../../../plugins/resources/api/docs/resources.html#resource-types">Resource-Types</a><ul>
 <li class="toctree-l4"><a class="reference internal" href="../../../plugins/resources/api/docs/resources.html#resourceloader">ResourceLoader</a></li>
@@ -315,8 +315,6 @@ Public Member Functions</h2></td></tr>
 <tr class="separator:ab4c3fb49433a455cdee9053d775487e9"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a085517748e9649378f2e0a70c6ce902a"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="struct_engine_1_1_render_1_1_vulkan_pipeline.html#a085517748e9649378f2e0a70c6ce902a">link</a> (<a class="el" href="struct_engine_1_1_render_1_1_pipeline_signature.html">PipelineSignature</a> signature, typename <a class="el" href="struct_engine_1_1_render_1_1_vulkan_shader_loader_1_1_handle.html">VulkanShaderLoader::Handle</a> vertexShader, std::string vs_entrypoint, typename <a class="el" href="struct_engine_1_1_render_1_1_vulkan_shader_loader_1_1_handle.html">VulkanShaderLoader::Handle</a> pixelShader, std::string ps_entrypoint)</td></tr>
 <tr class="separator:a085517748e9649378f2e0a70c6ce902a"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a7b6748566f8fa4bc8c97ed083d73dbbd"><td class="memItemLeft" align="right" valign="top">const std::array&lt; std::array&lt; <a class="el" href="struct_engine_1_1_render_1_1_vulkan_ptr.html">VulkanPtr</a>&lt; VkPipeline, &amp;vkDestroyPipeline &gt;, 3 &gt;, 3 &gt; *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="struct_engine_1_1_render_1_1_vulkan_pipeline.html#a7b6748566f8fa4bc8c97ed083d73dbbd">ptr</a> () const</td></tr>
-<tr class="separator:a7b6748566f8fa4bc8c97ed083d73dbbd"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a26167d89d70ec910529e88a516a481b3"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classvoid.html">void</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="struct_engine_1_1_render_1_1_vulkan_pipeline.html#a26167d89d70ec910529e88a516a481b3">reset</a> ()</td></tr>
 <tr class="separator:a26167d89d70ec910529e88a516a481b3"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
@@ -419,23 +417,6 @@ Public Member Functions</h2></td></tr>
 
 </div>
 </div>
-<a id="a7b6748566f8fa4bc8c97ed083d73dbbd" name="a7b6748566f8fa4bc8c97ed083d73dbbd"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a7b6748566f8fa4bc8c97ed083d73dbbd">&#9670;&#160;</a></span>ptr()</h2>
-
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname">const std::array&lt; std::array&lt; <a class="el" href="struct_engine_1_1_render_1_1_vulkan_ptr.html">VulkanPtr</a>&lt; VkPipeline, &amp;vkDestroyPipeline &gt;, 3 &gt;, 3 &gt; * Engine::Render::VulkanPipeline::ptr </td>
-          <td>(</td>
-          <td class="paramname"></td><td>)</td>
-          <td> const</td>
-        </tr>
-      </table>
-</div><div class="memdoc">
-
-</div>
-</div>
 <a id="a26167d89d70ec910529e88a516a481b3" name="a26167d89d70ec910529e88a516a481b3"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a26167d89d70ec910529e88a516a481b3">&#9670;&#160;</a></span>reset()</h2>
 
@@ -477,7 +458,7 @@ Public Member Functions</h2></td></tr>
 </div><!-- contents -->
 <!-- start footer part -->
 <hr class="footer"/><address class="footer"><small>
-Generated on Fri Dec 11 2026 14:30:44 for Madgine - Doxygen Documentation by&#160;<a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.5
+Generated on Tue Dec 15 2026 10:38:06 for Madgine - Doxygen Documentation by&#160;<a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.5
 </small></address>
 </body>
 </html>

@@ -1,0 +1,4 @@
+RenderLoaders
+=============
+
+.. plugin:: RenderLoaders

@@ -161,13 +161,13 @@
 <li class="toctree-l2"><a class="reference internal" href="../../../plugins/renderer/directx12/docs/directx12.html">DirectX12</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../plugins/behavior/handler/docs/handler.html">Handler</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../plugins/resources/imageloader/docs/imageloader.html">ImageLoader</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../../plugins/resources/meshloader/docs/meshloader.html">MeshLoader</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../plugins/behavior/nodegraph/docs/nodegraph.html">NodeGraph</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../plugins/audio/oboe/docs/oboeapi.html">Oboe</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../plugins/renderer/opengl/docs/opengl.html">OpenGL</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../plugins/audio/portaudio/docs/portaudioapi.html">PortAudio</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../plugins/behavior/python3/docs/python3.html">Python3</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../plugins/renderer/api/docs/render.html">Render</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../plugins/resources/renderloaders/docs/renderloaders.html">RenderLoaders</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../plugins/resources/api/docs/resources.html">Resources</a><ul>
 <li class="toctree-l3"><a class="reference internal" href="../../../plugins/resources/api/docs/resources.html#resource-types">Resource-Types</a><ul>
 <li class="toctree-l4"><a class="reference internal" href="../../../plugins/resources/api/docs/resources.html#resourceloader">ResourceLoader</a></li>
@@ -293,158 +293,41 @@ $(function() {
 </div><!-- top -->
 <div class="header">
   <div class="summary">
-<a href="#pub-static-methods">Static Public Member Functions</a> &#124;
+<a href="#pub-attribs">Public Attributes</a> &#124;
 <a href="struct_engine_1_1_render_1_1_shader_cache-members.html">List of all members</a>  </div>
   <div class="headertitle"><div class="title">Engine::Render::ShaderCache Struct Reference</div></div>
 </div><!--header-->
 <div class="contents">
 
-<p><code>#include &lt;shadercache.h&gt;</code></p>
+<p><code>#include &lt;shaderobject.h&gt;</code></p>
 <table class="memberdecls">
-<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-static-methods" name="pub-static-methods"></a>
-Static Public Member Functions</h2></td></tr>
-<tr class="memitem:a81120720fb296d969fb7494ac482665f"><td class="memItemLeft" align="right" valign="top">static <a class="el" href="struct_engine_1_1_platform_1_1_filesystem_1_1_path.html">Platform::Filesystem::Path</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="struct_engine_1_1_render_1_1_shader_cache.html#a81120720fb296d969fb7494ac482665f">directory</a> ()</td></tr>
-<tr class="separator:a81120720fb296d969fb7494ac482665f"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:aa533f902d7805b3a6dd91fd6dd28579c"><td class="memItemLeft" align="right" valign="top">static <a class="el" href="struct_engine_1_1_threading_1_1_task.html">Threading::Task</a>&lt; bool &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="struct_engine_1_1_render_1_1_shader_cache.html#aa533f902d7805b3a6dd91fd6dd28579c">generate</a> (const <a class="el" href="struct_engine_1_1_platform_1_1_filesystem_1_1_path.html">Platform::Filesystem::Path</a> &amp;path, <a class="el" href="struct_engine_1_1_render_1_1_shader_object_ptr.html">ShaderObjectPtr</a> object, std::string_view target, <a class="el" href="namespace_engine_1_1_render.html#aca15bb3bf29d2afc8394dca2a093a6d4">ShaderType</a> type)</td></tr>
-<tr class="separator:aa533f902d7805b3a6dd91fd6dd28579c"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a89214e02b3a2d6235e323578b72944ed"><td class="memItemLeft" align="right" valign="top">static <a class="el" href="classvoid.html">void</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="struct_engine_1_1_render_1_1_shader_cache.html#a89214e02b3a2d6235e323578b72944ed">registerShader</a> (<a class="el" href="struct_engine_1_1_render_1_1_shader_object_ptr.html">ShaderObjectPtr</a>(*object)())</td></tr>
-<tr class="separator:a89214e02b3a2d6235e323578b72944ed"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a11e054561ecb9578fb0c1f5ec5271b4a"><td class="memItemLeft" align="right" valign="top">static std::list&lt; <a class="el" href="struct_engine_1_1_render_1_1_shader_object_ptr.html">ShaderObjectPtr</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="struct_engine_1_1_render_1_1_shader_cache.html#a11e054561ecb9578fb0c1f5ec5271b4a">shaderCache</a> ()</td></tr>
-<tr class="separator:a11e054561ecb9578fb0c1f5ec5271b4a"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-attribs" name="pub-attribs"></a>
+Public Attributes</h2></td></tr>
+<tr class="memitem:a9206fc0b824250f09b07952c7a69cd18"><td class="memItemLeft" align="right" valign="top">std::map&lt; std::string, <a class="el" href="namespace_engine_1_1_render.html#a29704fa1833e8d5b9384df27f4347d35">ShaderObjectRef</a>, std::less&lt; <a class="el" href="classvoid.html">void</a> &gt; &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="struct_engine_1_1_render_1_1_shader_cache.html#a9206fc0b824250f09b07952c7a69cd18">mShaders</a></td></tr>
+<tr class="separator:a9206fc0b824250f09b07952c7a69cd18"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
-<h2 class="groupheader">Member Function Documentation</h2>
-<a id="a81120720fb296d969fb7494ac482665f" name="a81120720fb296d969fb7494ac482665f"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a81120720fb296d969fb7494ac482665f">&#9670;&#160;</a></span>directory()</h2>
+<h2 class="groupheader">Member Data Documentation</h2>
+<a id="a9206fc0b824250f09b07952c7a69cd18" name="a9206fc0b824250f09b07952c7a69cd18"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9206fc0b824250f09b07952c7a69cd18">&#9670;&#160;</a></span>mShaders</h2>
 
 <div class="memitem">
 <div class="memproto">
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname"><a class="el" href="struct_engine_1_1_platform_1_1_filesystem_1_1_path.html">Platform::Filesystem::Path</a> Engine::Render::ShaderCache::directory </td>
-          <td>(</td>
-          <td class="paramname"></td><td>)</td>
-          <td></td>
+          <td class="memname">std::map&lt;std::string, <a class="el" href="namespace_engine_1_1_render.html#a29704fa1833e8d5b9384df27f4347d35">ShaderObjectRef</a>, std::less&lt;<a class="el" href="classvoid.html">void</a>&gt; &gt; Engine::Render::ShaderCache::mShaders</td>
         </tr>
       </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel">static</span></span>  </td>
-  </tr>
-</table>
 </div><div class="memdoc">
 
 </div>
 </div>
-<a id="aa533f902d7805b3a6dd91fd6dd28579c" name="aa533f902d7805b3a6dd91fd6dd28579c"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#aa533f902d7805b3a6dd91fd6dd28579c">&#9670;&#160;</a></span>generate()</h2>
-
-<div class="memitem">
-<div class="memproto">
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname"><a class="el" href="struct_engine_1_1_threading_1_1_task.html">Threading::Task</a>&lt; bool &gt; Engine::Render::ShaderCache::generate </td>
-          <td>(</td>
-          <td class="paramtype">const <a class="el" href="struct_engine_1_1_platform_1_1_filesystem_1_1_path.html">Platform::Filesystem::Path</a> &amp;&#160;</td>
-          <td class="paramname"><em>path</em>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype"><a class="el" href="struct_engine_1_1_render_1_1_shader_object_ptr.html">ShaderObjectPtr</a>&#160;</td>
-          <td class="paramname"><em>object</em>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">std::string_view&#160;</td>
-          <td class="paramname"><em>target</em>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype"><a class="el" href="namespace_engine_1_1_render.html#aca15bb3bf29d2afc8394dca2a093a6d4">ShaderType</a>&#160;</td>
-          <td class="paramname"><em>type</em>&#160;</td>
-        </tr>
-        <tr>
-          <td></td>
-          <td>)</td>
-          <td></td><td></td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel">static</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-
-</div>
-</div>
-<a id="a89214e02b3a2d6235e323578b72944ed" name="a89214e02b3a2d6235e323578b72944ed"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a89214e02b3a2d6235e323578b72944ed">&#9670;&#160;</a></span>registerShader()</h2>
-
-<div class="memitem">
-<div class="memproto">
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname"><a class="el" href="classvoid.html">void</a> Engine::Render::ShaderCache::registerShader </td>
-          <td>(</td>
-          <td class="paramtype"><a class="el" href="struct_engine_1_1_render_1_1_shader_object_ptr.html">ShaderObjectPtr</a>(*)()&#160;</td>
-          <td class="paramname"><em>object</em></td><td>)</td>
-          <td></td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel">static</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-
-</div>
-</div>
-<a id="a11e054561ecb9578fb0c1f5ec5271b4a" name="a11e054561ecb9578fb0c1f5ec5271b4a"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a11e054561ecb9578fb0c1f5ec5271b4a">&#9670;&#160;</a></span>shaderCache()</h2>
-
-<div class="memitem">
-<div class="memproto">
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname">std::list&lt; <a class="el" href="struct_engine_1_1_render_1_1_shader_object_ptr.html">ShaderObjectPtr</a> &gt; Engine::Render::ShaderCache::shaderCache </td>
-          <td>(</td>
-          <td class="paramname"></td><td>)</td>
-          <td></td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel">static</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-
-</div>
-</div>
-<hr/>The documentation for this struct was generated from the following files:<ul>
-<li>plugins/renderer/api/src/Madgine/render/<a class="el" href="shadercache_8h.html">shadercache.h</a></li>
-<li>plugins/renderer/api/src/Madgine/render/<a class="el" href="shadercache_8cpp.html">shadercache.cpp</a></li>
+<hr/>The documentation for this struct was generated from the following file:<ul>
+<li>plugins/resources/renderloaders/src/Madgine/renderloaders/<a class="el" href="shaderobject_8h.html">shaderobject.h</a></li>
 </ul>
 </div><!-- contents -->
 <!-- start footer part -->
 <hr class="footer"/><address class="footer"><small>
-Generated on Fri Dec 11 2026 14:30:44 for Madgine - Doxygen Documentation by&#160;<a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.5
+Generated on Tue Dec 15 2026 10:38:06 for Madgine - Doxygen Documentation by&#160;<a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.5
 </small></address>
 </body>
 </html>

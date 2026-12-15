@@ -161,13 +161,13 @@
 <li class="toctree-l2"><a class="reference internal" href="../../../plugins/renderer/directx12/docs/directx12.html">DirectX12</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../plugins/behavior/handler/docs/handler.html">Handler</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../plugins/resources/imageloader/docs/imageloader.html">ImageLoader</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../../plugins/resources/meshloader/docs/meshloader.html">MeshLoader</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../plugins/behavior/nodegraph/docs/nodegraph.html">NodeGraph</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../plugins/audio/oboe/docs/oboeapi.html">Oboe</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../plugins/renderer/opengl/docs/opengl.html">OpenGL</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../plugins/audio/portaudio/docs/portaudioapi.html">PortAudio</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../plugins/behavior/python3/docs/python3.html">Python3</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../plugins/renderer/api/docs/render.html">Render</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../plugins/resources/renderloaders/docs/renderloaders.html">RenderLoaders</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../plugins/resources/api/docs/resources.html">Resources</a><ul>
 <li class="toctree-l3"><a class="reference internal" href="../../../plugins/resources/api/docs/resources.html#resource-types">Resource-Types</a><ul>
 <li class="toctree-l4"><a class="reference internal" href="../../../plugins/resources/api/docs/resources.html#resourceloader">ResourceLoader</a></li>
@@ -309,18 +309,50 @@ Inheritance diagram for Engine::Scene::Entity::Material:</div>
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-attribs" name="pub-attribs"></a>
 Public Attributes</h2></td></tr>
-<tr class="memitem:ab61d9ec7f3570102d8c93baad16458db"><td class="memItemLeft" align="right" valign="top"><a class="el" href="struct_engine_1_1_render_1_1_g_p_u_mesh_data_1_1_material.html">Render::GPUMeshData::Material</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="struct_engine_1_1_scene_1_1_entity_1_1_material.html#ab61d9ec7f3570102d8c93baad16458db">mMaterial</a></td></tr>
-<tr class="separator:ab61d9ec7f3570102d8c93baad16458db"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a800f77bf3bedb5ba00780cfefce1721a"><td class="memItemLeft" align="right" valign="top"><a class="el" href="struct_engine_1_1_math_1_1_color4.html">Math::Color4</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="struct_engine_1_1_scene_1_1_entity_1_1_material.html#a800f77bf3bedb5ba00780cfefce1721a">mDiffuseColor</a> = { 1.0f, 1.0f, 1.0f, 1.0f }</td></tr>
+<tr class="separator:a800f77bf3bedb5ba00780cfefce1721a"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a63d147800582f8bb694d228eb28612c8"><td class="memItemLeft" align="right" valign="top"><a class="el" href="struct_engine_1_1_render_1_1_typed_shader_object_ptr.html">Render::TypedShaderObjectPtr</a>&lt;&quot;LightingInput&quot;, &quot;FragmentData&quot;, <a class="el" href="struct_engine_1_1type__pack.html">type_pack</a>&lt; HLSL::Generic &gt; &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="struct_engine_1_1_scene_1_1_entity_1_1_material.html#a63d147800582f8bb694d228eb28612c8">mMaterialShader</a></td></tr>
+<tr class="separator:a63d147800582f8bb694d228eb28612c8"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:acd330d6f0b0c21fa7709c6b40b521614"><td class="memItemLeft" align="right" valign="top">std::shared_ptr&lt; <a class="el" href="struct_engine_1_1_scene_1_1_entity_1_1_resource_block_holder.html">ResourceBlockHolder</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="struct_engine_1_1_scene_1_1_entity_1_1_material.html#acd330d6f0b0c21fa7709c6b40b521614">mResourceBlock</a></td></tr>
+<tr class="separator:acd330d6f0b0c21fa7709c6b40b521614"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
 <h2 class="groupheader">Member Data Documentation</h2>
-<a id="ab61d9ec7f3570102d8c93baad16458db" name="ab61d9ec7f3570102d8c93baad16458db"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ab61d9ec7f3570102d8c93baad16458db">&#9670;&#160;</a></span>mMaterial</h2>
+<a id="a63d147800582f8bb694d228eb28612c8" name="a63d147800582f8bb694d228eb28612c8"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a63d147800582f8bb694d228eb28612c8">&#9670;&#160;</a></span>mMaterialShader</h2>
 
 <div class="memitem">
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname"><a class="el" href="struct_engine_1_1_render_1_1_g_p_u_mesh_data_1_1_material.html">Render::GPUMeshData::Material</a> Engine::Scene::Entity::Material::mMaterial</td>
+          <td class="memname"><a class="el" href="struct_engine_1_1_render_1_1_typed_shader_object_ptr.html">Render::TypedShaderObjectPtr</a>&lt;&quot;LightingInput&quot;, &quot;FragmentData&quot;, <a class="el" href="struct_engine_1_1type__pack.html">type_pack</a>&lt;HLSL::Generic&gt; &gt; Engine::Scene::Entity::Material::mMaterialShader</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="acd330d6f0b0c21fa7709c6b40b521614" name="acd330d6f0b0c21fa7709c6b40b521614"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#acd330d6f0b0c21fa7709c6b40b521614">&#9670;&#160;</a></span>mResourceBlock</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::shared_ptr&lt;<a class="el" href="struct_engine_1_1_scene_1_1_entity_1_1_resource_block_holder.html">ResourceBlockHolder</a>&gt; Engine::Scene::Entity::Material::mResourceBlock</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a800f77bf3bedb5ba00780cfefce1721a" name="a800f77bf3bedb5ba00780cfefce1721a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a800f77bf3bedb5ba00780cfefce1721a">&#9670;&#160;</a></span>mDiffuseColor</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="struct_engine_1_1_math_1_1_color4.html">Math::Color4</a> Engine::Scene::Entity::Material::mDiffuseColor = { 1.0f, 1.0f, 1.0f, 1.0f }</td>
         </tr>
       </table>
 </div><div class="memdoc">
@@ -333,7 +365,7 @@ Public Attributes</h2></td></tr>
 </div><!-- contents -->
 <!-- start footer part -->
 <hr class="footer"/><address class="footer"><small>
-Generated on Fri Dec 11 2026 14:30:45 for Madgine - Doxygen Documentation by&#160;<a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.5
+Generated on Tue Dec 15 2026 10:38:06 for Madgine - Doxygen Documentation by&#160;<a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.5
 </small></address>
 </body>
 </html>

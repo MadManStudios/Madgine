@@ -161,13 +161,13 @@
 <li class="toctree-l2"><a class="reference internal" href="../../../plugins/renderer/directx12/docs/directx12.html">DirectX12</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../plugins/behavior/handler/docs/handler.html">Handler</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../plugins/resources/imageloader/docs/imageloader.html">ImageLoader</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../../plugins/resources/meshloader/docs/meshloader.html">MeshLoader</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../plugins/behavior/nodegraph/docs/nodegraph.html">NodeGraph</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../plugins/audio/oboe/docs/oboeapi.html">Oboe</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../plugins/renderer/opengl/docs/opengl.html">OpenGL</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../plugins/audio/portaudio/docs/portaudioapi.html">PortAudio</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../plugins/behavior/python3/docs/python3.html">Python3</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../plugins/renderer/api/docs/render.html">Render</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../plugins/resources/renderloaders/docs/renderloaders.html">RenderLoaders</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../plugins/resources/api/docs/resources.html">Resources</a><ul>
 <li class="toctree-l3"><a class="reference internal" href="../../../plugins/resources/api/docs/resources.html#resource-types">Resource-Types</a><ul>
 <li class="toctree-l4"><a class="reference internal" href="../../../plugins/resources/api/docs/resources.html#resourceloader">ResourceLoader</a></li>
@@ -311,12 +311,12 @@ Inheritance diagram for Engine::Render::DirectX12PipelineLoader:</div>
 Public Member Functions</h2></td></tr>
 <tr class="memitem:aca3d8347bee85cff5e4f703ea11ccb60"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="struct_engine_1_1_render_1_1_direct_x12_pipeline_loader.html#aca3d8347bee85cff5e4f703ea11ccb60">DirectX12PipelineLoader</a> ()</td></tr>
 <tr class="separator:aca3d8347bee85cff5e4f703ea11ccb60"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:aa9247f5153868d9369bcc9bb40a23212"><td class="memItemLeft" align="right" valign="top"><a class="el" href="struct_engine_1_1_threading_1_1_task.html">Threading::Task</a>&lt; bool &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="struct_engine_1_1_render_1_1_direct_x12_pipeline_loader.html#aa9247f5153868d9369bcc9bb40a23212">create</a> (Instance &amp;instance, <a class="el" href="struct_engine_1_1_render_1_1_pipeline_configuration.html">PipelineConfiguration</a> config) override</td></tr>
-<tr class="separator:aa9247f5153868d9369bcc9bb40a23212"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a405786b77193ca52848e9e84e77cfab3"><td class="memItemLeft" align="right" valign="top">Instance&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="struct_engine_1_1_render_1_1_direct_x12_pipeline_loader.html#a405786b77193ca52848e9e84e77cfab3">createInstance</a> (<a class="el" href="struct_engine_1_1_render_1_1_instance_configuration.html">InstanceConfiguration</a> config) override</td></tr>
+<tr class="separator:a405786b77193ca52848e9e84e77cfab3"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a986340b3caa7c7ddffe6ca0ca403f9c5"><td class="memItemLeft" align="right" valign="top">std::string_view&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="struct_engine_1_1_render_1_1_direct_x12_pipeline_loader.html#a986340b3caa7c7ddffe6ca0ca403f9c5">extensionForTarget</a> (std::string_view target, <a class="el" href="namespace_engine_1_1_render.html#aca15bb3bf29d2afc8394dca2a093a6d4">ShaderType</a> type) override</td></tr>
 <tr class="separator:a986340b3caa7c7ddffe6ca0ca403f9c5"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:ad3a852ecf5417cdc5a7a8041370301f9"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="struct_engine_1_1_render_1_1_direct_x12_pipeline_loader.html#ad3a852ecf5417cdc5a7a8041370301f9">loadImpl</a> (<a class="el" href="struct_engine_1_1_render_1_1_direct_x12_pipeline.html">DirectX12Pipeline</a> &amp;program, const ResourceDataInfo &amp;info)</td></tr>
-<tr class="separator:ad3a852ecf5417cdc5a7a8041370301f9"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a8ab7e7b3e3588b88ae877be61d206347"><td class="memItemLeft" align="right" valign="top"><a class="el" href="struct_engine_1_1_threading_1_1_task.html">Threading::Task</a>&lt; bool &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="struct_engine_1_1_render_1_1_direct_x12_pipeline_loader.html#a8ab7e7b3e3588b88ae877be61d206347">loadImpl</a> (<a class="el" href="struct_engine_1_1_render_1_1_direct_x12_pipeline.html">DirectX12Pipeline</a> &amp;program, const ResourceDataInfo &amp;info)</td></tr>
+<tr class="separator:a8ab7e7b3e3588b88ae877be61d206347"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ad9683d8a368b7a45488416da7f66a786"><td class="memItemLeft" align="right" valign="top"><a class="el" href="struct_engine_1_1_threading_1_1_task_queue.html">Threading::TaskQueue</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="struct_engine_1_1_render_1_1_direct_x12_pipeline_loader.html#ad9683d8a368b7a45488416da7f66a786">loadingTaskQueue</a> () const override</td></tr>
 <tr class="separator:ad9683d8a368b7a45488416da7f66a786"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:accaa87bc829cb808dacca15ce72195ae"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classvoid.html">void</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="struct_engine_1_1_render_1_1_direct_x12_pipeline_loader.html#accaa87bc829cb808dacca15ce72195ae">unloadImpl</a> (<a class="el" href="struct_engine_1_1_render_1_1_direct_x12_pipeline.html">DirectX12Pipeline</a> &amp;program)</td></tr>
@@ -328,6 +328,8 @@ Public Member Functions</h2></td></tr>
 <tr class="separator:a0688a279f37c4026108706860a116653 inherit pub_methods_struct_engine_1_1_resources_1_1_virtual_resource_loader_impl"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a75b0f3361ae3e2880a38ca6a9ac500aa inherit pub_methods_struct_engine_1_1_resources_1_1_virtual_resource_loader_impl"><td class="memItemLeft" align="right" valign="top">Base::ResourceDataInfo *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="struct_engine_1_1_resources_1_1_virtual_resource_loader_impl.html#a75b0f3361ae3e2880a38ca6a9ac500aa">getInfoVImpl</a> (const typename Base::OriginalHandle &amp;handle) override</td></tr>
 <tr class="separator:a75b0f3361ae3e2880a38ca6a9ac500aa inherit pub_methods_struct_engine_1_1_resources_1_1_virtual_resource_loader_impl"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a34e48e78b0edfe4015cf63d617ec37e9 inherit pub_methods_struct_engine_1_1_resources_1_1_virtual_resource_loader_impl"><td class="memItemLeft" align="right" valign="top">Base::Resource *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="struct_engine_1_1_resources_1_1_virtual_resource_loader_impl.html#a34e48e78b0edfe4015cf63d617ec37e9">getOrCreateManualVImpl</a> (std::string_view name, const <a class="el" href="struct_engine_1_1_platform_1_1_filesystem_1_1_path.html">Platform::Filesystem::Path</a> &amp;path={}, typename Base::Ctor ctor={}) override</td></tr>
+<tr class="separator:a34e48e78b0edfe4015cf63d617ec37e9 inherit pub_methods_struct_engine_1_1_resources_1_1_virtual_resource_loader_impl"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a7d639d0b68094bc150ec38b110e3aca4 inherit pub_methods_struct_engine_1_1_resources_1_1_virtual_resource_loader_impl"><td class="memItemLeft" align="right" valign="top">Base::Resource *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="struct_engine_1_1_resources_1_1_virtual_resource_loader_impl.html#a7d639d0b68094bc150ec38b110e3aca4">getVImpl</a> (std::string_view name) override</td></tr>
 <tr class="separator:a7d639d0b68094bc150ec38b110e3aca4 inherit pub_methods_struct_engine_1_1_resources_1_1_virtual_resource_loader_impl"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:add886cd964650e13f51ccecb447fcf6d inherit pub_methods_struct_engine_1_1_resources_1_1_virtual_resource_loader_impl"><td class="memItemLeft" align="right" valign="top">Base::OriginalHandle&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="struct_engine_1_1_resources_1_1_virtual_resource_loader_impl.html#add886cd964650e13f51ccecb447fcf6d">loadManualVImpl</a> (std::string_view name, const <a class="el" href="struct_engine_1_1_platform_1_1_filesystem_1_1_path.html">Platform::Filesystem::Path</a> &amp;path={}, typename Base::Ctor ctor={}) override</td></tr>
@@ -382,14 +384,14 @@ Additional Inherited Members</h2></td></tr>
 </div>
 </div>
 <h2 class="groupheader">Member Function Documentation</h2>
-<a id="ad3a852ecf5417cdc5a7a8041370301f9" name="ad3a852ecf5417cdc5a7a8041370301f9"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ad3a852ecf5417cdc5a7a8041370301f9">&#9670;&#160;</a></span>loadImpl()</h2>
+<a id="a8ab7e7b3e3588b88ae877be61d206347" name="a8ab7e7b3e3588b88ae877be61d206347"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8ab7e7b3e3588b88ae877be61d206347">&#9670;&#160;</a></span>loadImpl()</h2>
 
 <div class="memitem">
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">bool Engine::Render::DirectX12PipelineLoader::loadImpl </td>
+          <td class="memname"><a class="el" href="struct_engine_1_1_threading_1_1_task.html">Threading::Task</a>&lt; bool &gt; Engine::Render::DirectX12PipelineLoader::loadImpl </td>
           <td>(</td>
           <td class="paramtype"><a class="el" href="struct_engine_1_1_render_1_1_direct_x12_pipeline.html">DirectX12Pipeline</a> &amp;&#160;</td>
           <td class="paramname"><em>program</em>, </td>
@@ -428,8 +430,8 @@ Additional Inherited Members</h2></td></tr>
 
 </div>
 </div>
-<a id="aa9247f5153868d9369bcc9bb40a23212" name="aa9247f5153868d9369bcc9bb40a23212"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#aa9247f5153868d9369bcc9bb40a23212">&#9670;&#160;</a></span>create()</h2>
+<a id="a405786b77193ca52848e9e84e77cfab3" name="a405786b77193ca52848e9e84e77cfab3"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a405786b77193ca52848e9e84e77cfab3">&#9670;&#160;</a></span>createInstance()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -438,21 +440,11 @@ Additional Inherited Members</h2></td></tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname"><a class="el" href="struct_engine_1_1_threading_1_1_task.html">Threading::Task</a>&lt; bool &gt; Engine::Render::DirectX12PipelineLoader::create </td>
+          <td class="memname"><a class="el" href="struct_engine_1_1_render_1_1_pipeline_loader.html#a66f991d70d98b6d083ff3d3b74df8cab">PipelineLoader::Instance</a> Engine::Render::DirectX12PipelineLoader::createInstance </td>
           <td>(</td>
-          <td class="paramtype">Instance &amp;&#160;</td>
-          <td class="paramname"><em>instance</em>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
+          <td class="paramtype"><a class="el" href="struct_engine_1_1_render_1_1_instance_configuration.html">InstanceConfiguration</a>&#160;</td>
+          <td class="paramname"><em>config</em></td><td>)</td>
           <td></td>
-          <td class="paramtype"><a class="el" href="struct_engine_1_1_render_1_1_pipeline_configuration.html">PipelineConfiguration</a>&#160;</td>
-          <td class="paramname"><em>config</em>&#160;</td>
-        </tr>
-        <tr>
-          <td></td>
-          <td>)</td>
-          <td></td><td></td>
         </tr>
       </table>
   </td>
@@ -532,7 +524,7 @@ Additional Inherited Members</h2></td></tr>
 </div><!-- contents -->
 <!-- start footer part -->
 <hr class="footer"/><address class="footer"><small>
-Generated on Fri Dec 11 2026 14:30:44 for Madgine - Doxygen Documentation by&#160;<a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.5
+Generated on Tue Dec 15 2026 10:38:06 for Madgine - Doxygen Documentation by&#160;<a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.5
 </small></address>
 </body>
 </html>
