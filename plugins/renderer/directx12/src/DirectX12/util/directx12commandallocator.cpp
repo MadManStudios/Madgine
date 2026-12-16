@@ -133,10 +133,16 @@ namespace Render {
         if (mType != D3D12_COMMAND_LIST_TYPE_COPY) {
 
             struct ProfileHelper {
-                ProfileHelper(uint64_t *data, DirectX12CommandAllocator *allocator, std::vector<std::pair<size_t, Debug::Tasks::TaskTracker::Event::Type>> events)
+                ProfileHelper(uint64_t *data, DirectX12CommandAllocator *allocator
+#    if ENABLE_TASK_TRACKING
+                    , std::vector<std::pair<size_t, Debug::Tasks::TaskTracker::Event::Type>> events
+#    endif
+                )
                     : mData(data)
                     , mAllocator(allocator)
+#    if ENABLE_TASK_TRACKING
                     , mEvents(std::move(events))
+#    endif
                 {
                 }
                 ~ProfileHelper()
@@ -177,7 +183,9 @@ namespace Render {
                 }
                 uint64_t *mData;
                 DirectX12CommandAllocator *mAllocator;
+#    if ENABLE_TASK_TRACKING
                 std::vector<std::pair<size_t, Debug::Tasks::TaskTracker::Event::Type>> mEvents;
+#    endif
             };
 
             size_t eventCount = 0;
@@ -190,9 +198,12 @@ namespace Render {
             auto [res, offset] = DirectX12RenderContext::getSingleton().mReadbackMemoryHeap.resolve(address);
             list->ResolveQueryData(mTimestampHeap->resource(), D3D12_QUERY_TYPE_TIMESTAMP, mPendingStats.mIndex, eventCount + 2, res, offset);
 
+            discardResources.emplace_back(Any::inplace<ProfileHelper>, static_cast<uint64_t *>(address), this
 #    if ENABLE_TASK_TRACKING
-            discardResources.emplace_back(Any::inplace<ProfileHelper>, static_cast<uint64_t *>(address), this, std::move(mPendingStats.mEvents));
+                ,
+                std::move(mPendingStats.mEvents)
 #    endif
+            );
         }
 #endif
 
