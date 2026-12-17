@@ -335,14 +335,14 @@ Public Member Functions</h2></td></tr>
 <tr class="separator:a89201006b1e9764ccd482971b587e89a"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a818b4e5e5b2117ce962b7b80a7893db3"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="struct_engine_1_1_resources_1_1_handle.html#a818b4e5e5b2117ce962b7b80a7893db3">available</a> () const</td></tr>
 <tr class="separator:a818b4e5e5b2117ce962b7b80a7893db3"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a76e776757fe20bb4aa36729d2ef29dfd"><td class="memItemLeft" align="right" valign="top">Loader::Resource *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="struct_engine_1_1_resources_1_1_handle.html#a76e776757fe20bb4aa36729d2ef29dfd">convertValue</a> () const</td></tr>
+<tr class="separator:a76e776757fe20bb4aa36729d2ef29dfd"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a25b88d13fd3b2c54a7d41e6b0a2bc74a"><td class="memTemplParams" colspan="2">template&lt;typename C  = typename Loader::Ctor&gt; </td></tr>
 <tr class="memitem:a25b88d13fd3b2c54a7d41e6b0a2bc74a"><td class="memTemplItemLeft" align="right" valign="top"><a class="el" href="struct_engine_1_1_threading_1_1_task_future.html">Threading::TaskFuture</a>&lt; bool &gt;&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="struct_engine_1_1_resources_1_1_handle.html#a25b88d13fd3b2c54a7d41e6b0a2bc74a">create</a> (std::string_view <a class="el" href="struct_engine_1_1_resources_1_1_handle.html#a67c54fd9432c9d74ca77cc0a7029e541">name</a>, const <a class="el" href="struct_engine_1_1_platform_1_1_filesystem_1_1_path.html">Platform::Filesystem::Path</a> &amp;path={}, C &amp;&amp;c={}, Loader *loader=&amp;Loader::getSingleton())</td></tr>
 <tr class="separator:a25b88d13fd3b2c54a7d41e6b0a2bc74a"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a805f74bcc97dad5458c5bbdc620fe469"><td class="memTemplParams" colspan="2">template&lt;typename C &gt; </td></tr>
 <tr class="memitem:a805f74bcc97dad5458c5bbdc620fe469"><td class="memTemplItemLeft" align="right" valign="top"><a class="el" href="struct_engine_1_1_threading_1_1_task_future.html">Threading::TaskFuture</a>&lt; bool &gt;&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="struct_engine_1_1_resources_1_1_handle.html#a805f74bcc97dad5458c5bbdc620fe469">createUnnamed</a> (C &amp;&amp;c, Loader *loader=&amp;Loader::getSingleton())</td></tr>
 <tr class="separator:a805f74bcc97dad5458c5bbdc620fe469"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:afd8067b051df8658462bee627d7b1bed"><td class="memItemLeft" align="right" valign="top">Loader::Resource *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="struct_engine_1_1_resources_1_1_handle.html#afd8067b051df8658462bee627d7b1bed">customScopePtr</a> () const</td></tr>
-<tr class="separator:afd8067b051df8658462bee627d7b1bed"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a8f1f4e6045da827d560fc4c37bcd0d0a"><td class="memItemLeft" align="right" valign="top">const Loader::Data *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="struct_engine_1_1_resources_1_1_handle.html#a8f1f4e6045da827d560fc4c37bcd0d0a">getUnsafe</a> () const</td></tr>
 <tr class="separator:a8f1f4e6045da827d560fc4c37bcd0d0a"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a31ea1bbf1fa6c4c5f3891b827db22222"><td class="memItemLeft" align="right" valign="top">const Loader::ResourceDataInfo *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="struct_engine_1_1_resources_1_1_handle.html#a31ea1bbf1fa6c4c5f3891b827db22222">info</a> () const</td></tr>
@@ -1357,8 +1357,8 @@ template&lt;typename Loader , typename Data &gt; </div>
 
 </div>
 </div>
-<a id="afd8067b051df8658462bee627d7b1bed" name="afd8067b051df8658462bee627d7b1bed"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#afd8067b051df8658462bee627d7b1bed">&#9670;&#160;</a></span>customScopePtr()</h2>
+<a id="a76e776757fe20bb4aa36729d2ef29dfd" name="a76e776757fe20bb4aa36729d2ef29dfd"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a76e776757fe20bb4aa36729d2ef29dfd">&#9670;&#160;</a></span>convertValue()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -1369,7 +1369,7 @@ template&lt;typename Loader , typename Data &gt; </div>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">Loader::Resource * <a class="el" href="struct_engine_1_1_resources_1_1_handle.html">Engine::Resources::Handle</a>&lt; Loader, Data &gt;::customScopePtr </td>
+          <td class="memname">Loader::Resource * <a class="el" href="struct_engine_1_1_resources_1_1_handle.html">Engine::Resources::Handle</a>&lt; Loader, Data &gt;::convertValue </td>
           <td>(</td>
           <td class="paramname"></td><td>)</td>
           <td> const</td>
@@ -1524,7 +1524,7 @@ template&lt;typename Loader , typename Data &gt; </div>
 </div><!-- contents -->
 <!-- start footer part -->
 <hr class="footer"/><address class="footer"><small>
-Generated on Wed Dec 16 2026 22:02:41 for Madgine - Doxygen Documentation by&#160;<a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.5
+Generated on Thu Dec 17 2026 23:47:05 for Madgine - Doxygen Documentation by&#160;<a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.5
 </small></address>
 </body>
 </html>

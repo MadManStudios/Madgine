@@ -321,6 +321,14 @@ Public Member Functions</h2></td></tr>
 <tr class="memitem:a9337f01b29ed0600db5bf433a45c117f"><td class="memTemplParams" colspan="2">template&lt;std::convertible_to&lt; T &gt; U&gt; </td></tr>
 <tr class="memitem:a9337f01b29ed0600db5bf433a45c117f"><td class="memTemplItemLeft" align="right" valign="top">&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="struct_engine_1_1_behavior_1_1_bindable.html#a9337f01b29ed0600db5bf433a45c117f">Bindable</a> (U &amp;&amp;value)</td></tr>
 <tr class="separator:a9337f01b29ed0600db5bf433a45c117f"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a74e336f812db9edf54c37f73a0b39cf7"><td class="memItemLeft" align="right" valign="top">decltype(auto)&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="struct_engine_1_1_behavior_1_1_bindable.html#a74e336f812db9edf54c37f73a0b39cf7">convertValue</a> () &amp;</td></tr>
+<tr class="separator:a74e336f812db9edf54c37f73a0b39cf7"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a10bfd77189abc9f73721187539befee3"><td class="memItemLeft" align="right" valign="top">decltype(auto)&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="struct_engine_1_1_behavior_1_1_bindable.html#a10bfd77189abc9f73721187539befee3">convertValue</a> () &amp;&amp;</td></tr>
+<tr class="separator:a10bfd77189abc9f73721187539befee3"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a1df77f12436f32b79c14b84435e60e4c"><td class="memItemLeft" align="right" valign="top">decltype(auto)&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="struct_engine_1_1_behavior_1_1_bindable.html#a1df77f12436f32b79c14b84435e60e4c">convertValue</a> () const &amp;</td></tr>
+<tr class="separator:a1df77f12436f32b79c14b84435e60e4c"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a08e971a4064a052d03105b9176d008a5"><td class="memItemLeft" align="right" valign="top">decltype(auto)&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="struct_engine_1_1_behavior_1_1_bindable.html#a08e971a4064a052d03105b9176d008a5">convertValue</a> () const &amp;&amp;</td></tr>
+<tr class="separator:a08e971a4064a052d03105b9176d008a5"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a441fd44c859922fd8794cf331ace94f5"><td class="memItemLeft" align="right" valign="top">T&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="struct_engine_1_1_behavior_1_1_bindable.html#a441fd44c859922fd8794cf331ace94f5">get</a> (T defaultValue={}) const</td></tr>
 <tr class="separator:a441fd44c859922fd8794cf331ace94f5"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a4a7ca6a8a368d540a4f38105b06c0137"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="struct_engine_1_1_behavior_1_1_bindable.html#a4a7ca6a8a368d540a4f38105b06c0137">operator T</a> () const</td></tr>
@@ -341,12 +349,6 @@ Public Attributes</h2></td></tr>
 Friends</h2></td></tr>
 <tr class="memitem:af4b8eb751d00db4b955cd53e40f80d3f"><td class="memItemLeft" align="right" valign="top">std::ostream &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="struct_engine_1_1_behavior_1_1_bindable.html#af4b8eb751d00db4b955cd53e40f80d3f">operator&lt;&lt;</a> (std::ostream &amp;os, const <a class="el" href="struct_engine_1_1_behavior_1_1_bindable.html">Bindable</a>&lt; T &gt; &amp;b)</td></tr>
 <tr class="separator:af4b8eb751d00db4b955cd53e40f80d3f"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a3b49eadc4726199f1c91377d552ccf89"><td class="memTemplParams" colspan="2">template&lt;bool isReferenceWrapped&gt; </td></tr>
-<tr class="memitem:a3b49eadc4726199f1c91377d552ccf89"><td class="memTemplItemLeft" align="right" valign="top">std::variant&lt; T, <a class="el" href="struct_engine_1_1_execution_1_1_binding_ptr.html">Execution::BindingPtr</a>&lt; T &gt; &gt;&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="struct_engine_1_1_behavior_1_1_bindable.html#a3b49eadc4726199f1c91377d552ccf89">tag_invoke</a> (<a class="el" href="struct_engine_1_1_reflect_1_1convert___value__t.html">Reflect::convert_Value_t</a>&lt; isReferenceWrapped &gt;, <a class="el" href="struct_engine_1_1_behavior_1_1_bindable.html">Bindable</a>&lt; T &gt; &amp;&amp;bindable)</td></tr>
-<tr class="separator:a3b49eadc4726199f1c91377d552ccf89"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a173fc37ea3044205a127668535b80c40"><td class="memTemplParams" colspan="2">template&lt;bool isReferenceWrapped&gt; </td></tr>
-<tr class="memitem:a173fc37ea3044205a127668535b80c40"><td class="memTemplItemLeft" align="right" valign="top">std::variant&lt; T, <a class="el" href="struct_engine_1_1_execution_1_1_binding_ptr.html">Execution::BindingPtr</a>&lt; T &gt; &gt;&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="struct_engine_1_1_behavior_1_1_bindable.html#a173fc37ea3044205a127668535b80c40">tag_invoke</a> (<a class="el" href="struct_engine_1_1_reflect_1_1convert___value__t.html">Reflect::convert_Value_t</a>&lt; isReferenceWrapped &gt;, <a class="el" href="struct_engine_1_1_behavior_1_1_bindable.html">Bindable</a>&lt; T &gt; &amp;bindable)</td></tr>
-<tr class="separator:a173fc37ea3044205a127668535b80c40"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ac292782387c428d226b1ba5834c094e1"><td class="memTemplParams" colspan="2">template&lt;typename Context &gt; </td></tr>
 <tr class="memitem:ac292782387c428d226b1ba5834c094e1"><td class="memTemplItemLeft" align="right" valign="top"><a class="el" href="struct_engine_1_1_serialize_1_1_stream_result.html">Serialize::StreamResult</a>&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="struct_engine_1_1_behavior_1_1_bindable.html#ac292782387c428d226b1ba5834c094e1">tag_invoke</a> (<a class="el" href="struct_engine_1_1_serialize_1_1apply__map__t.html">Serialize::apply_map_t</a>, <a class="el" href="struct_engine_1_1_behavior_1_1_bindable.html">Bindable</a> &amp;, <a class="el" href="struct_engine_1_1_serialize_1_1_formatted_serialize_stream.html">Serialize::FormattedSerializeStream</a> &amp;, bool, Context &amp;&amp;)</td></tr>
 <tr class="separator:ac292782387c428d226b1ba5834c094e1"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -603,6 +605,114 @@ template&lt;typename T &gt; </div>
 
 </div>
 </div>
+<a id="a10bfd77189abc9f73721187539befee3" name="a10bfd77189abc9f73721187539befee3"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a10bfd77189abc9f73721187539befee3">&#9670;&#160;</a></span>convertValue() <span class="overload">[1/4]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T &gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">decltype(auto) <a class="el" href="struct_engine_1_1_behavior_1_1_bindable.html">Engine::Behavior::Bindable</a>&lt; T &gt;::convertValue </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> &amp;&amp;</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a74e336f812db9edf54c37f73a0b39cf7" name="a74e336f812db9edf54c37f73a0b39cf7"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a74e336f812db9edf54c37f73a0b39cf7">&#9670;&#160;</a></span>convertValue() <span class="overload">[2/4]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T &gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">decltype(auto) <a class="el" href="struct_engine_1_1_behavior_1_1_bindable.html">Engine::Behavior::Bindable</a>&lt; T &gt;::convertValue </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> &amp;</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a08e971a4064a052d03105b9176d008a5" name="a08e971a4064a052d03105b9176d008a5"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a08e971a4064a052d03105b9176d008a5">&#9670;&#160;</a></span>convertValue() <span class="overload">[3/4]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T &gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">decltype(auto) <a class="el" href="struct_engine_1_1_behavior_1_1_bindable.html">Engine::Behavior::Bindable</a>&lt; T &gt;::convertValue </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const &amp;&amp;</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a1df77f12436f32b79c14b84435e60e4c" name="a1df77f12436f32b79c14b84435e60e4c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1df77f12436f32b79c14b84435e60e4c">&#9670;&#160;</a></span>convertValue() <span class="overload">[4/4]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T &gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">decltype(auto) <a class="el" href="struct_engine_1_1_behavior_1_1_bindable.html">Engine::Behavior::Bindable</a>&lt; T &gt;::convertValue </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const &amp;</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
 <h2 class="groupheader">Friends And Related Function Documentation</h2>
 <a id="af4b8eb751d00db4b955cd53e40f80d3f" name="af4b8eb751d00db4b955cd53e40f80d3f"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#af4b8eb751d00db4b955cd53e40f80d3f">&#9670;&#160;</a></span>operator&lt;&lt;</h2>
@@ -642,88 +752,8 @@ template&lt;typename T &gt; </div>
 
 </div>
 </div>
-<a id="a3b49eadc4726199f1c91377d552ccf89" name="a3b49eadc4726199f1c91377d552ccf89"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a3b49eadc4726199f1c91377d552ccf89">&#9670;&#160;</a></span>tag_invoke <span class="overload">[1/4]</span></h2>
-
-<div class="memitem">
-<div class="memproto">
-<div class="memtemplate">
-template&lt;typename T &gt; </div>
-<div class="memtemplate">
-template&lt;bool isReferenceWrapped&gt; </div>
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname">std::variant&lt; T, <a class="el" href="struct_engine_1_1_execution_1_1_binding_ptr.html">Execution::BindingPtr</a>&lt; T &gt; &gt; tag_invoke </td>
-          <td>(</td>
-          <td class="paramtype"><a class="el" href="struct_engine_1_1_reflect_1_1convert___value__t.html">Reflect::convert_Value_t</a>&lt; isReferenceWrapped &gt;&#160;</td>
-          <td class="paramname">, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype"><a class="el" href="struct_engine_1_1_behavior_1_1_bindable.html">Bindable</a>&lt; T &gt; &amp;&amp;&#160;</td>
-          <td class="paramname"><em>bindable</em>&#160;</td>
-        </tr>
-        <tr>
-          <td></td>
-          <td>)</td>
-          <td></td><td></td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel">friend</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-
-</div>
-</div>
-<a id="a173fc37ea3044205a127668535b80c40" name="a173fc37ea3044205a127668535b80c40"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a173fc37ea3044205a127668535b80c40">&#9670;&#160;</a></span>tag_invoke <span class="overload">[2/4]</span></h2>
-
-<div class="memitem">
-<div class="memproto">
-<div class="memtemplate">
-template&lt;typename T &gt; </div>
-<div class="memtemplate">
-template&lt;bool isReferenceWrapped&gt; </div>
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname">std::variant&lt; T, <a class="el" href="struct_engine_1_1_execution_1_1_binding_ptr.html">Execution::BindingPtr</a>&lt; T &gt; &gt; tag_invoke </td>
-          <td>(</td>
-          <td class="paramtype"><a class="el" href="struct_engine_1_1_reflect_1_1convert___value__t.html">Reflect::convert_Value_t</a>&lt; isReferenceWrapped &gt;&#160;</td>
-          <td class="paramname">, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype"><a class="el" href="struct_engine_1_1_behavior_1_1_bindable.html">Bindable</a>&lt; T &gt; &amp;&#160;</td>
-          <td class="paramname"><em>bindable</em>&#160;</td>
-        </tr>
-        <tr>
-          <td></td>
-          <td>)</td>
-          <td></td><td></td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel">friend</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-
-</div>
-</div>
 <a id="ac292782387c428d226b1ba5834c094e1" name="ac292782387c428d226b1ba5834c094e1"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ac292782387c428d226b1ba5834c094e1">&#9670;&#160;</a></span>tag_invoke <span class="overload">[3/4]</span></h2>
+<h2 class="memtitle"><span class="permalink"><a href="#ac292782387c428d226b1ba5834c094e1">&#9670;&#160;</a></span>tag_invoke <span class="overload">[1/2]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -781,7 +811,7 @@ template&lt;typename Context &gt; </div>
 </div>
 </div>
 <a id="adbeea10c310ed6f6d760477d9d3b8328" name="adbeea10c310ed6f6d760477d9d3b8328"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#adbeea10c310ed6f6d760477d9d3b8328">&#9670;&#160;</a></span>tag_invoke <span class="overload">[4/4]</span></h2>
+<h2 class="memtitle"><span class="permalink"><a href="#adbeea10c310ed6f6d760477d9d3b8328">&#9670;&#160;</a></span>tag_invoke <span class="overload">[2/2]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -861,7 +891,7 @@ template&lt;typename T &gt; </div>
 </div><!-- contents -->
 <!-- start footer part -->
 <hr class="footer"/><address class="footer"><small>
-Generated on Wed Dec 16 2026 22:02:40 for Madgine - Doxygen Documentation by&#160;<a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.5
+Generated on Thu Dec 17 2026 23:47:03 for Madgine - Doxygen Documentation by&#160;<a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.5
 </small></address>
 </body>
 </html>

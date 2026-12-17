@@ -328,8 +328,8 @@ Typedefs</h2></td></tr>
 <tr class="separator:a51442bdfc87be7f719930069f59ff03e"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a330a85f6029c10bb3cd0cf205a30077b"><td class="memItemLeft" align="right" valign="top">using&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespace_engine_1_1_reflect.html#a330a85f6029c10bb3cd0cf205a30077b">Engine::Reflect::AssociativeIterator</a> = Containers::VirtualIterator&lt; const Value &amp;, const Value &amp; &gt;</td></tr>
 <tr class="separator:a330a85f6029c10bb3cd0cf205a30077b"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a95927a131c0002bae4498438dc0b56ef"><td class="memItemLeft" align="right" valign="top">using&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespace_engine_1_1_reflect.html#a95927a131c0002bae4498438dc0b56ef">Engine::Reflect::AssociativeRange</a> = Containers::VirtualRange&lt; VirtualRangeHelper, const Value &amp;, const Value &amp; &gt;</td></tr>
-<tr class="separator:a95927a131c0002bae4498438dc0b56ef"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a1539242e5a6270d4b72f28d0b16307bc"><td class="memItemLeft" align="right" valign="top">using&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespace_engine_1_1_reflect.html#a1539242e5a6270d4b72f28d0b16307bc">Engine::Reflect::AssociativeRange</a> = Containers::VirtualRange&lt; VirtualRangeReader, VirtualRangeWriter, const Value &amp;, const Value &amp; &gt;</td></tr>
+<tr class="separator:a1539242e5a6270d4b72f28d0b16307bc"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a24d8d7471dc8e36f350650b10464f903"><td class="memItemLeft" align="right" valign="top">using&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespace_engine_1_1_reflect.html#a24d8d7471dc8e36f350650b10464f903">Engine::Reflect::Binding</a> = BindingBase&lt; TypeIndex &gt;</td></tr>
 <tr class="separator:a24d8d7471dc8e36f350650b10464f903"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a32b5c75292e0d1dd1dfc43483b87377f"><td class="memItemLeft" align="right" valign="top">using&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespace_engine_1_1_reflect.html#a32b5c75292e0d1dd1dfc43483b87377f">Engine::Reflect::ContextPtr</a> = tag_invocable_view&lt; get_reflect_contextual_t, Result(Value &amp;, const MetaTable *)&gt;</td></tr>
@@ -348,8 +348,8 @@ Typedefs</h2></td></tr>
 <tr class="separator:a641b368370d6f91a06f6504a95314875"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a446720b8423290f2832df258c5cb406d"><td class="memItemLeft" align="right" valign="top">using&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespace_engine_1_1_reflect.html#a446720b8423290f2832df258c5cb406d">Engine::Reflect::SequenceIterator</a> = Containers::VirtualIterator&lt; const Value &amp; &gt;</td></tr>
 <tr class="separator:a446720b8423290f2832df258c5cb406d"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:abe4a5faad624738479039635ef17d9d8"><td class="memItemLeft" align="right" valign="top">using&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespace_engine_1_1_reflect.html#abe4a5faad624738479039635ef17d9d8">Engine::Reflect::SequenceRange</a> = Containers::VirtualRange&lt; VirtualRangeHelper, const Value &amp; &gt;</td></tr>
-<tr class="separator:abe4a5faad624738479039635ef17d9d8"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a79eb3f6d56ed59f252298d986e8a80a8"><td class="memItemLeft" align="right" valign="top">using&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespace_engine_1_1_reflect.html#a79eb3f6d56ed59f252298d986e8a80a8">Engine::Reflect::SequenceRange</a> = Containers::VirtualRange&lt; VirtualRangeReader, VirtualRangeWriter, const Value &amp; &gt;</td></tr>
+<tr class="separator:a79eb3f6d56ed59f252298d986e8a80a8"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a518c5a6141e5b99931367ab45d0b67af"><td class="memItemLeft" align="right" valign="top">using&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespace_engine_1_1_serialize.html#a518c5a6141e5b99931367ab45d0b67af">Engine::Serialize::SerializableUnitList</a> = std::vector&lt; SerializableDataPtr &gt;</td></tr>
 <tr class="separator:a518c5a6141e5b99931367ab45d0b67af"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a04782520b48766bb80cb63551c03dc29"><td class="memItemLeft" align="right" valign="top">using&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespace_engine_1_1_serialize.html#a04782520b48766bb80cb63551c03dc29">Engine::Serialize::SerializableUnitMap</a> = std::map&lt; SerializableDataConstPtr, uint32_t &gt;</td></tr>
@@ -395,7 +395,7 @@ Variables</h2></td></tr>
 </div><!-- contents -->
 <!-- start footer part -->
 <hr class="footer"/><address class="footer"><small>
-Generated on Wed Dec 16 2026 22:02:39 for Madgine - Doxygen Documentation by&#160;<a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.5
+Generated on Thu Dec 17 2026 23:47:02 for Madgine - Doxygen Documentation by&#160;<a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.5
 </small></address>
 </body>
 </html>

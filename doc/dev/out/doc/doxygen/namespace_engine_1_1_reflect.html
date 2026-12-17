@@ -321,8 +321,6 @@ Classes</h2></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="struct_engine_1_1_reflect_1_1_context_reference.html">ContextReference</a></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="struct_engine_1_1_reflect_1_1convert___value__t.html">convert_Value_t</a></td></tr>
-<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="struct_engine_1_1_reflect_1_1_derived.html">Derived</a></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="struct_engine_1_1_reflect_1_1_dynamic_accessor_list.html">DynamicAccessorList</a></td></tr>
@@ -403,7 +401,9 @@ Classes</h2></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="struct_engine_1_1_reflect_1_1_variadic.html">Variadic</a></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="struct_engine_1_1_reflect_1_1_virtual_range_helper.html">VirtualRangeHelper</a></td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="struct_engine_1_1_reflect_1_1_virtual_range_reader.html">VirtualRangeReader</a></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="struct_engine_1_1_reflect_1_1_virtual_range_writer.html">VirtualRangeWriter</a></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="struct_engine_1_1_reflect_1_1_virtual_scope.html">VirtualScope</a></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -414,6 +414,8 @@ Classes</h2></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="concepts" name="concepts"></a>
 Concepts</h2></td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">concept &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="concept_engine_1_1_reflect_1_1_meta_table_type.html">MetaTableType</a></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">concept &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="concept_engine_1_1_reflect_1_1_primitive_type.html">PrimitiveType</a></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">concept &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="concept_engine_1_1_reflect_1_1_value_storage.html">ValueStorage</a></td></tr>
@@ -425,23 +427,23 @@ Typedefs</h2></td></tr>
 <tr class="separator:a51442bdfc87be7f719930069f59ff03e"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a330a85f6029c10bb3cd0cf205a30077b"><td class="memItemLeft" align="right" valign="top">using&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespace_engine_1_1_reflect.html#a330a85f6029c10bb3cd0cf205a30077b">AssociativeIterator</a> = <a class="el" href="struct_engine_1_1_containers_1_1_virtual_iterator.html">Containers::VirtualIterator</a>&lt; const <a class="el" href="struct_engine_1_1_reflect_1_1_value.html">Value</a> &amp;, const <a class="el" href="struct_engine_1_1_reflect_1_1_value.html">Value</a> &amp; &gt;</td></tr>
 <tr class="separator:a330a85f6029c10bb3cd0cf205a30077b"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a95927a131c0002bae4498438dc0b56ef"><td class="memItemLeft" align="right" valign="top">using&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespace_engine_1_1_reflect.html#a95927a131c0002bae4498438dc0b56ef">AssociativeRange</a> = <a class="el" href="struct_engine_1_1_containers_1_1_virtual_range.html">Containers::VirtualRange</a>&lt; <a class="el" href="struct_engine_1_1_reflect_1_1_virtual_range_helper.html">VirtualRangeHelper</a>, const <a class="el" href="struct_engine_1_1_reflect_1_1_value.html">Value</a> &amp;, const <a class="el" href="struct_engine_1_1_reflect_1_1_value.html">Value</a> &amp; &gt;</td></tr>
-<tr class="separator:a95927a131c0002bae4498438dc0b56ef"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a1539242e5a6270d4b72f28d0b16307bc"><td class="memItemLeft" align="right" valign="top">using&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespace_engine_1_1_reflect.html#a1539242e5a6270d4b72f28d0b16307bc">AssociativeRange</a> = <a class="el" href="struct_engine_1_1_containers_1_1_virtual_range.html">Containers::VirtualRange</a>&lt; <a class="el" href="struct_engine_1_1_reflect_1_1_virtual_range_reader.html">VirtualRangeReader</a>, <a class="el" href="struct_engine_1_1_reflect_1_1_virtual_range_writer.html">VirtualRangeWriter</a>, const <a class="el" href="struct_engine_1_1_reflect_1_1_value.html">Value</a> &amp;, const <a class="el" href="struct_engine_1_1_reflect_1_1_value.html">Value</a> &amp; &gt;</td></tr>
+<tr class="separator:a1539242e5a6270d4b72f28d0b16307bc"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a24d8d7471dc8e36f350650b10464f903"><td class="memItemLeft" align="right" valign="top">using&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespace_engine_1_1_reflect.html#a24d8d7471dc8e36f350650b10464f903">Binding</a> = <a class="el" href="struct_engine_1_1_reflect_1_1_binding_base.html">BindingBase</a>&lt; <a class="el" href="struct_engine_1_1_reflect_1_1_type_index.html">TypeIndex</a> &gt;</td></tr>
 <tr class="separator:a24d8d7471dc8e36f350650b10464f903"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a32b5c75292e0d1dd1dfc43483b87377f"><td class="memItemLeft" align="right" valign="top">using&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespace_engine_1_1_reflect.html#a32b5c75292e0d1dd1dfc43483b87377f">ContextPtr</a> = <a class="el" href="namespace_engine.html#ab99e0ab1db1959066c5879a86ba1a6b7">tag_invocable_view</a>&lt; <a class="el" href="struct_engine_1_1_reflect_1_1get__reflect__contextual__t.html">get_reflect_contextual_t</a>, <a class="el" href="struct_engine_1_1_reflect_1_1_result.html">Result</a>(<a class="el" href="struct_engine_1_1_reflect_1_1_value.html">Value</a> &amp;, const <a class="el" href="struct_engine_1_1_reflect_1_1_meta_table.html">MetaTable</a> *)&gt;</td></tr>
 <tr class="separator:a32b5c75292e0d1dd1dfc43483b87377f"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a44976a41dc155e6e80da6a61b0a33f67"><td class="memTemplParams" colspan="2">template&lt;typename T &gt; </td></tr>
+<tr class="memitem:a44976a41dc155e6e80da6a61b0a33f67"><td class="memTemplItemLeft" align="right" valign="top">using&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="namespace_engine_1_1_reflect.html#a44976a41dc155e6e80da6a61b0a33f67">convert_Value_t</a> = std::invoke_result_t&lt; decltype(<a class="el" href="namespace_engine_1_1_reflect.html#ac9b4eb5dbcd5e0f375426734fed821bd">convert_Value</a>&lt; T &gt;), T &gt;</td></tr>
+<tr class="separator:a44976a41dc155e6e80da6a61b0a33f67"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a8cfcd886a465fa111bf1803e019f8c15"><td class="memItemLeft" align="right" valign="top">using&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespace_engine_1_1_reflect.html#a8cfcd886a465fa111bf1803e019f8c15">Duration64</a> = std::chrono::duration&lt; <a class="el" href="classuint64__t.html">uint64_t</a>, std::nano &gt;</td></tr>
 <tr class="separator:a8cfcd886a465fa111bf1803e019f8c15"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a7cdddaf576ad2dfa7361e20beaf4a86d"><td class="memTemplParams" colspan="2">template&lt;typename T , bool keepPtr = false&gt; </td></tr>
-<tr class="memitem:a7cdddaf576ad2dfa7361e20beaf4a86d"><td class="memTemplItemLeft" align="right" valign="top">using&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="namespace_engine_1_1_reflect.html#a7cdddaf576ad2dfa7361e20beaf4a86d">resolveCustomScopePtr_t</a> = typename decltype(<a class="el" href="namespace_engine_1_1_reflect.html#a09bb1e6a1cf3ff2b7be1340a6846fe2a">resolveHelper</a>&lt; T, keepPtr &gt;())::type</td></tr>
-<tr class="separator:a7cdddaf576ad2dfa7361e20beaf4a86d"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a641b368370d6f91a06f6504a95314875"><td class="memItemLeft" align="right" valign="top">using&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespace_engine_1_1_reflect.html#a641b368370d6f91a06f6504a95314875">ScopeBinding</a> = <a class="el" href="struct_engine_1_1_reflect_1_1_binding_base.html">BindingBase</a>&lt; const <a class="el" href="struct_engine_1_1_reflect_1_1_meta_table.html">MetaTable</a> * &gt;</td></tr>
 <tr class="separator:a641b368370d6f91a06f6504a95314875"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a446720b8423290f2832df258c5cb406d"><td class="memItemLeft" align="right" valign="top">using&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespace_engine_1_1_reflect.html#a446720b8423290f2832df258c5cb406d">SequenceIterator</a> = <a class="el" href="struct_engine_1_1_containers_1_1_virtual_iterator.html">Containers::VirtualIterator</a>&lt; const <a class="el" href="struct_engine_1_1_reflect_1_1_value.html">Value</a> &amp; &gt;</td></tr>
 <tr class="separator:a446720b8423290f2832df258c5cb406d"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:abe4a5faad624738479039635ef17d9d8"><td class="memItemLeft" align="right" valign="top">using&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespace_engine_1_1_reflect.html#abe4a5faad624738479039635ef17d9d8">SequenceRange</a> = <a class="el" href="struct_engine_1_1_containers_1_1_virtual_range.html">Containers::VirtualRange</a>&lt; <a class="el" href="struct_engine_1_1_reflect_1_1_virtual_range_helper.html">VirtualRangeHelper</a>, const <a class="el" href="struct_engine_1_1_reflect_1_1_value.html">Value</a> &amp; &gt;</td></tr>
-<tr class="separator:abe4a5faad624738479039635ef17d9d8"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a79eb3f6d56ed59f252298d986e8a80a8"><td class="memItemLeft" align="right" valign="top">using&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespace_engine_1_1_reflect.html#a79eb3f6d56ed59f252298d986e8a80a8">SequenceRange</a> = <a class="el" href="struct_engine_1_1_containers_1_1_virtual_range.html">Containers::VirtualRange</a>&lt; <a class="el" href="struct_engine_1_1_reflect_1_1_virtual_range_reader.html">VirtualRangeReader</a>, <a class="el" href="struct_engine_1_1_reflect_1_1_virtual_range_writer.html">VirtualRangeWriter</a>, const <a class="el" href="struct_engine_1_1_reflect_1_1_value.html">Value</a> &amp; &gt;</td></tr>
+<tr class="separator:a79eb3f6d56ed59f252298d986e8a80a8"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ae04dc856dae3c6bfabb3fadb3d573005"><td class="memItemLeft" align="right" valign="top">using&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespace_engine_1_1_reflect.html#ae04dc856dae3c6bfabb3fadb3d573005">TypeList</a> = <a class="el" href="struct_engine_1_1type__pack.html">type_pack</a>&lt; #define <a class="el" href="namespace_engine_1_1_reflect.html#a342f029723ba3f0f4b789abb21b93d69afb988eceb7e82617188f20c3b9a7b920">VALUE_SEP</a> #define <a class="el" href="namespace_engine_1_1_reflect.html#a342f029723ba3f0f4b789abb21b93d69a8c7bbf2a613daf9dd50e8e1057f94451">VALUE_TYPE</a>(Name, Storage,...) # 17 &quot;/github/workspace/src/Meta/reflect/type.h&quot; 2 &gt;</td></tr>
 <tr class="separator:ae04dc856dae3c6bfabb3fadb3d573005"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a74319ebcc518a975317817fa4089c7ec"><td class="memItemLeft" align="right" valign="top">using&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespace_engine_1_1_reflect.html#a74319ebcc518a975317817fa4089c7ec">ValueStorageList</a> = <a class="el" href="struct_engine_1_1type__pack.html">type_pack</a>&lt; #define <a class="el" href="namespace_engine_1_1_reflect.html#a342f029723ba3f0f4b789abb21b93d69afb988eceb7e82617188f20c3b9a7b920">VALUE_SEP</a> #define <a class="el" href="namespace_engine_1_1_reflect.html#a342f029723ba3f0f4b789abb21b93d69a8c7bbf2a613daf9dd50e8e1057f94451">VALUE_TYPE</a>(Name, Storage,...) # 23 &quot;/github/workspace/src/Meta/reflect/type.h&quot; 2 &gt;</td></tr>
@@ -453,6 +455,7 @@ Typedefs</h2></td></tr>
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="enum-members" name="enum-members"></a>
 Enumerations</h2></td></tr>
 <tr class="memitem:a6fd7c8214243940cd69fc1f920070080"><td class="memItemLeft" align="right" valign="top">enum &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespace_engine_1_1_reflect.html#a6fd7c8214243940cd69fc1f920070080">AccessorFlags_</a> { <a class="el" href="namespace_engine_1_1_reflect.html#a6fd7c8214243940cd69fc1f920070080a955e2c787b40b8bafd6f5cdeb1a06f6f">AccessorFlags_Contextual</a> = (1 &lt;&lt; 0)
+, <a class="el" href="namespace_engine_1_1_reflect.html#a6fd7c8214243940cd69fc1f920070080acdba40e06d12b615abca2038425b8fbf">AccessorFlags_Copying</a> = (1 &lt;&lt; 1)
 , <a class="el" href="namespace_engine_1_1_reflect.html#a6fd7c8214243940cd69fc1f920070080a7f7b1f7c13418981b4bbfabefe0b1bb9">AccessorFlags_Default</a> = 0
  }</td></tr>
 <tr class="separator:a6fd7c8214243940cd69fc1f920070080"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -488,9 +491,12 @@ requires (<a class="el" href="tag__invoke_8h.html#a8d6152fc933c4e17119094e28bb95
 requires (<a class="el" href="tag__invoke_8h.html#a8d6152fc933c4e17119094e28bb953d1">is_tag_invocable_v</a>&lt;<a class="el" href="struct_engine_1_1_reflect_1_1get__reflect__contextual__t.html">get_reflect_contextual_t</a>, Context, <a class="el" href="struct_engine_1_1_reflect_1_1_value.html">Value</a> &amp;, const <a class="el" href="struct_engine_1_1_reflect_1_1_meta_table.html">MetaTable</a> *&gt; &amp;&amp; !std::is_const_v&lt;T&gt;)</td></tr>
 <tr class="memitem:a3b41f7f70263b240c40b108f3dfccca5"><td class="memTemplItemLeft" align="right" valign="top"><a class="el" href="struct_engine_1_1_reflect_1_1_context_reference.html">ContextReference</a>&lt; T, Context &gt;&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="namespace_engine_1_1_reflect.html#a3b41f7f70263b240c40b108f3dfccca5">context_set</a> (Context &amp;&amp;context, T &amp;value)</td></tr>
 <tr class="separator:a3b41f7f70263b240c40b108f3dfccca5"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a384fa63ce2de9caea66a99d46f6bba25"><td class="memTemplParams" colspan="2">template&lt;typename F &gt; </td></tr>
-<tr class="memitem:a384fa63ce2de9caea66a99d46f6bba25"><td class="memTemplItemLeft" align="right" valign="top">auto&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="namespace_engine_1_1_reflect.html#a384fa63ce2de9caea66a99d46f6bba25">dynamic_scope_cast</a> (const <a class="el" href="struct_engine_1_1_reflect_1_1_meta_table.html">MetaTable</a> *type, F &amp;&amp;f)</td></tr>
-<tr class="separator:a384fa63ce2de9caea66a99d46f6bba25"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ac9b4eb5dbcd5e0f375426734fed821bd"><td class="memTemplParams" colspan="2">template&lt;typename T &gt; </td></tr>
+<tr class="memitem:ac9b4eb5dbcd5e0f375426734fed821bd"><td class="memTemplItemLeft" align="right" valign="top">decltype(auto)&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="namespace_engine_1_1_reflect.html#ac9b4eb5dbcd5e0f375426734fed821bd">convert_Value</a> (T &amp;&amp;t)</td></tr>
+<tr class="separator:ac9b4eb5dbcd5e0f375426734fed821bd"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a748f99f5b3c84c780c1c2eb0a108d4a5"><td class="memTemplParams" colspan="2">template&lt;typename F &gt; </td></tr>
+<tr class="memitem:a748f99f5b3c84c780c1c2eb0a108d4a5"><td class="memTemplItemLeft" align="right" valign="top">auto&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="namespace_engine_1_1_reflect.html#a748f99f5b3c84c780c1c2eb0a108d4a5">dynamic_value_cast</a> (<a class="el" href="struct_engine_1_1_reflect_1_1_extended_type.html">ExtendedType</a> type, F &amp;&amp;f)</td></tr>
+<tr class="separator:a748f99f5b3c84c780c1c2eb0a108d4a5"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:afc8a277a39bd31acc4d8c8854aebeead"><td class="memItemLeft" align="right" valign="top">const <a class="el" href="struct_engine_1_1_reflect_1_1_value.html">Value</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespace_engine_1_1_reflect.html#afc8a277a39bd31acc4d8c8854aebeead">getArgument</a> (const <a class="el" href="struct_engine_1_1_reflect_1_1_argument_list.html">ArgumentList</a> &amp;args, size_t index)</td></tr>
 <tr class="separator:afc8a277a39bd31acc4d8c8854aebeead"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a419b2cd02d96f423bef639679c4440c8"><td class="memTemplParams" colspan="2">template&lt;typename <a class="el" href="struct_engine_1_1_callable.html">Callable</a> , typename... Args, typename Context  = ContextPtr&gt; </td></tr>
@@ -515,6 +521,9 @@ requires (!Concepts::InstanceOf&lt;Param, <a class="el" href="struct_engine_1_1_
 <tr class="memitem:acd352e1389ccec4604d014ce29da9f0e"><td class="memTemplParams" colspan="2">template&lt;typename <a class="el" href="struct_engine_1_1_callable.html">Callable</a> , typename Arg , typename... Args, typename Context  = ContextPtr&gt; </td></tr>
 <tr class="memitem:acd352e1389ccec4604d014ce29da9f0e"><td class="memTemplItemLeft" align="right" valign="top"><a class="el" href="struct_engine_1_1_reflect_1_1_result.html">Result</a>&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="namespace_engine_1_1_reflect.html#acd352e1389ccec4604d014ce29da9f0e">invoke_member</a> (<a class="el" href="struct_engine_1_1_reflect_1_1_value.html">Value</a> &amp;result, <a class="el" href="struct_engine_1_1_callable.html">Callable</a> &amp;&amp;callable, Context &amp;&amp;context, Arg &amp;&amp;arg, Args &amp;&amp;...args)</td></tr>
 <tr class="separator:acd352e1389ccec4604d014ce29da9f0e"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aaf04067b468041e0713cf5e8a507fccb"><td class="memTemplParams" colspan="2">template&lt;typename <a class="el" href="class_engine_1_1_ty.html">Ty</a> &gt; </td></tr>
+<tr class="memitem:aaf04067b468041e0713cf5e8a507fccb"><td class="memTemplItemLeft" align="right" valign="top">constexpr bool&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="namespace_engine_1_1_reflect.html#aaf04067b468041e0713cf5e8a507fccb">isCopying</a> ()</td></tr>
+<tr class="separator:aaf04067b468041e0713cf5e8a507fccb"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:af0cc5ce6c451cfb4b98fce6a2a657475"><td class="memTemplParams" colspan="2">template&lt;typename F &gt; </td></tr>
 <tr class="memitem:af0cc5ce6c451cfb4b98fce6a2a657475"><td class="memTemplItemLeft" align="right" valign="top"><a class="el" href="classvoid.html">void</a>&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="namespace_engine_1_1_reflect.html#af0cc5ce6c451cfb4b98fce6a2a657475">kvScan</a> (F &amp;&amp;f, const <a class="el" href="struct_engine_1_1_reflect_1_1_scope_ptr.html">ScopePtr</a> &amp;scope, std::string_view name={}, <a class="el" href="struct_engine_1_1_reflect_1_1_scope_ptr.html">ScopePtr</a> parent={})</td></tr>
 <tr class="separator:af0cc5ce6c451cfb4b98fce6a2a657475"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -537,37 +546,27 @@ requires (!Concepts::InstanceOf&lt;Param, <a class="el" href="struct_engine_1_1_
 <tr class="separator:a6ea735025b314b0e7938ae2fa78b76e7"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a8b56a544ca8ce54c49c67a3c140e17f3"><td class="memItemLeft" align="right" valign="top">std::istream &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespace_engine_1_1_reflect.html#a8b56a544ca8ce54c49c67a3c140e17f3">operator&gt;&gt;</a> (std::istream &amp;stream, <a class="el" href="struct_engine_1_1_reflect_1_1_flags.html">Flags</a> &amp;value)</td></tr>
 <tr class="separator:a8b56a544ca8ce54c49c67a3c140e17f3"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a6c6a1393f10a36171d9353bd5e51e030"><td class="memTemplParams" colspan="2">template&lt;typename T &gt; <br />
-requires (!std::is_pointer_v&lt;T&gt;)</td></tr>
-<tr class="memitem:a6c6a1393f10a36171d9353bd5e51e030"><td class="memTemplItemLeft" align="right" valign="top">auto&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="namespace_engine_1_1_reflect.html#a6c6a1393f10a36171d9353bd5e51e030">resolveCustomScopePtr</a> (T &amp;t)</td></tr>
-<tr class="separator:a6c6a1393f10a36171d9353bd5e51e030"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a2b7c2f0d2bcd4b83d214bd9a0eca1ca4"><td class="memTemplParams" colspan="2">template&lt;typename T &gt; </td></tr>
-<tr class="memitem:a2b7c2f0d2bcd4b83d214bd9a0eca1ca4"><td class="memTemplItemLeft" align="right" valign="top">auto&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="namespace_engine_1_1_reflect.html#a2b7c2f0d2bcd4b83d214bd9a0eca1ca4">resolveCustomScopePtr</a> (T *t)</td></tr>
-<tr class="separator:a2b7c2f0d2bcd4b83d214bd9a0eca1ca4"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a09bb1e6a1cf3ff2b7be1340a6846fe2a"><td class="memTemplParams" colspan="2">template&lt;typename T , bool keepPtr = false&gt; </td></tr>
-<tr class="memitem:a09bb1e6a1cf3ff2b7be1340a6846fe2a"><td class="memTemplItemLeft" align="right" valign="top">auto&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="namespace_engine_1_1_reflect.html#a09bb1e6a1cf3ff2b7be1340a6846fe2a">resolveHelper</a> ()</td></tr>
-<tr class="separator:a09bb1e6a1cf3ff2b7be1340a6846fe2a"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a3902997560f13c1e26e54f7d0968bb7e"><td class="memTemplParams" colspan="2">template&lt;typename T &gt; <br />
 requires (!std::is_pointer_v&lt;T&gt;)</td></tr>
 <tr class="memitem:a3902997560f13c1e26e54f7d0968bb7e"><td class="memTemplItemLeft" align="right" valign="top">T *&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="namespace_engine_1_1_reflect.html#a3902997560f13c1e26e54f7d0968bb7e">scope_cast</a> (const <a class="el" href="struct_engine_1_1_reflect_1_1_scope_ptr.html">ScopePtr</a> &amp;ptr)</td></tr>
 <tr class="separator:a3902997560f13c1e26e54f7d0968bb7e"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a33630c8cd2b8630aa38c88072677f8a0"><td class="memItemLeft" align="right" valign="top">const <a class="el" href="struct_engine_1_1_reflect_1_1_function_table.html">FunctionTable</a> *&amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespace_engine_1_1_reflect.html#a33630c8cd2b8630aa38c88072677f8a0">sFunctionList</a> ()</td></tr>
 <tr class="separator:a33630c8cd2b8630aa38c88072677f8a0"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a6e81c74af496ac336c9712004effa7da"><td class="memTemplParams" colspan="2">template&lt;typename T , typename <a class="el" href="struct_engine_1_1_callable.html">Callable</a> , typename Context &gt; </td></tr>
-<tr class="memitem:a6e81c74af496ac336c9712004effa7da"><td class="memTemplItemLeft" align="right" valign="top"><a class="el" href="struct_engine_1_1_reflect_1_1_result.html">Result</a>&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="namespace_engine_1_1_reflect.html#a6e81c74af496ac336c9712004effa7da">tag_invoke</a> (<a class="el" href="struct_engine_1_1_reflect_1_1call__t.html">call_t</a>&lt; T &gt; <a class="el" href="namespace_engine_1_1_reflect.html#aea7e58e6e559d52dcf24b42541294382">call</a>, <a class="el" href="struct_engine_1_1_callable.html">Callable</a> &amp;&amp;callable, const <a class="el" href="struct_engine_1_1_reflect_1_1_value.html">Value</a> &amp;arg, Context &amp;&amp;context)</td></tr>
-<tr class="separator:a6e81c74af496ac336c9712004effa7da"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:ae1db99233b88e17ccf06c6fdc7f6a929"><td class="memTemplParams" colspan="2">template&lt;typename T , bool isReferenceWrapped = false&gt; </td></tr>
-<tr class="memitem:ae1db99233b88e17ccf06c6fdc7f6a929"><td class="memTemplItemLeft" align="right" valign="top">constexpr <a class="el" href="struct_engine_1_1_reflect_1_1_extended_type.html">ExtendedType</a>&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="namespace_engine_1_1_reflect.html#ae1db99233b88e17ccf06c6fdc7f6a929">toType</a> ()</td></tr>
-<tr class="separator:ae1db99233b88e17ccf06c6fdc7f6a929"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ade316fc558d47d5bb881daf828bcfce5"><td class="memTemplParams" colspan="2">template&lt;typename _T , typename <a class="el" href="struct_engine_1_1_callable.html">Callable</a> , typename Context &gt; </td></tr>
+<tr class="memitem:ade316fc558d47d5bb881daf828bcfce5"><td class="memTemplItemLeft" align="right" valign="top"><a class="el" href="struct_engine_1_1_reflect_1_1_result.html">Result</a>&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="namespace_engine_1_1_reflect.html#ade316fc558d47d5bb881daf828bcfce5">tag_invoke</a> (<a class="el" href="struct_engine_1_1_reflect_1_1call__t.html">call_t</a>&lt; _T &gt; <a class="el" href="namespace_engine_1_1_reflect.html#aea7e58e6e559d52dcf24b42541294382">call</a>, <a class="el" href="struct_engine_1_1_callable.html">Callable</a> &amp;&amp;callable, const <a class="el" href="struct_engine_1_1_reflect_1_1_value.html">Value</a> &amp;arg, Context &amp;&amp;context)</td></tr>
+<tr class="separator:ade316fc558d47d5bb881daf828bcfce5"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aa0696858e1f572ad51f839183b86db2e"><td class="memTemplParams" colspan="2">template&lt;typename <a class="el" href="class_engine_1_1_ty.html">Ty</a> &gt; </td></tr>
+<tr class="memitem:aa0696858e1f572ad51f839183b86db2e"><td class="memTemplItemLeft" align="right" valign="top">constexpr <a class="el" href="struct_engine_1_1_reflect_1_1_extended_type.html">ExtendedType</a>&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="namespace_engine_1_1_reflect.html#aa0696858e1f572ad51f839183b86db2e">toType</a> ()</td></tr>
+<tr class="separator:aa0696858e1f572ad51f839183b86db2e"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a647bfd8e427a468ade7bafbeb71626df"><td class="memTemplParams" colspan="2">template&lt;typename T &gt; </td></tr>
 <tr class="memitem:a647bfd8e427a468ade7bafbeb71626df"><td class="memTemplItemLeft" align="right" valign="top">constexpr <a class="el" href="struct_engine_1_1_reflect_1_1_type_index.html">TypeIndex</a>&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="namespace_engine_1_1_reflect.html#a647bfd8e427a468ade7bafbeb71626df">toTypeIndex</a> ()</td></tr>
 <tr class="separator:a647bfd8e427a468ade7bafbeb71626df"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ab53f38d7666cc0ff6a7f66d0148fd98f"><td class="memTemplParams" colspan="2">template&lt;typename _T &gt; </td></tr>
+<tr class="memitem:ab53f38d7666cc0ff6a7f66d0148fd98f"><td class="memTemplItemLeft" align="right" valign="top"><a class="el" href="classvoid.html">void</a>&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="namespace_engine_1_1_reflect.html#ab53f38d7666cc0ff6a7f66d0148fd98f">toValue</a> (<a class="el" href="struct_engine_1_1_reflect_1_1_value.html">Value</a> &amp;v, _T &amp;&amp;_t)</td></tr>
+<tr class="separator:ab53f38d7666cc0ff6a7f66d0148fd98f"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:afc04aa8a36007fd99db114502faf4b03"><td class="memTemplParams" colspan="2">template&lt;typename T &gt; </td></tr>
 <tr class="memitem:afc04aa8a36007fd99db114502faf4b03"><td class="memTemplItemLeft" align="right" valign="top"><a class="el" href="classvoid.html">void</a>&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="namespace_engine_1_1_reflect.html#afc04aa8a36007fd99db114502faf4b03">toValue</a> (<a class="el" href="struct_engine_1_1_reflect_1_1_value.html">Value</a> &amp;v, T &amp;&amp;t)</td></tr>
 <tr class="separator:afc04aa8a36007fd99db114502faf4b03"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:aca200e90ad2e59083bf8444430bf7ca5"><td class="memTemplParams" colspan="2">template&lt;typename... V&gt; </td></tr>
-<tr class="memitem:aca200e90ad2e59083bf8444430bf7ca5"><td class="memTemplItemLeft" align="right" valign="top"><a class="el" href="classvoid.html">void</a>&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="namespace_engine_1_1_reflect.html#aca200e90ad2e59083bf8444430bf7ca5">toValue_impl</a> (<a class="el" href="struct_engine_1_1_reflect_1_1_value.html">Value</a> &amp;v, std::variant&lt; V... &gt; &amp;&amp;t)</td></tr>
-<tr class="separator:aca200e90ad2e59083bf8444430bf7ca5"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a21655a6b5462abf1d40b135951aa8fe1"><td class="memTemplParams" colspan="2">template&lt;typename T &gt; <br />
 requires (PrimitiveType&lt;std::decay_t&lt;T&gt;&gt; || std::same_as&lt;<a class="el" href="struct_engine_1_1_reflect_1_1_value.html">Value</a>, std::decay_t&lt;T&gt;&gt;)</td></tr>
 <tr class="memitem:a21655a6b5462abf1d40b135951aa8fe1"><td class="memTemplItemLeft" align="right" valign="top">META_EXPORT <a class="el" href="classvoid.html">void</a>&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="namespace_engine_1_1_reflect.html#a21655a6b5462abf1d40b135951aa8fe1">toValue_impl</a> (<a class="el" href="struct_engine_1_1_reflect_1_1_value.html">Value</a> &amp;v, T &amp;&amp;t)</td></tr>
@@ -602,8 +601,6 @@ requires (PrimitiveType&lt;std::decay_t&lt;T&gt;&gt; || std::same_as&lt;<a class
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="var-members" name="var-members"></a>
 Variables</h2></td></tr>
-<tr class="memitem:ad52c75b099f2302b4f9cf59735ae1a06"><td class="memItemLeft" align="right" valign="top">constexpr <a class="el" href="struct_engine_1_1_reflect_1_1convert___value__t.html">convert_Value_t</a>&lt; false &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespace_engine_1_1_reflect.html#ad52c75b099f2302b4f9cf59735ae1a06">convert_Value</a> {}</td></tr>
-<tr class="separator:ad52c75b099f2302b4f9cf59735ae1a06"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a7ea7f8b8f6553c8ca815d2738b4c8be7"><td class="memItemLeft" align="right" valign="top">constexpr <a class="el" href="struct_engine_1_1_reflect_1_1get__reflect__contextual__t.html">get_reflect_contextual_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespace_engine_1_1_reflect.html#a7ea7f8b8f6553c8ca815d2738b4c8be7">get_reflect_contextual</a></td></tr>
 <tr class="separator:a7ea7f8b8f6553c8ca815d2738b4c8be7"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a1586d1e3e4df32ed4a930a82cd0c8217"><td class="memItemLeft" align="right" valign="top">template struct META_EXPORT&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespace_engine_1_1_reflect.html#a1586d1e3e4df32ed4a930a82cd0c8217">VirtualScopeBase&lt; void &gt;</a></td></tr>
@@ -666,14 +663,14 @@ Variables</h2></td></tr>
 
 </div>
 </div>
-<a id="a95927a131c0002bae4498438dc0b56ef" name="a95927a131c0002bae4498438dc0b56ef"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a95927a131c0002bae4498438dc0b56ef">&#9670;&#160;</a></span>AssociativeRange</h2>
+<a id="a1539242e5a6270d4b72f28d0b16307bc" name="a1539242e5a6270d4b72f28d0b16307bc"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1539242e5a6270d4b72f28d0b16307bc">&#9670;&#160;</a></span>AssociativeRange</h2>
 
 <div class="memitem">
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">typedef <a class="el" href="struct_engine_1_1_containers_1_1_virtual_range.html">Containers::VirtualRange</a>&lt; <a class="el" href="struct_engine_1_1_reflect_1_1_virtual_range_helper.html">VirtualRangeHelper</a>, const <a class="el" href="struct_engine_1_1_reflect_1_1_value.html">Value</a> &amp;, const <a class="el" href="struct_engine_1_1_reflect_1_1_value.html">Value</a> &amp; &gt; <a class="el" href="namespace_engine_1_1_reflect.html#a95927a131c0002bae4498438dc0b56ef">Engine::Reflect::AssociativeRange</a></td>
+          <td class="memname">typedef <a class="el" href="struct_engine_1_1_containers_1_1_virtual_range.html">Containers::VirtualRange</a>&lt; <a class="el" href="struct_engine_1_1_reflect_1_1_virtual_range_reader.html">VirtualRangeReader</a>, <a class="el" href="struct_engine_1_1_reflect_1_1_virtual_range_writer.html">VirtualRangeWriter</a>, const <a class="el" href="struct_engine_1_1_reflect_1_1_value.html">Value</a> &amp;, const <a class="el" href="struct_engine_1_1_reflect_1_1_value.html">Value</a> &amp; &gt; <a class="el" href="namespace_engine_1_1_reflect.html#a1539242e5a6270d4b72f28d0b16307bc">Engine::Reflect::AssociativeRange</a></td>
         </tr>
       </table>
 </div><div class="memdoc">
@@ -694,14 +691,14 @@ Variables</h2></td></tr>
 
 </div>
 </div>
-<a id="abe4a5faad624738479039635ef17d9d8" name="abe4a5faad624738479039635ef17d9d8"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#abe4a5faad624738479039635ef17d9d8">&#9670;&#160;</a></span>SequenceRange</h2>
+<a id="a79eb3f6d56ed59f252298d986e8a80a8" name="a79eb3f6d56ed59f252298d986e8a80a8"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a79eb3f6d56ed59f252298d986e8a80a8">&#9670;&#160;</a></span>SequenceRange</h2>
 
 <div class="memitem">
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">typedef <a class="el" href="struct_engine_1_1_containers_1_1_virtual_range.html">Containers::VirtualRange</a>&lt; <a class="el" href="struct_engine_1_1_reflect_1_1_virtual_range_helper.html">VirtualRangeHelper</a>, const <a class="el" href="struct_engine_1_1_reflect_1_1_value.html">Value</a> &amp; &gt; <a class="el" href="namespace_engine_1_1_reflect.html#abe4a5faad624738479039635ef17d9d8">Engine::Reflect::SequenceRange</a></td>
+          <td class="memname">typedef <a class="el" href="struct_engine_1_1_containers_1_1_virtual_range.html">Containers::VirtualRange</a>&lt; <a class="el" href="struct_engine_1_1_reflect_1_1_virtual_range_reader.html">VirtualRangeReader</a>, <a class="el" href="struct_engine_1_1_reflect_1_1_virtual_range_writer.html">VirtualRangeWriter</a>, const <a class="el" href="struct_engine_1_1_reflect_1_1_value.html">Value</a> &amp; &gt; <a class="el" href="namespace_engine_1_1_reflect.html#a79eb3f6d56ed59f252298d986e8a80a8">Engine::Reflect::SequenceRange</a></td>
         </tr>
       </table>
 </div><div class="memdoc">
@@ -764,16 +761,16 @@ Variables</h2></td></tr>
 
 </div>
 </div>
-<a id="a7cdddaf576ad2dfa7361e20beaf4a86d" name="a7cdddaf576ad2dfa7361e20beaf4a86d"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a7cdddaf576ad2dfa7361e20beaf4a86d">&#9670;&#160;</a></span>resolveCustomScopePtr_t</h2>
+<a id="a44976a41dc155e6e80da6a61b0a33f67" name="a44976a41dc155e6e80da6a61b0a33f67"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a44976a41dc155e6e80da6a61b0a33f67">&#9670;&#160;</a></span>convert_Value_t</h2>
 
 <div class="memitem">
 <div class="memproto">
 <div class="memtemplate">
-template&lt;typename T , bool keepPtr = false&gt; </div>
+template&lt;typename T &gt; </div>
       <table class="memname">
         <tr>
-          <td class="memname">using <a class="el" href="namespace_engine_1_1_reflect.html#a7cdddaf576ad2dfa7361e20beaf4a86d">Engine::Reflect::resolveCustomScopePtr_t</a> = typedef typename decltype(<a class="el" href="namespace_engine_1_1_reflect.html#a09bb1e6a1cf3ff2b7be1340a6846fe2a">resolveHelper</a>&lt;T, keepPtr&gt;())::type</td>
+          <td class="memname">using <a class="el" href="namespace_engine_1_1_reflect.html#a44976a41dc155e6e80da6a61b0a33f67">Engine::Reflect::convert_Value_t</a> = typedef std::invoke_result_t&lt;decltype(<a class="el" href="namespace_engine_1_1_reflect.html#ac9b4eb5dbcd5e0f375426734fed821bd">convert_Value</a>&lt;T&gt;), T&gt;</td>
         </tr>
       </table>
 </div><div class="memdoc">
@@ -810,6 +807,7 @@ template&lt;typename T &gt; </div>
 </div><div class="memdoc">
 <table class="fieldtable">
 <tr><th colspan="2">Enumerator</th></tr><tr><td class="fieldname"><a id="a6fd7c8214243940cd69fc1f920070080a955e2c787b40b8bafd6f5cdeb1a06f6f" name="a6fd7c8214243940cd69fc1f920070080a955e2c787b40b8bafd6f5cdeb1a06f6f"></a>AccessorFlags_Contextual&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="a6fd7c8214243940cd69fc1f920070080acdba40e06d12b615abca2038425b8fbf" name="a6fd7c8214243940cd69fc1f920070080acdba40e06d12b615abca2038425b8fbf"></a>AccessorFlags_Copying&#160;</td><td class="fielddoc"></td></tr>
 <tr><td class="fieldname"><a id="a6fd7c8214243940cd69fc1f920070080a7f7b1f7c13418981b4bbfabefe0b1bb9" name="a6fd7c8214243940cd69fc1f920070080a7f7b1f7c13418981b4bbfabefe0b1bb9"></a>AccessorFlags_Default&#160;</td><td class="fielddoc"></td></tr>
 </table>
 
@@ -1268,66 +1266,6 @@ requires (!std::is_pointer_v&lt;T&gt;)</div>
 
 </div>
 </div>
-<a id="a2b7c2f0d2bcd4b83d214bd9a0eca1ca4" name="a2b7c2f0d2bcd4b83d214bd9a0eca1ca4"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a2b7c2f0d2bcd4b83d214bd9a0eca1ca4">&#9670;&#160;</a></span>resolveCustomScopePtr() <span class="overload">[1/2]</span></h2>
-
-<div class="memitem">
-<div class="memproto">
-<div class="memtemplate">
-template&lt;typename T &gt; </div>
-      <table class="memname">
-        <tr>
-          <td class="memname">auto Engine::Reflect::resolveCustomScopePtr </td>
-          <td>(</td>
-          <td class="paramtype">T *&#160;</td>
-          <td class="paramname"><em>t</em></td><td>)</td>
-          <td></td>
-        </tr>
-      </table>
-</div><div class="memdoc">
-
-</div>
-</div>
-<a id="a6c6a1393f10a36171d9353bd5e51e030" name="a6c6a1393f10a36171d9353bd5e51e030"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a6c6a1393f10a36171d9353bd5e51e030">&#9670;&#160;</a></span>resolveCustomScopePtr() <span class="overload">[2/2]</span></h2>
-
-<div class="memitem">
-<div class="memproto">
-<div class="memtemplate">
-template&lt;typename T &gt; <br />
-requires (!std::is_pointer_v&lt;T&gt;)</div>
-      <table class="memname">
-        <tr>
-          <td class="memname">auto Engine::Reflect::resolveCustomScopePtr </td>
-          <td>(</td>
-          <td class="paramtype">T &amp;&#160;</td>
-          <td class="paramname"><em>t</em></td><td>)</td>
-          <td></td>
-        </tr>
-      </table>
-</div><div class="memdoc">
-
-</div>
-</div>
-<a id="a09bb1e6a1cf3ff2b7be1340a6846fe2a" name="a09bb1e6a1cf3ff2b7be1340a6846fe2a"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a09bb1e6a1cf3ff2b7be1340a6846fe2a">&#9670;&#160;</a></span>resolveHelper()</h2>
-
-<div class="memitem">
-<div class="memproto">
-<div class="memtemplate">
-template&lt;typename T , bool keepPtr = false&gt; </div>
-      <table class="memname">
-        <tr>
-          <td class="memname">auto Engine::Reflect::resolveHelper </td>
-          <td>(</td>
-          <td class="paramname"></td><td>)</td>
-          <td></td>
-        </tr>
-      </table>
-</div><div class="memdoc">
-
-</div>
-</div>
 <a id="a647bfd8e427a468ade7bafbeb71626df" name="a647bfd8e427a468ade7bafbeb71626df"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a647bfd8e427a468ade7bafbeb71626df">&#9670;&#160;</a></span>toTypeIndex()</h2>
 
@@ -1355,19 +1293,66 @@ template&lt;typename T &gt; </div>
 
 </div>
 </div>
-<a id="ae1db99233b88e17ccf06c6fdc7f6a929" name="ae1db99233b88e17ccf06c6fdc7f6a929"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ae1db99233b88e17ccf06c6fdc7f6a929">&#9670;&#160;</a></span>toType()</h2>
+<a id="ac9b4eb5dbcd5e0f375426734fed821bd" name="ac9b4eb5dbcd5e0f375426734fed821bd"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac9b4eb5dbcd5e0f375426734fed821bd">&#9670;&#160;</a></span>convert_Value()</h2>
 
 <div class="memitem">
 <div class="memproto">
 <div class="memtemplate">
-template&lt;typename T , bool isReferenceWrapped = false&gt; </div>
+template&lt;typename T &gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">decltype(auto) Engine::Reflect::convert_Value </td>
+          <td>(</td>
+          <td class="paramtype">T &amp;&amp;&#160;</td>
+          <td class="paramname"><em>t</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="aa0696858e1f572ad51f839183b86db2e" name="aa0696858e1f572ad51f839183b86db2e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa0696858e1f572ad51f839183b86db2e">&#9670;&#160;</a></span>toType()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename <a class="el" href="class_engine_1_1_ty.html">Ty</a> &gt; </div>
 <table class="mlabels">
   <tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
           <td class="memname">constexpr <a class="el" href="struct_engine_1_1_reflect_1_1_extended_type.html">ExtendedType</a> Engine::Reflect::toType </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">constexpr</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="aaf04067b468041e0713cf5e8a507fccb" name="aaf04067b468041e0713cf5e8a507fccb"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aaf04067b468041e0713cf5e8a507fccb">&#9670;&#160;</a></span>isCopying()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename <a class="el" href="class_engine_1_1_ty.html">Ty</a> &gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">constexpr bool Engine::Reflect::isCopying </td>
           <td>(</td>
           <td class="paramname"></td><td>)</td>
           <td></td>
@@ -1624,8 +1609,8 @@ template&lt;&gt; </div>
 
 </div>
 </div>
-<a id="a384fa63ce2de9caea66a99d46f6bba25" name="a384fa63ce2de9caea66a99d46f6bba25"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a384fa63ce2de9caea66a99d46f6bba25">&#9670;&#160;</a></span>dynamic_scope_cast()</h2>
+<a id="a748f99f5b3c84c780c1c2eb0a108d4a5" name="a748f99f5b3c84c780c1c2eb0a108d4a5"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a748f99f5b3c84c780c1c2eb0a108d4a5">&#9670;&#160;</a></span>dynamic_value_cast()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -1633,9 +1618,9 @@ template&lt;&gt; </div>
 template&lt;typename F &gt; </div>
       <table class="memname">
         <tr>
-          <td class="memname">auto Engine::Reflect::dynamic_scope_cast </td>
+          <td class="memname">auto Engine::Reflect::dynamic_value_cast </td>
           <td>(</td>
-          <td class="paramtype">const <a class="el" href="struct_engine_1_1_reflect_1_1_meta_table.html">MetaTable</a> *&#160;</td>
+          <td class="paramtype"><a class="el" href="struct_engine_1_1_reflect_1_1_extended_type.html">ExtendedType</a>&#160;</td>
           <td class="paramname"><em>type</em>, </td>
         </tr>
         <tr>
@@ -1655,7 +1640,7 @@ template&lt;typename F &gt; </div>
 </div>
 </div>
 <a id="afc04aa8a36007fd99db114502faf4b03" name="afc04aa8a36007fd99db114502faf4b03"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#afc04aa8a36007fd99db114502faf4b03">&#9670;&#160;</a></span>toValue()</h2>
+<h2 class="memtitle"><span class="permalink"><a href="#afc04aa8a36007fd99db114502faf4b03">&#9670;&#160;</a></span>toValue() <span class="overload">[1/2]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -1746,18 +1731,18 @@ template&lt;typename T , typename <a class="el" href="struct_engine_1_1_callable
 
 </div>
 </div>
-<a id="a6e81c74af496ac336c9712004effa7da" name="a6e81c74af496ac336c9712004effa7da"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a6e81c74af496ac336c9712004effa7da">&#9670;&#160;</a></span>tag_invoke()</h2>
+<a id="ade316fc558d47d5bb881daf828bcfce5" name="ade316fc558d47d5bb881daf828bcfce5"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ade316fc558d47d5bb881daf828bcfce5">&#9670;&#160;</a></span>tag_invoke()</h2>
 
 <div class="memitem">
 <div class="memproto">
 <div class="memtemplate">
-template&lt;typename T , typename <a class="el" href="struct_engine_1_1_callable.html">Callable</a> , typename Context &gt; </div>
+template&lt;typename _T , typename <a class="el" href="struct_engine_1_1_callable.html">Callable</a> , typename Context &gt; </div>
       <table class="memname">
         <tr>
           <td class="memname"><a class="el" href="struct_engine_1_1_reflect_1_1_result.html">Result</a> Engine::Reflect::tag_invoke </td>
           <td>(</td>
-          <td class="paramtype"><a class="el" href="struct_engine_1_1_reflect_1_1call__t.html">Reflect::call_t</a>&lt; T &gt;&#160;</td>
+          <td class="paramtype"><a class="el" href="struct_engine_1_1_reflect_1_1call__t.html">call_t</a>&lt; _T &gt;&#160;</td>
           <td class="paramname"><em>call</em>, </td>
         </tr>
         <tr>
@@ -2168,7 +2153,7 @@ template&lt;typename <a class="el" href="struct_engine_1_1_callable.html">Callab
 </div>
 </div>
 <a id="a21655a6b5462abf1d40b135951aa8fe1" name="a21655a6b5462abf1d40b135951aa8fe1"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a21655a6b5462abf1d40b135951aa8fe1">&#9670;&#160;</a></span>toValue_impl() <span class="overload">[1/2]</span></h2>
+<h2 class="memtitle"><span class="permalink"><a href="#a21655a6b5462abf1d40b135951aa8fe1">&#9670;&#160;</a></span>toValue_impl()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -2198,16 +2183,16 @@ requires (PrimitiveType&lt;std::decay_t&lt;T&gt;&gt; || std::same_as&lt;<a class
 
 </div>
 </div>
-<a id="aca200e90ad2e59083bf8444430bf7ca5" name="aca200e90ad2e59083bf8444430bf7ca5"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#aca200e90ad2e59083bf8444430bf7ca5">&#9670;&#160;</a></span>toValue_impl() <span class="overload">[2/2]</span></h2>
+<a id="ab53f38d7666cc0ff6a7f66d0148fd98f" name="ab53f38d7666cc0ff6a7f66d0148fd98f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab53f38d7666cc0ff6a7f66d0148fd98f">&#9670;&#160;</a></span>toValue() <span class="overload">[2/2]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
 <div class="memtemplate">
-template&lt;typename... V&gt; </div>
+template&lt;typename _T &gt; </div>
       <table class="memname">
         <tr>
-          <td class="memname"><a class="el" href="classvoid.html">void</a> Engine::Reflect::toValue_impl </td>
+          <td class="memname"><a class="el" href="classvoid.html">void</a> Engine::Reflect::toValue </td>
           <td>(</td>
           <td class="paramtype"><a class="el" href="struct_engine_1_1_reflect_1_1_value.html">Value</a> &amp;&#160;</td>
           <td class="paramname"><em>v</em>, </td>
@@ -2215,8 +2200,8 @@ template&lt;typename... V&gt; </div>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">std::variant&lt; V... &gt; &amp;&amp;&#160;</td>
-          <td class="paramname"><em>t</em>&#160;</td>
+          <td class="paramtype">_T &amp;&amp;&#160;</td>
+          <td class="paramname"><em>_t</em>&#160;</td>
         </tr>
         <tr>
           <td></td>
@@ -2279,28 +2264,6 @@ template&lt;typename... V&gt; </div>
 
 </div>
 </div>
-<a id="ad52c75b099f2302b4f9cf59735ae1a06" name="ad52c75b099f2302b4f9cf59735ae1a06"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ad52c75b099f2302b4f9cf59735ae1a06">&#9670;&#160;</a></span>convert_Value</h2>
-
-<div class="memitem">
-<div class="memproto">
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname">constexpr <a class="el" href="struct_engine_1_1_reflect_1_1convert___value__t.html">convert_Value_t</a>&lt;false&gt; Engine::Reflect::convert_Value {}</td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">constexpr</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-
-</div>
-</div>
 <a id="a1586d1e3e4df32ed4a930a82cd0c8217" name="a1586d1e3e4df32ed4a930a82cd0c8217"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a1586d1e3e4df32ed4a930a82cd0c8217">&#9670;&#160;</a></span>VirtualScopeBase&lt; void &gt;</h2>
 
@@ -2318,7 +2281,7 @@ template&lt;typename... V&gt; </div>
 </div><!-- contents -->
 <!-- start footer part -->
 <hr class="footer"/><address class="footer"><small>
-Generated on Wed Dec 16 2026 22:02:41 for Madgine - Doxygen Documentation by&#160;<a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.5
+Generated on Thu Dec 17 2026 23:47:04 for Madgine - Doxygen Documentation by&#160;<a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.5
 </small></address>
 </body>
 </html>

@@ -361,9 +361,9 @@ Macros</h2></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="typedef-members" name="typedef-members"></a>
 Typedefs</h2></td></tr>
-<tr class="memitem:a7cdddaf576ad2dfa7361e20beaf4a86d"><td class="memTemplParams" colspan="2">template&lt;typename T , bool keepPtr = false&gt; </td></tr>
-<tr class="memitem:a7cdddaf576ad2dfa7361e20beaf4a86d"><td class="memTemplItemLeft" align="right" valign="top">using&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="namespace_engine_1_1_reflect.html#a7cdddaf576ad2dfa7361e20beaf4a86d">Engine::Reflect::resolveCustomScopePtr_t</a> = typename decltype(resolveHelper&lt; T, keepPtr &gt;())::type</td></tr>
-<tr class="separator:a7cdddaf576ad2dfa7361e20beaf4a86d"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a44976a41dc155e6e80da6a61b0a33f67"><td class="memTemplParams" colspan="2">template&lt;typename T &gt; </td></tr>
+<tr class="memitem:a44976a41dc155e6e80da6a61b0a33f67"><td class="memTemplItemLeft" align="right" valign="top">using&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="namespace_engine_1_1_reflect.html#a44976a41dc155e6e80da6a61b0a33f67">Engine::Reflect::convert_Value_t</a> = std::invoke_result_t&lt; decltype(convert_Value&lt; T &gt;), T &gt;</td></tr>
+<tr class="separator:a44976a41dc155e6e80da6a61b0a33f67"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ae04dc856dae3c6bfabb3fadb3d573005"><td class="memItemLeft" align="right" valign="top">using&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespace_engine_1_1_reflect.html#ae04dc856dae3c6bfabb3fadb3d573005">Engine::Reflect::TypeList</a> = type_pack&lt; #define <a class="el" href="type_8cpp.html#a5b74a27c5eefb4de766c7ac39e4b26af">VALUE_SEP</a> #define <a class="el" href="type_8cpp.html#a63bc1a8d8dfdabeb5845bb1b09e2de74">VALUE_TYPE</a>(Name, Storage,...) # 17 &quot;/github/workspace/src/Meta/reflect/type.h&quot; 2 &gt;</td></tr>
 <tr class="separator:ae04dc856dae3c6bfabb3fadb3d573005"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a74319ebcc518a975317817fa4089c7ec"><td class="memItemLeft" align="right" valign="top">using&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespace_engine_1_1_reflect.html#a74319ebcc518a975317817fa4089c7ec">Engine::Reflect::ValueStorageList</a> = type_pack&lt; #define <a class="el" href="type_8cpp.html#a5b74a27c5eefb4de766c7ac39e4b26af">VALUE_SEP</a> #define <a class="el" href="type_8cpp.html#a63bc1a8d8dfdabeb5845bb1b09e2de74">VALUE_TYPE</a>(Name, Storage,...) # 23 &quot;/github/workspace/src/Meta/reflect/type.h&quot; 2 &gt;</td></tr>
@@ -384,19 +384,15 @@ Enumerations</h2></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="func-members" name="func-members"></a>
 Functions</h2></td></tr>
-<tr class="memitem:a6c6a1393f10a36171d9353bd5e51e030"><td class="memTemplParams" colspan="2">template&lt;typename T &gt; <br />
-requires (!std::is_pointer_v&lt;T&gt;)</td></tr>
-<tr class="memitem:a6c6a1393f10a36171d9353bd5e51e030"><td class="memTemplItemLeft" align="right" valign="top">auto&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="namespace_engine_1_1_reflect.html#a6c6a1393f10a36171d9353bd5e51e030">Engine::Reflect::resolveCustomScopePtr</a> (T &amp;t)</td></tr>
-<tr class="separator:a6c6a1393f10a36171d9353bd5e51e030"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a2b7c2f0d2bcd4b83d214bd9a0eca1ca4"><td class="memTemplParams" colspan="2">template&lt;typename T &gt; </td></tr>
-<tr class="memitem:a2b7c2f0d2bcd4b83d214bd9a0eca1ca4"><td class="memTemplItemLeft" align="right" valign="top">auto&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="namespace_engine_1_1_reflect.html#a2b7c2f0d2bcd4b83d214bd9a0eca1ca4">Engine::Reflect::resolveCustomScopePtr</a> (T *t)</td></tr>
-<tr class="separator:a2b7c2f0d2bcd4b83d214bd9a0eca1ca4"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a09bb1e6a1cf3ff2b7be1340a6846fe2a"><td class="memTemplParams" colspan="2">template&lt;typename T , bool keepPtr = false&gt; </td></tr>
-<tr class="memitem:a09bb1e6a1cf3ff2b7be1340a6846fe2a"><td class="memTemplItemLeft" align="right" valign="top">auto&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="namespace_engine_1_1_reflect.html#a09bb1e6a1cf3ff2b7be1340a6846fe2a">Engine::Reflect::resolveHelper</a> ()</td></tr>
-<tr class="separator:a09bb1e6a1cf3ff2b7be1340a6846fe2a"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:ae1db99233b88e17ccf06c6fdc7f6a929"><td class="memTemplParams" colspan="2">template&lt;typename T , bool isReferenceWrapped = false&gt; </td></tr>
-<tr class="memitem:ae1db99233b88e17ccf06c6fdc7f6a929"><td class="memTemplItemLeft" align="right" valign="top">constexpr ExtendedType&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="namespace_engine_1_1_reflect.html#ae1db99233b88e17ccf06c6fdc7f6a929">Engine::Reflect::toType</a> ()</td></tr>
-<tr class="separator:ae1db99233b88e17ccf06c6fdc7f6a929"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ac9b4eb5dbcd5e0f375426734fed821bd"><td class="memTemplParams" colspan="2">template&lt;typename T &gt; </td></tr>
+<tr class="memitem:ac9b4eb5dbcd5e0f375426734fed821bd"><td class="memTemplItemLeft" align="right" valign="top">decltype(auto)&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="namespace_engine_1_1_reflect.html#ac9b4eb5dbcd5e0f375426734fed821bd">Engine::Reflect::convert_Value</a> (T &amp;&amp;t)</td></tr>
+<tr class="separator:ac9b4eb5dbcd5e0f375426734fed821bd"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aaf04067b468041e0713cf5e8a507fccb"><td class="memTemplParams" colspan="2">template&lt;typename Ty &gt; </td></tr>
+<tr class="memitem:aaf04067b468041e0713cf5e8a507fccb"><td class="memTemplItemLeft" align="right" valign="top">constexpr bool&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="namespace_engine_1_1_reflect.html#aaf04067b468041e0713cf5e8a507fccb">Engine::Reflect::isCopying</a> ()</td></tr>
+<tr class="separator:aaf04067b468041e0713cf5e8a507fccb"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aa0696858e1f572ad51f839183b86db2e"><td class="memTemplParams" colspan="2">template&lt;typename Ty &gt; </td></tr>
+<tr class="memitem:aa0696858e1f572ad51f839183b86db2e"><td class="memTemplItemLeft" align="right" valign="top">constexpr ExtendedType&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="namespace_engine_1_1_reflect.html#aa0696858e1f572ad51f839183b86db2e">Engine::Reflect::toType</a> ()</td></tr>
+<tr class="separator:aa0696858e1f572ad51f839183b86db2e"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a647bfd8e427a468ade7bafbeb71626df"><td class="memTemplParams" colspan="2">template&lt;typename T &gt; </td></tr>
 <tr class="memitem:a647bfd8e427a468ade7bafbeb71626df"><td class="memTemplItemLeft" align="right" valign="top">constexpr TypeIndex&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="namespace_engine_1_1_reflect.html#a647bfd8e427a468ade7bafbeb71626df">Engine::Reflect::toTypeIndex</a> ()</td></tr>
 <tr class="separator:a647bfd8e427a468ade7bafbeb71626df"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -549,7 +545,7 @@ requires (!std::is_pointer_v&lt;T&gt;)</td></tr>
 </div><!-- contents -->
 <!-- start footer part -->
 <hr class="footer"/><address class="footer"><small>
-Generated on Wed Dec 16 2026 22:02:39 for Madgine - Doxygen Documentation by&#160;<a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.5
+Generated on Thu Dec 17 2026 23:47:02 for Madgine - Doxygen Documentation by&#160;<a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.5
 </small></address>
 </body>
 </html>
