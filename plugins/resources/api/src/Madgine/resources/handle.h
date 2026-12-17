@@ -208,7 +208,7 @@ namespace Resources {
             return Loader::refreshHandle(*this);
         }
 
-        typename Loader::Resource *customScopePtr() const
+        typename Loader::Resource *convertValue() const
         {
             return resource();
         }

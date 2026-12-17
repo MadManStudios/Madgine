@@ -1,3 +1,14 @@
 #pragma once
 
-DLL_IMPORT_VARIABLE(const Engine::Reflect::MetaTable, table, SINGLE_ARG(Engine::Concepts::NoneOf<Engine::Void, Engine::Reflect::ScopePtr, Engine::Reflect::Value, Engine::Reflect::Result>));
+#include "Generic/closure.h"
+
+namespace Engine {
+namespace Reflect {
+
+    template <typename T>
+    concept MetaTableType = Concepts::NoneOf<T, Void, ScopePtr, Value, Result, std::monostate, float> && !std::is_pointer_v<T> && !std::is_const_v<T>;
+
+}
+}
+
+DLL_IMPORT_VARIABLE(const Engine::Reflect::MetaTable, table, Engine::Reflect::MetaTableType);

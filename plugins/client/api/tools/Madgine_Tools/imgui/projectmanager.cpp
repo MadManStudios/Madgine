@@ -379,7 +379,7 @@ namespace Tools {
 
                         if (component->includeInLayout()) {
                             TracedRoot<Reflect::ScopePtr> ptr { mHistory, component.get() };
-                            mInspector->drawValue(component->key(), ptr, false, false);
+                            mInspector->drawValue(component->key(), ptr, false);
                         }
                     }
 

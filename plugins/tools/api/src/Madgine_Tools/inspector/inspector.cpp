@@ -130,7 +130,7 @@ namespace Tools {
 
         bool modified = drawValue(id, value, editable, it.get()->type());
 
-        if (modified)
+        if (modified && (it.get()->flags() & Reflect::AccessorFlags_Copying))
             it.get()->set(value.get(), it);
         return modified;
     }
@@ -141,7 +141,7 @@ namespace Tools {
 
         bool modified = value.visit(overloaded {
             [&](const Traced<Reflect::ScopePtr &> &scope) {
-                return drawValue(id, scope, false, editable, possibleTypes, &actualType);
+                return drawValue(id, scope, editable, possibleTypes, &actualType);
             },
             [&](const Traced<Reflect::OwnedValue &> &scope) {
                 return drawValue(id, scope, editable, possibleTypes, &actualType);
@@ -201,10 +201,9 @@ namespace Tools {
         return modified;
     }
 
-    bool Inspector::drawValue(std::string_view id, const Traced<Reflect::ScopePtr &> &scope, bool isOwned, bool editable, Reflect::ExtendedType possibleTypes, Reflect::Type *type)
+    bool Inspector::drawValue(std::string_view id, const Traced<Reflect::ScopePtr &> &scope, bool editable, Reflect::ExtendedType possibleTypes, Reflect::Type *type)
     {
         bool modified = false;
-        bool changed = false;
 
         auto it = mTypeHandlers.find(scope->mType);
         bool hasHandler = it != mTypeHandlers.end();
@@ -266,7 +265,7 @@ namespace Tools {
                 if (ImGui::IsKeyDown(ImGuiKey_LeftCtrl)) {
                     throw 0;
                 }
-                mViews.push_back({ [trace { scope.build() }, this, isOwned]() { return trace([this, isOwned](const Traced<Reflect::ScopePtr &> &scope) { return std::make_pair(Reflect::Result {}, drawValue("TODO", scope, false, isOwned)); }); } });
+                mViews.push_back({ [trace { scope.build() }, this]() { return trace([this](const Traced<Reflect::ScopePtr &> &scope) { return std::make_pair(Reflect::Result {}, drawValue("TODO", scope, false)); }); } });
             }
             if (ImGui::IsItemHovered() && ImGui::IsKeyDown(ImGuiKey_LeftCtrl)) {
                 ImGui::BeginTooltip();
@@ -278,10 +277,10 @@ namespace Tools {
         }
 
         if (open) {
-            changed |= drawMembers(scope, {});
+            modified |= drawMembers(scope, {});
             ImGui::TreePop();
         }
-        return modified || (changed && isOwned);
+        return modified;
     }
 
     bool Inspector::drawValue(std::string_view id, const Traced<Reflect::OwnedValue &> &value, bool editable, Reflect::ExtendedType possibleTypes, Reflect::Type *type)
@@ -377,12 +376,12 @@ namespace Tools {
 
         if (b) {
             size_t i = 0;
-            for (auto vValue : range) {
+            for (auto it = range.begin(); it != range.end(); ++it) {
                 ImGui::TableNextRow();
+                auto vValue = *it;
                 bool modified = drawValue("[" + std::to_string(i) + "]", vValue, editable, vValue->type());
-                if (modified) {
-                    throw 0;
-                    // vValue = value;
+                if (modified && range.get().isCopying()) {
+                    it->set(vValue.get());
                 }
                 changed |= modified;
                 ++i;
@@ -390,7 +389,7 @@ namespace Tools {
             ImGui::TreePop();
         }
 
-        return changed && !range->isReference();
+        return changed;
     }
 
     bool Inspector::drawValue(std::string_view id, const Traced<Reflect::AssociativeRange &> &range, bool editable)
@@ -405,20 +404,20 @@ namespace Tools {
 
         if (b) {
             // size_t i = 0;
-            for (auto [vKey, vValue] : range) {
+            for (auto it = range.begin(); it != range.end(); ++it) {
+                auto [vKey, vValue] = *it;
                 ImGui::TableNextRow();
                 std::string key = vKey->toShortString() /* + "##" + std::to_string(i)*/;
                 bool modified = drawValue(key, vValue, editable, vValue->type());
-                if (modified) {
-                    throw 0;
-                    // vValue = value;
+                if (modified && range.get().isCopying()) {
+                    it.get().set(vKey.get(), vValue.get());
                 }
                 changed |= modified;
                 //++i;
             }
             ImGui::TreePop();
         }
-        return changed && !range->isReference();
+        return changed;
     }
 
     void Inspector::drawValue(std::string_view id, const Traced<Reflect::BoundApiFunction &> &function, bool editable)
@@ -549,7 +548,7 @@ namespace Tools {
 
     Reflect::AccessorFlags Inspector::flags() const
     {
-        Reflect::AccessorFlags flags = Reflect::AccessorFlags_Default;
+        Reflect::AccessorFlags flags = Reflect::AccessorFlags_Copying;
         if (!mAccessorFlagsStack.empty())
             flags = mAccessorFlagsStack.back();
         return flags;

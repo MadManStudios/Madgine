@@ -18,6 +18,16 @@ namespace __generic_impl__ {
         using type = typename T::meta_t &;
     };
 
+    template <typename T>
+    struct decayBase<const T, std::void_t<typename T::meta_t>> {
+        using type = const typename T::meta_t;
+    };
+
+    template <typename T>
+    struct decayBase<const T &, std::void_t<typename T::meta_t>> {
+        using type = const typename T::meta_t &;
+    };
+
     template <typename T, T v>
     struct decayBase<std::integral_constant<T, v>, void> {
         using type = T;

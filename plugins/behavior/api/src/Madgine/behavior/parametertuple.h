@@ -23,7 +23,7 @@ namespace Behavior {
         virtual Reflect::ExtendedType type(size_t index) const = 0;
 
         virtual std::unique_ptr<ParameterTupleBase> clone() = 0;
-        virtual Reflect::ScopePtr customScopePtr() = 0;
+        virtual Reflect::ScopePtr convertValue() = 0;
         virtual void get(Reflect::Value &retVal, size_t index) = 0;
         virtual Reflect::ArgumentList toArgumentList() = 0;
         virtual Reflect::Result fromArgumentList(const Reflect::ArgumentList &args) = 0;
@@ -60,7 +60,7 @@ namespace Behavior {
 
         ParameterTuple &operator=(ParameterTuple &&) noexcept = default;
 
-        Reflect::ScopePtr customScopePtr();
+        Reflect::ScopePtr convertValue();
 
         template <typename... Ty>
         bool get(std::tuple<Ty...> &out) const

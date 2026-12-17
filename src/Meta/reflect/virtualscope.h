@@ -7,18 +7,18 @@ namespace Reflect {
 
     template <typename Base = void>
     struct VirtualScopeBase : Base {
-        virtual ScopePtr customScopePtr() = 0;
+        virtual ScopePtr convertValue() = 0;
     };
 
     template <>
     struct VirtualScopeBase<void> {
-        virtual ScopePtr customScopePtr() = 0;
+        virtual ScopePtr convertValue() = 0;
     };
 
     template <typename T, typename Base = VirtualScopeBase<>>
     struct VirtualScope : Base {
         using Base::Base;
-        virtual ScopePtr customScopePtr() override
+        virtual ScopePtr convertValue() override
         {
             return { this, table<meta_decayed_t<T>> };
         }

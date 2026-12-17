@@ -45,6 +45,12 @@ namespace Reflect {
                 };
             }
 
+            ExtendedType type = toType<T>();
+
+            AccessorFlags flags = 0;
+            if (isCopying<T>())
+                flags |= AccessorFlags_Copying;
+
             return {
                 name,
                 nullptr,
@@ -52,7 +58,8 @@ namespace Reflect {
                     return Reflect::invoke_member(retVal, Getter, context, scope);
                 },
                 setter,
-                toType<forward_ref_t<T>>()
+                type,
+                flags
             };
         }
 

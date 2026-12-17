@@ -37,43 +37,39 @@ namespace Reflect {
     template <typename F, typename R, typename T, typename... Args>
     struct DynamicCastHelper {
 
-        ScopePtr operator()(T &t, Args &&...args) const
+        decltype(auto) operator()(T &t, Args &&...args) const
         {
-            R result = mCallable(t, std::forward<Args>(args)...);
-
-            return { result, mType };
+            return mCallable(t, std::forward<Args>(args)...);
         }
 
-        const MetaTable *dynamic_return_type() const
+        ExtendedType dynamic_return_type() const
         {
             return mType;
         }
 
-        const MetaTable *mType;
+        ExtendedType mType;
         F mCallable;
     };
 
     template <typename F, typename R, typename... Args>
     struct DynamicCastHelper<F, R, void, Args...> {
 
-        ScopePtr operator()(Args &&...args) const
+        decltype(auto) operator()(Args &&...args) const
         {
-            R result = mCallable(std::forward<Args>(args)...);
-
-            return { result, mType };
+            return mCallable(std::forward<Args>(args)...);
         }
 
-        const MetaTable *dynamic_return_type() const
+        ExtendedType dynamic_return_type() const
         {
             return mType;
         }
 
-        const MetaTable *mType;
+        ExtendedType mType;
         F mCallable;
     };
 
     template <typename F>
-    auto dynamic_scope_cast(const MetaTable *type, F &&f)
+    auto dynamic_value_cast(ExtendedType type, F &&f)
     {
         return typename CallableTraits<F>::template instance<DynamicCastHelper, F> { type, std::forward<F>(f) };
     }
@@ -81,14 +77,27 @@ namespace Reflect {
     template <typename T>
     void toValue(Value &v, T &&t);
 
-    struct VirtualRangeHelper {
+    struct VirtualRangeReader {
         template <typename T>
+        static constexpr bool isCopying()
+        {
+            return Reflect::isCopying<T>();
+        }
+
+        template <typename T>
+            requires(!Concepts::InstanceOf<std::decay_t<T>, std::reference_wrapper>)
         void operator()(CallableView<void(const Value &)> cb, T &&t)
         {
             Value_erased([&](Value &v) {
-                toValue(v, forward_ref<T>(t));
+                toValue(v, std::forward<T>(t));
                 cb(v);
             });
+        }
+
+        template <typename T>
+        void operator()(CallableView<void(const Value &)> cb, std::reference_wrapper<T> t)
+        {
+            (*this)(cb, t.get());
         }
 
         template <typename T>
@@ -97,10 +106,24 @@ namespace Reflect {
             Value_erased([&](Value &key) {
                 Value_erased([&](Value &value) {
                     toValue(key, kvKey(t));
-                    toValue(value, kvValue(forward_ref<T>(t)));
+                    toValue(value, kvValue(std::forward<T>(t)));
                     cb(key, value);
                 });
             });
+        }
+    };
+
+    struct VirtualRangeWriter {
+        template <typename T>
+        void operator()(T &t, const Value &v)
+        {
+            throw 0;
+        }
+
+        template <typename T>
+        void operator()(T &t, const Value &k, const Value &v)
+        {
+            throw 0;
         }
     };
 
@@ -124,99 +147,6 @@ namespace Reflect {
     template <ValueStorage T>
     META_EXPORT T &Value_as(Value &v);
 
-    template <bool isReferenceWrapped>
-    struct convert_Value_t {
-
-        template <typename T>
-            requires(!tag_invocable<convert_Value_t, T>)
-        decltype(auto) operator()(T &&t) const
-        {
-            static_assert(!requires { typename std::decay_t<T>::no_value_type; });
-
-            if constexpr (Concepts::InstanceOf<std::decay_t<T>, std::reference_wrapper>) {
-                return convert_Value_t<true> {}(t.get());
-            } else if constexpr (PrimitiveType<std::decay_t<T>> || std::same_as<Value, std::decay_t<T>>) {
-                return std::forward<T>(t);
-            } else if constexpr (Concepts::String<std::decay_t<T>>) {
-                return std::string { std::forward<T>(t) };
-            } else if constexpr (std::ranges::range<T>) {
-                if constexpr (std::same_as<KeyType_t<std::ranges::range_value_t<T>>, Void>)
-                    return SequenceRange { std::forward<T>(t), type_holder<VirtualRangeHelper> };
-                else
-                    return AssociativeRange { std::forward<T>(t) };
-            } else if constexpr (std::is_enum_v<std::decay_t<T>>) {
-                if constexpr (std::is_reference_v<T>) {
-                    return static_cast<std::underlying_type_t<T> &>(t);
-                } else {
-                    return static_cast<std::underlying_type_t<T>>(t);
-                }
-            } else if constexpr (Concepts::InstanceOf<std::decay_t<T>, EnumImpl>) {
-                return Enum { std::forward<T>(t) };
-            } else if constexpr (Concepts::InstanceOf<std::decay_t<T>, Engine::Flags>) {
-                return Flags { std::forward<T>(t) };
-            } else if constexpr (Execution::AnyBinding<std::decay_t<T>>) {
-                constexpr ExtendedType type = toType<forward_ref_t<typename std::decay_t<T>::type>>();
-                if constexpr (type.mType == TypeEnum::ScopeValue || type.mType == TypeEnum::OwnedValueValue) {
-                    return ScopeBinding { std::forward<T>(t), type.mSecondary.mMetaTable ? *type.mSecondary.mMetaTable : nullptr };
-                } else {
-                    return Binding { std::forward<T>(t), type.mType };
-                }
-            } else if constexpr (Execution::AnySender<std::decay_t<T>>) {
-                return Sender { std::forward<T>(t) };
-            } else if constexpr (Concepts::InstanceOfA<std::decay_t<T>, TypedBoundApiFunction>) {
-                return BoundApiFunction { std::forward<T>(t) };
-            } else if constexpr (Concepts::Pointer<std::decay_t<T>>) {
-                return ScopePtr { t };
-            } else if constexpr (Concepts::InstanceOf<std::decay_t<T>, std::unique_ptr>) {
-                return ScopePtr { t.get() };
-            } else if constexpr (isReferenceWrapped) {
-                return ScopePtr { &t };
-            } else {
-                return OwnedValue { std::forward<T>(t) };
-            }
-            // static_assert(dependent_bool<T, false>::value, "The provided type can not be converted to a ValueType");
-        }
-
-        template <typename T>
-        friend std::variant<T, std::monostate> tag_invoke(convert_Value_t, std::optional<T> &&o)
-        {
-            if (o) {
-                return { std::move(*o) };
-            } else {
-                return { std::monostate {} };
-            }
-        }
-
-        template <typename T>
-        friend std::variant<std::reference_wrapper<T>, std::monostate> tag_invoke(convert_Value_t, std::optional<T> &o)
-        {
-            if (o) {
-                return { *o };
-            } else {
-                return { std::monostate {} };
-            }
-        }
-
-        template <typename T>
-        friend std::variant<std::reference_wrapper<const T>, std::monostate> tag_invoke(convert_Value_t, const std::optional<T> &o)
-        {
-            if (o) {
-                return { *o };
-            } else {
-                return { std::monostate {} };
-            }
-        }
-
-        template <typename T>
-            requires tag_invocable<convert_Value_t, T>
-        decltype(auto) operator()(T &&t) const
-        {
-            return tag_invoke(*this, std::forward<T>(t));
-        }
-    };
-
-    inline constexpr convert_Value_t<false> convert_Value {};
-
     template <typename T, typename Callable, typename Context>
     Result callSequenceRange(T output, SequenceIterator it, Callable &&callable, Context &&context)
     {
@@ -238,9 +168,11 @@ namespace Reflect {
     template <typename T>
     struct call_t { };
 
-    template <typename T, typename Callable, typename Context>
-    Result tag_invoke(call_t<T> call, Callable &&callable, const Value &arg, Context &&context)
+    template <typename _T, typename Callable, typename Context>
+    Result tag_invoke(call_t<_T> call, Callable &&callable, const Value &arg, Context &&context)
     {
+        using T = meta_decayed_t<_T>;
+
         if (Value_is<OwnedValue>(arg)) {
             Result result;
             Value_erased([&](Value &v) {
@@ -250,19 +182,19 @@ namespace Reflect {
             return result;
         }
 
-        if constexpr (Concepts::InstanceOf<T, Pointer>) {
-            if (!toType<typename T::type *>().canAccept(Value_type(arg)))
-                return REFLECT_UNKNOWN_ERROR_NOTRACE() << "Expected " << typeid(typename T::type).name() << " got " << Value_type(arg).toString();
+        if constexpr (Concepts::InstanceOf<std::decay_t<T>, Pointer>) {
+            if (!toType<typename std::decay_t<T>::type *>().canAccept(Value_type(arg)))
+                return REFLECT_UNKNOWN_ERROR_NOTRACE() << "Expected " << typeid(typename std::decay_t<T>::type).name() << " got " << Value_type(arg).toString();
             return tag_invoke(call_t<ScopePtr> {}, std::forward<Callable>(callable), arg, context);
         } else if constexpr (Concepts::InstanceOf<T, std::reference_wrapper>) {
             return tag_invoke(call_t<typename T::type> {}, std::forward<Callable>(callable), arg, context);
-        } else if constexpr (Concepts::InstanceOf<T, std::optional>) {
+        } else if constexpr (Concepts::InstanceOf<std::decay_t<T>, std::optional>) {
             if (Value_isNull(arg))
                 return callable(T {}, context);
             else {
-                return tag_invoke(call_t<typename T::value_type> {}, [&](const typename T::value_type &v, Context &context) -> decltype(auto) { return callable(T { v }, context); }, arg, context);
+                return tag_invoke(call_t<typename std::decay_t<T>::value_type> {}, [&](const typename std::decay_t<T>::value_type &v, Context &context) -> decltype(auto) { return callable(T { v }, context); }, arg, context);
             }
-        } else if constexpr (Concepts::InstanceOf<T, std::variant>) {
+        } else if constexpr (Concepts::InstanceOf<std::decay_t<T>, std::variant>) {
             return [&]<typename... Ty>(type_pack<Ty...>) {
                 bool matched = false;
                 Result result;
@@ -283,10 +215,10 @@ namespace Reflect {
                     result = REFLECT_UNKNOWN_ERROR_NOTRACE() << "No variant type matched argument";
                 }
                 return result;
-            }(typename Concepts::is_instance<T, std::variant>::argument_types {});
-        } else if constexpr (std::same_as<T, Value>) {
+            }(typename Concepts::is_instance<std::decay_t<T>, std::variant>::argument_types {});
+        } else if constexpr (std::same_as<std::decay_t<T>, Value>) {
             return callable(arg, context);
-        } else if constexpr (PrimitiveType<T>) {
+        } else if constexpr (PrimitiveType<std::decay_t<T>>) {
             if (!Value_is<T>(arg)) {
                 if (Value_is<Binding>(arg)) {
                     return Value_as<Binding>(arg).access([&](const Value &v, auto &&context) {
@@ -302,9 +234,9 @@ namespace Reflect {
                     return REFLECT_UNKNOWN_ERROR_NOTRACE() << "Expected " << typeid(T).name() << " got " << Value_type(arg).toString();
                 }
             }
-            return callable(Value_as<ValueStorageSelect<T>>(arg), context);
-        } else if constexpr (std::ranges::range<T> && requires { typename T::iterator; }) {
-            if constexpr (std::same_as<KeyType_t<typename T::iterator::value_type>, Void>) {
+            return callable(Value_as<ValueStorageSelect<std::decay_t<T>>>(arg), context);
+        } else if constexpr (std::ranges::range<T> && requires { typename std::decay_t<T>::iterator; }) {
+            if constexpr (std::same_as<KeyType_t<typename std::decay_t<T>::iterator::value_type>, Void>) {
                 if (!Value_is<SequenceRange>(arg))
                     throw 0;
 
@@ -318,13 +250,13 @@ namespace Reflect {
         } else if constexpr (Concepts::InstanceOf<std::decay_t<T>, EnumImpl>) {
             if (!Value_is<Enum>(arg))
                 throw 0;
-            return callable(Value_as<Enum>(arg).template safe_cast<T>(), context);
+            return callable(Value_as<Enum>(arg).template safe_cast<std::decay_t<T>>(), context);
         } else if constexpr (Concepts::InstanceOf<std::decay_t<T>, Engine::Flags>) {
             if (!Value_is<Flags>(arg))
                 throw 0;
-            return callable(Value_as<Flags>(arg).template safe_cast<T>(), context);
+            return callable(Value_as<Flags>(arg).template safe_cast<std::decay_t<T>>(), context);
         } else if constexpr (Execution::AnyBinding<T>) {
-            using Inner = decltype(convert_Value_t<false> {}(std::declval<forward_ref_t<typename std::decay_t<T>::type>>()));
+            using Inner = decltype(convert_Value(std::declval<forward_ref_t<typename std::decay_t<T>::type>>()));
             if constexpr (Concepts::OneOf<Inner, ScopePtr, OwnedValue>) {
                 if (!Value_is<ScopeBinding>(arg))
                     return REFLECT_UNKNOWN_ERROR_NOTRACE() << "No known conversion from " << Value_type(arg).toString() << " to ScopeBinding";
@@ -332,7 +264,7 @@ namespace Reflect {
             } else {
                 if (!Value_is<Binding>(arg))
                     return REFLECT_UNKNOWN_ERROR_NOTRACE() << "No known conversion from " << Value_type(arg).toString() << " to Binding";
-                return callable(T { Value_as<Binding>(arg).template typed<typename T::type>() }, context);
+                return callable(T { Value_as<Binding>(arg).template typed<typename std::decay_t<T>::type>() }, context);
             }
         } else if constexpr (Concepts::InstanceOf<std::decay_t<T>, Engine::__generic_impl__::ClosureImpl>) {
             if (Value_isNull(arg)) {
@@ -353,12 +285,10 @@ namespace Reflect {
                 },
                     context);
             } else {
-                using Ty = resolveCustomScopePtr_t<T, true>;
-
-                if (Value_is<ScopePtr>(arg)) {                   
-                    std::remove_pointer_t<Ty> *ptr = scope_cast<std::remove_pointer_t<Ty>>(Value_as<ScopePtr>(arg));
-                    if (ptr || (!Value_as<ScopePtr>(arg).mScope && std::is_pointer_v<Ty>)) {
-                        if constexpr (std::is_pointer_v<Ty>) {
+                if (Value_is<ScopePtr>(arg)) {
+                    std::remove_pointer_t<std::decay_t<T>> *ptr = scope_cast<std::remove_pointer_t<std::decay_t<T>>>(Value_as<ScopePtr>(arg));
+                    if (ptr || (!Value_as<ScopePtr>(arg).mScope && std::is_pointer_v<std::decay_t<T>>)) {
+                        if constexpr (std::is_pointer_v<std::decay_t<T>>) {
                             return callable(ptr, context);
                         } else {
                             return callable(*ptr, context);
@@ -366,13 +296,13 @@ namespace Reflect {
                     }
                 }
 
-                if constexpr (std::is_pointer_v<Ty>) {
+                if constexpr (std::is_pointer_v<std::decay_t<T>>) {
                     if (Value_isNull(arg)) {
                         return callable(nullptr, context);
                     }
                 }
 
-                return REFLECT_UNKNOWN_ERROR_NOTRACE() << "No known conversion from " << Value_type(arg).toString() << " to " << toType<T>().toString();
+                return REFLECT_UNKNOWN_ERROR_NOTRACE() << "No known conversion from " << Value_type(arg).toString() << " to " << toType<std::decay_t<T>>().toString();
             }
         }
         // static_assert(dependent_bool<T, false>::value, "A ValueType can not be converted to the given target type");
@@ -384,7 +314,7 @@ namespace Reflect {
         using traits = CallableTraits<Callable>;
         using argument_types = typename traits::argument_types;
 
-        using T = meta_decayed_t<std::decay_t<typename argument_types::template select<0>>>;
+        using T = typename argument_types::template select<0>;
 
         static_assert(argument_types::size == 2 || argument_types::size == 1);
 
@@ -427,12 +357,10 @@ namespace Reflect {
     template <typename Callable, typename Context, typename Param, typename... Params>
     Result invoke_impl(type_pack<Contextual<Param>, Params...>, size_t index, Callable &&callable, Context &&context)
     {
-        using T = std::remove_reference_t<Param>;
-
         Result result;
         Value_erased([&](Value &val) {
-            result = context_get<T>(context, val);
-            if (!result || std::is_pointer_v<T>) {
+            result = context_get<Param>(context, val);
+            if (!result || std::is_pointer_v<Param>) {
                 result = invoke_impl(type_pack<Param, Params...> {}, index, std::forward<Callable>(callable), context, val);
             }
         });
@@ -507,7 +435,7 @@ namespace Reflect {
             return access([&](auto &&t, ContextPtr context) {
                 Result result;
                 Value_erased([&](Value &v) {
-                    toValue(v, forward_ref<decltype(t)>(t));
+                    toValue(v, std::forward<decltype(t)>(t));
                     result = cb(v, context);
                 });
                 return result;
@@ -533,15 +461,14 @@ namespace Reflect {
         if constexpr (sizeof...(Args) == 0 && !std::same_as<typename traits::return_type, void> && (!PrimitiveType<std::decay_t<typename traits::return_type>> || std::same_as<ScopePtr, typename traits::return_type>)) {
             if (Value_is<ScopeBinding>(arg)) {
 
-                constexpr ExtendedType type = toType<forward_ref_t<typename traits::return_type>>();
-                if constexpr (type.mType == TypeEnum::ScopeValue || type.mType == TypeEnum::OwnedValueValue) {
-                    const MetaTable *table;
-                    if constexpr (type.mSecondary.mMetaTable) {
-                        table = *type.mSecondary.mMetaTable;
-                    } else {
-                        table = callable.dynamic_return_type();
-                    }
-                    toValue(result, ScopeBinding { new AccessBindingForwarder { type_pack<std::remove_const_t<T>, typename traits::return_type, argument_types> {}, std::forward<Callable>(callable), Value_as<ScopeBinding>(arg) }, table });
+                ExtendedType type = [&]() {
+                    if constexpr (requires { callable.dynamic_return_type(); })
+                        return callable.dynamic_return_type();
+                    else
+                        return toType<typename traits::return_type>();
+                }();
+                if (type.mType == TypeEnum::ScopeValue || type.mType == TypeEnum::OwnedValueValue) {
+                    toValue(result, ScopeBinding { new AccessBindingForwarder { type_pack<std::remove_const_t<T>, typename traits::return_type, argument_types> {}, std::forward<Callable>(callable), Value_as<ScopeBinding>(arg) }, *type.mSecondary.mMetaTable});
                 } else {
                     toValue(result, Binding { new AccessBindingForwarder { type_pack<std::remove_const_t<T>, typename traits::return_type, argument_types> {}, std::forward<Callable>(callable), Value_as<ScopeBinding>(arg) }, type.mType });
                 }
@@ -559,7 +486,8 @@ namespace Reflect {
             if constexpr (std::is_void_v<R>) {
                 std::invoke(std::forward<Callable>(callable), t, std::forward<decltype(args)>(args)...);
             } else {
-                toValue(result, forward_ref<R>(std::invoke(std::forward<Callable>(callable), t, std::forward<decltype(args)>(args)...)));
+                toValue(result, std::forward
+                    <R>(std::invoke(std::forward<Callable>(callable), t, std::forward<decltype(args)>(args)...)));
             }            
             return {}; }, context, std::forward<Args>(args)...);
             } },
@@ -580,22 +508,68 @@ namespace Reflect {
         requires(PrimitiveType<std::decay_t<T>> || std::same_as<Value, std::decay_t<T>>)
     META_EXPORT void toValue_impl(Value &v, T &&t);
 
-    template <typename... V>
-    void toValue_impl(Value &v, std::variant<V...> &&t)
+    template <typename _T>
+    void toValue(Value &v, _T &&_t)
     {
-        std::visit([&v](auto &&arg) {
-            toValue(v, std::forward<decltype(arg)>(arg));
-        },
-            std::move(t));
-    }
+        decltype(auto) t = convert_Value(std::forward<_T>(_t));
+        using T = decltype(t);
 
-    template <typename T>
-    void toValue(Value &v, T &&t)
-    {
-        if constexpr (requires { t.customScopePtr(); }) {
-            toValue_impl(v, convert_Value(resolveCustomScopePtr(std::forward<T>(t))));
+        static_assert(!Concepts::InstanceOf<std::decay_t<T>, std::reference_wrapper>);
+        static_assert(!requires { typename std::decay_t<T>::no_value_type; });
+
+        if constexpr (Concepts::InstanceOf<std::decay_t<T>, std::variant>) {
+            std::visit([&v](auto &&arg) {
+                toValue(v, std::forward<decltype(arg)>(arg));
+            },
+                std::forward<T>(t));
+        } else if constexpr (Concepts::InstanceOf<std::decay_t<T>, std::optional>) {
+            using Ty = Concepts::is_instance<std::decay_t<T>, std::optional>::argument_types::template unpack_unique<>;
+            using Qualified = std::conditional_t<std::is_lvalue_reference_v<T>, Ty &, Ty>;
+            if (t) {
+                throw "TODO";
+                toValue(v, std::forward<Qualified>(*t));
+            } else {
+                toValue_impl(v, std::monostate {});
+            }
+        } else if constexpr (PrimitiveType<std::decay_t<T>> || std::same_as<Value, std::decay_t<T>>) {
+            toValue_impl(v, std::forward<T>(t));
+        } else if constexpr (Concepts::String<std::decay_t<T>>) {
+            toValue_impl(v, std::string { std::forward<T>(t) });
+        } else if constexpr (std::ranges::range<T>) {
+            if constexpr (std::same_as<KeyType_t<std::ranges::range_value_t<T>>, Void>)
+                toValue_impl(v, SequenceRange { std::forward<T>(t), type_holder<VirtualRangeReader> });
+            else
+                toValue_impl(v, AssociativeRange { std::forward<T>(t) });
+        } else if constexpr (std::is_enum_v<std::decay_t<T>>) {
+            if constexpr (std::is_reference_v<T>) {
+                toValue_impl(v, static_cast<std::underlying_type_t<T> &>(t));
+            } else {
+                toValue_impl(v, static_cast<std::underlying_type_t<T>>(t));
+            }
+        } else if constexpr (Concepts::InstanceOf<std::decay_t<T>, EnumImpl>) {
+            toValue_impl(v, Enum { std::forward<T>(t) });
+        } else if constexpr (Concepts::InstanceOf<std::decay_t<T>, Engine::Flags>) {
+            toValue_impl(v, Flags { std::forward<T>(t) });
+        } else if constexpr (Execution::AnyBinding<std::decay_t<T>>) {
+            constexpr ExtendedType type = toType<forward_ref_t<typename std::decay_t<T>::type>>();
+            if constexpr (type.mType == TypeEnum::ScopeValue || type.mType == TypeEnum::OwnedValueValue) {
+                toValue_impl(v, ScopeBinding { std::forward<T>(t), type.mSecondary.mMetaTable ? *type.mSecondary.mMetaTable : nullptr });
+            } else {
+                toValue_impl(v, Binding { std::forward<T>(t), type.mType });
+            }
+        } else if constexpr (Execution::AnySender<std::decay_t<T>>) {
+            toValue_impl(v, Sender { std::forward<T>(t) });
+        } else if constexpr (Concepts::InstanceOfA<std::decay_t<T>, TypedBoundApiFunction>) {
+            toValue_impl(v, BoundApiFunction { std::forward<T>(t) });
+        } else if constexpr (Concepts::Pointer<std::decay_t<T>>) {
+            toValue_impl(v, ScopePtr { t });
+        } else if constexpr (std::is_lvalue_reference_v<T> && !std::is_const_v<std::remove_reference_t<T>>) {
+            toValue_impl(v, ScopePtr { &t });
+        } else if constexpr (Concepts::InstanceOf<std::decay_t<T>, std::unique_ptr>) {
+            toValue_impl(v, ScopePtr { t.get() });
         } else {
-            toValue_impl(v, convert_Value(std::forward<T>(t)));
+            // static_assert(std::is_constructible_v<std::decay_t<T>, T>);
+            toValue_impl(v, OwnedValue { std::forward<T>(t) });
         }
     }
 

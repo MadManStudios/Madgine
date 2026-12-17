@@ -24,7 +24,7 @@ namespace Tools {
         bool drawRemainingMembers(const Traced<const Reflect::ScopePtr &> &scope, std::set<std::string> &drawn);
         bool drawMember(const Traced<Reflect::ScopeIterator> &it);
         bool drawValue(std::string_view id, const Traced<Reflect::Value &> &value, bool editable, Reflect::ExtendedType possibleType = { Reflect::ExtendedTypeEnum::GenericType });
-        bool drawValue(std::string_view id, const Traced<Reflect::ScopePtr &> &scope, bool isOwned, bool editable, Reflect::ExtendedType possibleTypes = { Reflect::ExtendedTypeEnum::GenericType }, Reflect::Type *type = nullptr);
+        bool drawValue(std::string_view id, const Traced<Reflect::ScopePtr &> &scope, bool editable, Reflect::ExtendedType possibleTypes = { Reflect::ExtendedTypeEnum::GenericType }, Reflect::Type *type = nullptr);
         bool drawValue(std::string_view id, const Traced<Reflect::OwnedValue &> &value, bool editable, Reflect::ExtendedType possibleTypes = { Reflect::ExtendedTypeEnum::GenericType }, Reflect::Type *type = nullptr);
         bool drawValue(std::string_view id, const Traced<Reflect::ObjectPtr &> &object, bool editable, Reflect::ExtendedType possibleTypes = { Reflect::ExtendedTypeEnum::GenericType }, Reflect::Type *type = nullptr);
         bool drawValue(std::string_view id, const Traced<Reflect::SequenceRange &> &range, bool editable);

@@ -41,7 +41,7 @@ static void componentInit(std::array<Reflect::Accessor, 32> &accessors)
                 },
                 [](const Reflect::Accessor *self, Reflect::Value &ret, const Reflect::Value &desc, Reflect::ContextPtr context) -> Reflect::Result {
                     uint32_t index = Scene::Entity::EntityComponentRegistry::sComponentsByName().at(self->mName);
-                    return invoke_member(ret, dynamic_scope_cast(*Scene::Entity::EntityComponentRegistry::get(index).Reflect::TypeAnnotation::mType, [=](Scene::Entity::EntityDescriptor &desc) { return desc.getComponent(index); }), context, desc);
+                    return invoke_member(ret, Reflect::dynamic_value_cast({ { Reflect::TypeEnum::ScopeValue }, Scene::Entity::EntityComponentRegistry::get(index).Reflect::TypeAnnotation::mType }, [=](Scene::Entity::EntityDescriptor &desc) { return desc.getComponent(index); }), context, desc);
                 },
                 nullptr,
                 Reflect::ExtendedType {

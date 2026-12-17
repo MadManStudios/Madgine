@@ -30,6 +30,10 @@ namespace Behavior {
         }
 
         struct VirtualRangeHelper {
+            template <typename T>
+            static constexpr bool isCopying() {
+                return true;
+            }
             void operator()(CallableView<void(const Reflect::Value &)> cb, PyObject *o);
             void operator()(CallableView<void(const Reflect::Value &, const Reflect::Value &)> cb, const std::pair<PyObject *, PyObject *> &o);
         };

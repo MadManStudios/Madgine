@@ -9,6 +9,7 @@ namespace Reflect {
 
     enum AccessorFlags_ {
         AccessorFlags_Contextual = (1 << 0),
+        AccessorFlags_Copying = (1 << 1),
         AccessorFlags_Default = 0
     };
 

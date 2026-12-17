@@ -107,9 +107,9 @@ struct KeyValue<const std::pair<K, T>> {
 
 template <typename T, typename D>
 struct KeyValue<std::unique_ptr<T, D>> {
-    static T *value(const std::unique_ptr<T, D> &p) // TODO
+    static const std::unique_ptr<T, D> &value(const std::unique_ptr<T, D> &p) // TODO
     {
-        return p.get();
+        return p;
     }
 
     static decltype(auto) key(const std::unique_ptr<T, D> &p)
@@ -121,9 +121,9 @@ struct KeyValue<std::unique_ptr<T, D>> {
 
 template <typename T, typename D>
 struct KeyValue<const std::unique_ptr<T, D>> {
-    static T *value(const std::unique_ptr<T, D> &p) // TODO
+    static const std::unique_ptr<T, D> &value(const std::unique_ptr<T, D> &p) // TODO
     {
-        return p.get();
+        return p;
     }
 
     static decltype(auto) key(const std::unique_ptr<T, D> &p)

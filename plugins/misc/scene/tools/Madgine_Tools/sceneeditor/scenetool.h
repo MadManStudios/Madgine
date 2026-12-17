@@ -50,7 +50,7 @@ namespace Tools {
 
         Dialog<> closeDialog() override;
 
-        Reflect::AccessorFlags mBehaviorFlags = Reflect::AccessorFlags_Default;
+        Reflect::AccessorFlags mBehaviorFlags = Reflect::AccessorFlags_Copying;
 
     private:
         void renderMenuBar();

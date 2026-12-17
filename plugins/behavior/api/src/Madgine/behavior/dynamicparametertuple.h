@@ -22,7 +22,7 @@ namespace Behavior {
 
         std::unique_ptr<ParameterTupleBase> clone() override;
 
-        Reflect::ScopePtr customScopePtr() override;
+        Reflect::ScopePtr convertValue() override;
 
         Serialize::StreamResult read(Serialize::FormattedSerializeStream &in, Serialize::ContextPtr context) override;
         void write(Serialize::FormattedSerializeStream &out, Serialize::ContextPtr context) override;

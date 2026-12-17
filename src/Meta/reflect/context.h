@@ -39,8 +39,8 @@ namespace Reflect {
 
         friend Result tag_invoke(get_reflect_contextual_t, ContextReference &context, Value &retVal, const MetaTable *type)
         {
-            if ((*toType<T>().mSecondary.mMetaTable)->isDerivedFrom(type)) {
-                toValue(retVal, std::ref(context.mValue));
+            if ((*toType<T&>().mSecondary.mMetaTable)->isDerivedFrom(type)) {
+                toValue(retVal, context.mValue);
                 return {};
             }
 

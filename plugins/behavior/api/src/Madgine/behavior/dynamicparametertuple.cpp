@@ -26,7 +26,7 @@ namespace Behavior {
                 nullptr,
                 [](const Reflect::Accessor *self, Reflect::Value &out, const Reflect::Value &scope, Reflect::ContextPtr context) -> Reflect::Result {
                     size_t index = self - (*scope.type().mSecondary.mMetaTable)->mMembers;
-                    return call([&, index](DynamicParameterTuple &tuple) -> Reflect::Result { tuple.mValues[index].toValue(out); return {}; }, scope, context);
+                    return call(dynamic_value_cast(self->mType, [&, index](DynamicParameterTuple &tuple) -> Reflect::Result { tuple.mValues[index].toValue(out); return {}; }), scope, context);
                 },
                 [](const Reflect::Accessor *self, const Reflect::Value &scope, const Reflect::Value &val, Reflect::ContextPtr context) -> Reflect::Result {
                     size_t index = self - (*scope.type().mSecondary.mMetaTable)->mMembers;
@@ -76,7 +76,7 @@ namespace Behavior {
         //return std::make_unique<DynamicParameterTuple>(*this);
     }
 
-    Reflect::ScopePtr DynamicParameterTuple::customScopePtr()
+    Reflect::ScopePtr DynamicParameterTuple::convertValue()
     {
         return { this, &mMetaTable };
     }

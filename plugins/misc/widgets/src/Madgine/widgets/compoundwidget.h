@@ -25,7 +25,7 @@ namespace Widgets {
             return dynamic_cast<T *>(getTemplateWidget(name));
         }
 
-        virtual Reflect::ScopePtr customScopePtr() override
+        virtual Reflect::ScopePtr convertValue() override
         {
             return { this, mDescriptor->metaTable() };
         }

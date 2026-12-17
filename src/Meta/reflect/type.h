@@ -24,50 +24,6 @@ namespace Reflect {
         >;
 
     template <typename T>
-    auto resolveCustomScopePtr(T *t)
-    {
-        if constexpr (requires { t->customScopePtr(); }) {
-            if (t) {
-                return t->customScopePtr();
-            } else {
-                using Ptr = decltype(t->customScopePtr());
-                if constexpr (std::same_as<Ptr, ScopePtr>) {
-                    return Ptr { nullptr, table<meta_decayed_t<T>> };
-                } else {
-                    return Ptr { nullptr };
-                }
-            }
-        } else {
-            return ScopePtr { t, table<meta_decayed_t<T>> };
-        }
-    }
-
-    template <typename T>
-        requires(!std::is_pointer_v<T>)
-    auto resolveCustomScopePtr(T &t)
-    {
-        return resolveCustomScopePtr(&t);
-    }
-
-    template <typename T, bool keepPtr = false>
-    auto resolveHelper()
-    {
-        using Ptr = decltype(resolveCustomScopePtr(std::declval<T &>()));
-        if constexpr (std::same_as<Ptr, ScopePtr>) {
-            return type_holder<T>;
-        } else {
-            if constexpr (keepPtr) {
-                return type_holder<Ptr>;
-            } else {
-                return type_holder<std::remove_pointer_t<Ptr>>;
-            }
-        }
-    }
-
-    template <typename T, bool keepPtr = false>
-    using resolveCustomScopePtr_t = typename decltype(resolveHelper<T, keepPtr>())::type;
-
-    template <typename T>
     concept PrimitiveType = TypeList::contains<T>;
 
     template <typename T>
@@ -339,7 +295,8 @@ namespace Reflect {
 
         constexpr operator Type() const
         {
-            assert(mType.isRegular());
+            if (!mType.isRegular())
+                throw 0;
             return { mType, mSecondary };
         }
 
@@ -360,7 +317,6 @@ namespace Reflect {
     template <typename T>
     constexpr TypeIndex toTypeIndex()
     {
-        static_assert(!std::is_rvalue_reference_v<T>);
         if constexpr (PrimitiveType<T>) {
             return static_cast<TypeEnum>(TypeList::index<size_t, T>);
         } else if constexpr (Concepts::InstanceOf<T, Engine::Flags>) {
@@ -379,37 +335,59 @@ namespace Reflect {
                 return TypeEnum::ApiFunctionValue;
             else
                 return TypeEnum::ScopeValue;
+        } else if (std::is_lvalue_reference_v<T>) {
+            return TypeEnum::ScopeValue;
         } else {
             return TypeEnum::OwnedValueValue;
         }
     }
 
-    template <typename T, bool isReferenceWrapped = false>
+    template <typename T>
+    decltype(auto) convert_Value(T &&t)
+    {
+        if constexpr (Concepts::InstanceOf<std::decay_t<T>, std::reference_wrapper>)
+            return convert_Value(t.get());
+        else if constexpr (Concepts::InstanceOf<std::decay_t<T>, std::unique_ptr>) {
+            if constexpr (std::is_lvalue_reference_v<T>)
+                return convert_Value(*t);
+            else
+                return convert_Value(std::move(*t));
+        } else if constexpr (requires(T t) { t.convertValue(); })
+            return std::forward<T>(t).convertValue();
+        else
+            return std::forward<T>(t);
+    }
+
+    template <typename T>
+    using convert_Value_t = std::invoke_result_t<decltype(convert_Value<T>), T>;
+
+    template <typename Ty>
     constexpr ExtendedType toType()
     {
-        static_assert(!std::is_rvalue_reference_v<T>);
-        static_assert(!requires { typename std::decay_t<T>::no_value_type; });
+        static_assert(!requires { typename std::decay_t<Ty>::no_value_type; });
 
-        if constexpr (tag_invocable<convert_Value_t<isReferenceWrapped>, T>) {
-            return toType<std::decay_t<std::invoke_result_t<convert_Value_t<isReferenceWrapped>, T>>, isReferenceWrapped>();
-        } else if constexpr (Concepts::InstanceOf<T, std::reference_wrapper>) {
-            return toType<typename T::type, true>();
-        } else if constexpr (Concepts::InstanceOf<T, Pointer>) {
-            return toType<typename T::type *>();
-        } else if constexpr (Concepts::InstanceOf<T, std::variant>) {
-            return { { ExtendedTypeEnum::VariantType }, { toType<typename Concepts::is_instance<T, std::variant>::argument_types::template select<0>>(), toType<typename Concepts::is_instance<T, std::variant>::argument_types::template select<1>>() } };
-        } else if constexpr (std::same_as<T, ScopePtr>) {
+        using T = convert_Value_t<Ty>;
+
+        static_assert(!Concepts::InstanceOf<std::decay_t<T>, std::reference_wrapper>);
+
+        if constexpr (Concepts::InstanceOf<std::decay_t<T>, Pointer>) {
+            return toType<typename std::decay_t<T>::type *>();
+        } else if constexpr (Concepts::InstanceOf<std::decay_t<T>, std::variant>) {
+            return { { ExtendedTypeEnum::VariantType }, { toType<typename Concepts::is_instance<std::decay_t<T>, std::variant>::argument_types::template select<0>>(), toType<typename Concepts::is_instance<std::decay_t<T>, std::variant>::argument_types::template select<1>>() } };
+        } else if constexpr (Concepts::InstanceOf<std::decay_t<T>, std::optional>) {
+            return { { ExtendedTypeEnum::VariantType }, { toType<typename Concepts::is_instance<std::decay_t<T>, std::optional>::argument_types::template unpack_unique<>>(), toType<std::monostate>() } };
+        } else if constexpr (std::same_as<std::decay_t<T>, ScopePtr>) {
             return { { TypeEnum::ScopeValue }, static_cast<const MetaTable **>(nullptr) };
-        } else if constexpr (PrimitiveType<T>) {
-            return { toTypeIndex<T>() };
-        } else if constexpr (std::same_as<T, Value>) {
+        } else if constexpr (PrimitiveType<std::decay_t<T>>) {
+            return { toTypeIndex<std::decay_t<T>>() };
+        } else if constexpr (std::same_as<std::remove_reference_t<T>, Value>) {
             return { ExtendedTypeEnum::GenericType };
-        } else if constexpr (Concepts::InstanceOf<T, Engine::Flags>) {
-            return { { TypeEnum::FlagsValue }, &T::Representation::sTable };
+        } else if constexpr (Concepts::InstanceOf<std::decay_t<T>, Engine::Flags>) {
+            return { { TypeEnum::FlagsValue }, &std::decay_t<T>::Representation::sTable };
         } else if constexpr (Concepts::InstanceOf<std::decay_t<T>, EnumImpl>) {
-            return { { TypeEnum::EnumValue }, &T::Representation::sTable };
-        } else if constexpr (Execution::AnyBinding<T>) {
-            constexpr ExtendedType inner = toType<std::decay_t<typename std::decay_t<T>::type>, true>();
+            return { { TypeEnum::EnumValue }, &std::decay_t<T>::Representation::sTable };
+        } else if constexpr (Execution::AnyBinding<std::decay_t<T>>) {
+            constexpr ExtendedType inner = toType<std::decay_t<typename std::decay_t<T>::type>>();
             if constexpr (inner.mType == TypeEnum::ScopeValue || inner.mType == TypeEnum::OwnedValueValue) {
                 return { { TypeEnum::ScopeBindingValue }, &table<std::remove_pointer_t<std::decay_t<typename std::decay_t<T>::type>>> };
             } else {
@@ -419,14 +397,14 @@ namespace Reflect {
             return { { TypeEnum::SenderValue }, nullptr };
         } else if constexpr (std::ranges::range<T>) {
             if constexpr (std::same_as<KeyType_t<std::ranges::range_value_t<T>>, Void>)
-                return { { TypeEnum::SequenceRangeValue }, { toType<std::ranges::range_value_t<T>, true>() } };
+                return { { TypeEnum::SequenceRangeValue }, { toType<std::ranges::range_reference_t<T>>() } };
             else
-                return { { TypeEnum::AssociativeRangeValue }, { toType<KeyType_t<std::ranges::range_reference_t<T>>, true>(), toType<ValueType_t<std::ranges::range_reference_t<T>>, true>() } };
-        } else if constexpr (Concepts::InstanceOfA<T, TypedBoundApiFunction>) {
-            return { { TypeEnum::BoundApiFunctionValue }, Concepts::is_instance_auto<T, TypedBoundApiFunction>::arguments::value };
-        } else if constexpr (Concepts::InstanceOf<T, Engine::__generic_impl__::ClosureImpl>) {
+                return { { TypeEnum::AssociativeRangeValue }, { toType<KeyType_t<std::ranges::range_reference_t<T>>>(), toType<ValueType_t<std::ranges::range_reference_t<T>>>() } };
+        } else if constexpr (Concepts::InstanceOfA<std::decay_t<T>, TypedBoundApiFunction>) {
+            return { { TypeEnum::BoundApiFunctionValue }, Concepts::is_instance_auto<std::decay_t<T>, TypedBoundApiFunction>::arguments::value };
+        } else if constexpr (Concepts::InstanceOf<std::decay_t<T>, Engine::__generic_impl__::ClosureImpl>) {
             return { { TypeEnum::FunctionValue }, nullptr };
-        } else if constexpr (Concepts::Pointer<T>) {
+        } else if constexpr (Concepts::Pointer<std::decay_t<T>>) {
             if constexpr (Concepts::Function<std::remove_pointer_t<T>>)
                 // return { { ValueTypeEnum::ApiFunctionValue }, nullptr };
                 throw 0;
@@ -434,13 +412,28 @@ namespace Reflect {
                 // return { { ValueTypeEnum::ApiFunctionValue }, nullptr };
                 throw 0;
             else {
-                return { { TypeEnum::ScopeValue }, &table<std::remove_pointer_t<resolveCustomScopePtr_t<T>>> };
+                return { { TypeEnum::ScopeValue }, &table<meta_decayed_t<std::remove_pointer_t<std::decay_t<T>>>> };
             }
-        } else if constexpr (Concepts::InstanceOf<std::decay_t<T>, std::unique_ptr>) {
-            return { { TypeEnum::ScopeValue }, &table<typename Concepts::is_instance<std::decay_t<T>, std::unique_ptr>::argument_types::first> };
+        } else if (std::is_lvalue_reference_v<T>) {
+            return { { TypeEnum::ScopeValue }, &table<meta_decayed_t<std::remove_reference_t<T>>> };
         } else {
-            return { { TypeEnum::OwnedValueValue }, &table<meta_decayed_t<resolveCustomScopePtr_t<T>>> };
+            return { { TypeEnum::OwnedValueValue }, &table<meta_decayed_t<std::remove_reference_t<T>>> };
         }
+    }
+
+    template <typename Ty>
+    constexpr bool isCopying()
+    {
+        static_assert(!requires { typename std::decay_t<Ty>::no_value_type; });
+
+        using T = convert_Value_t<Ty>;
+
+        static_assert(!Concepts::InstanceOf<std::decay_t<T>, std::reference_wrapper>);
+
+        if constexpr (std::ranges::range<Ty>)
+            return !std::ranges::borrowed_range<Ty>;
+
+        return !std::is_lvalue_reference_v<T> || PrimitiveType<std::decay_t<T>>;
     }
 
 }

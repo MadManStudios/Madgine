@@ -19,9 +19,9 @@ namespace Behavior {
     {
     }
 
-    Reflect::ScopePtr ParameterTuple::customScopePtr()
+    Reflect::ScopePtr ParameterTuple::convertValue()
     {
-        return mTuple->customScopePtr();
+        return mTuple->convertValue();
     }
 
     Serialize::StreamResult tag_invoke(const Serialize::apply_map_t &, ParameterTuple &tuple, Serialize::FormattedSerializeStream &in, bool success, Serialize::ContextPtr context)

@@ -169,7 +169,7 @@ namespace Tools {
             if ([&, this](Behavior::BehaviorSender &sender) {
                     ImGui::BeginGroupPanel(sender.mHandle.name().data());
                     ImGui::BeginTable("Entry", 2, ImGuiTableFlags_Resizable);
-                    mInspector->drawMembers(list.trace([](Behavior::BehaviorList &list, size_t index) { return list.mEntries[index].mParameters.customScopePtr(); }, std::distance(list.get().mEntries.begin(), it)));
+                    mInspector->drawMembers(list.trace([](Behavior::BehaviorList &list, size_t index) { return list.mEntries[index].mParameters.convertValue(); }, std::distance(list.get().mEntries.begin(), it)));
                     ImGui::EndTable();
 
                     ImGui::ItemSize({ ImGui::GetItemRectSize().x, 0 });

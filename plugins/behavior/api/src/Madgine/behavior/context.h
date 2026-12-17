@@ -113,17 +113,25 @@ namespace Behavior {
         }
 
         using meta_t = std::optional<forward_ref_t<T>>;
-
-        template <bool isReferenceWrapped>
-        friend decltype(auto) tag_invoke(Reflect::convert_Value_t<isReferenceWrapped> convert_ValueType, ContextParameter<T> &named)
+        
+        decltype(auto) convertValue() &
         {
-            return convert_ValueType(named.mValue);
+            return Reflect::convert_Value(mValue);
         }
 
-        template <bool isReferenceWrapped>
-        friend decltype(auto) tag_invoke(Reflect::convert_Value_t<isReferenceWrapped> convert_ValueType, ContextParameter<T> &&named)
+        decltype(auto) convertValue() &&
         {
-            return convert_ValueType(std::move(named.mValue));
+            return Reflect::convert_Value(std::move(mValue));
+        }
+
+        decltype(auto) convertValue() const &
+        {
+            return Reflect::convert_Value(mValue);
+        }
+
+        decltype(auto) convertValue() const &&
+        {
+            return Reflect::convert_Value(std::move(mValue));
         }
 
         template <typename Context>

@@ -61,7 +61,7 @@ namespace Type {
             , mMoveAssign(moveAssign<T>())
             , mToValue([](Reflect::Value &retVal, BaseStorage &value, size_t inlineSize) {
                 if (inlineSize >= sizeof(T)) {
-                    Reflect::toValue(retVal, std::ref(static_cast<Storage<T> &>(value).mObject));
+                    Reflect::toValue(retVal, static_cast<Storage<T> &>(value).mObject);
                 } else {
                     return static_cast<AllocationStorage &>(value).mAllocation->toValue(retVal);
                 }

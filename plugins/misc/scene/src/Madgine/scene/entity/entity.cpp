@@ -42,7 +42,7 @@ static void componentInit(std::array<Reflect::Accessor, 32> &accessors)
                 },
                 [](const Reflect::Accessor *self, Reflect::Value &ret, const Reflect::Value &entity, Reflect::ContextPtr context) -> Reflect::Result {
                     uint32_t index = Scene::Entity::EntityComponentRegistry::sComponentsByName().at(self->mName);
-                    return invoke_member(ret, dynamic_scope_cast(*Scene::Entity::EntityComponentRegistry::get(index).Reflect::TypeAnnotation::mType, [=](Scene::Entity::Entity &entity) { return entity.getComponent(index); }), context, entity);
+                    return invoke_member(ret, Reflect::dynamic_value_cast({ { Reflect::TypeEnum::ScopeValue }, Scene::Entity::EntityComponentRegistry::get(index).Reflect::TypeAnnotation::mType }, [=](Scene::Entity::Entity &entity) { return entity.getComponent(index); }), context, entity);
                 },
                 nullptr,
                 Reflect::ExtendedType {
@@ -223,9 +223,9 @@ namespace Scene {
         Execution::Future<Serialize::MessageResult, EntityPtr> Entity::createNestedEntity(const std::string &name, EntityDescriptor init, Closure<void(EntityPtr)> cb, Closure<void(Serialize::MessageResult)> onError)
         {
             Execution::Promise<Serialize::MessageResult, EntityPtr> promise;
-            Execution::Future<Serialize::MessageResult, EntityPtr> future = promise.getFuture();            
+            Execution::Future<Serialize::MessageResult, EntityPtr> future = promise.getFuture();
 
-            mLifetime.attach(mContainer.mutex().locked(AccessMode::WRITE, [this, name, init{std::move(init)}]() mutable {
+            mLifetime.attach(mContainer.mutex().locked(AccessMode::WRITE, [this, name, init { std::move(init) }]() mutable {
                 EntityPtr result;
                 mLifetime.attach(
                     EntitySender { {}, mContainer, name, mSelf, std::move(init), result });

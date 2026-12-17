@@ -2,8 +2,9 @@
 
 #include "Generic/execution/binding.h"
 
-#include "Meta/serialize/streams/streamresult.h"
+#include "Meta/reflect/type.h"
 #include "Meta/serialize/operations.h"
+#include "Meta/serialize/streams/streamresult.h"
 
 namespace Engine {
 namespace Behavior {
@@ -73,17 +74,25 @@ namespace Behavior {
 
         using meta_t = std::variant<T, Execution::BindingPtr<T>>;
 
-        template <bool isReferenceWrapped>
-        friend std::variant<T, Execution::BindingPtr<T>> tag_invoke(Reflect::convert_Value_t<isReferenceWrapped>, Bindable<T> &&bindable)
+        decltype(auto) convertValue() &&
         {
-            return std::move(bindable.mValue);
+            return Reflect::convert_Value(std::move(mValue));
         }
 
-        template <bool isReferenceWrapped>
-        friend std::variant<T, Execution::BindingPtr<T>> tag_invoke(Reflect::convert_Value_t<isReferenceWrapped>, Bindable<T> &bindable)
+        decltype(auto) convertValue() &
         {
-            return bindable.mValue;
-        }        
+            return Reflect::convert_Value(mValue);
+        }
+
+        decltype(auto) convertValue() const &&
+        {
+            return Reflect::convert_Value(std::move(mValue));
+        }
+
+        decltype(auto) convertValue() const &
+        {
+            return Reflect::convert_Value(mValue);
+        }
 
         template <typename Context>
         friend Serialize::StreamResult tag_invoke(Serialize::apply_map_t, Bindable &, Serialize::FormattedSerializeStream &, bool, Context &&)
@@ -103,9 +112,9 @@ namespace Behavior {
     struct Bindable<std::string> {
 
         Bindable() = default;
-        
+
         Bindable(std::string_view s)
-            : mValue(std::string {s})
+            : mValue(std::string { s })
         {
         }
 
@@ -162,17 +171,25 @@ namespace Behavior {
 
         using meta_t = std::variant<std::string, Execution::BindingPtr<std::string_view>>;
 
-        template <bool isReferenceWrapped>
-        friend std::variant<std::string, Execution::BindingPtr<std::string_view>> tag_invoke(Reflect::convert_Value_t<isReferenceWrapped>, Bindable<std::string> &&bindable)
+        decltype(auto) convertValue() &&
         {
-            return std::move(bindable.mValue);
+            return Reflect::convert_Value(std::move(mValue));
         }
 
-        template <bool isReferenceWrapped>
-        friend std::variant<std::string, Execution::BindingPtr<std::string_view>> tag_invoke(Reflect::convert_Value_t<isReferenceWrapped>, Bindable<std::string> &bindable)
+        decltype(auto) convertValue() &
         {
-            return bindable.mValue;
-        }        
+            return Reflect::convert_Value(mValue);
+        }
+
+        decltype(auto) convertValue() const &&
+        {
+            return Reflect::convert_Value(std::move(mValue));
+        }
+
+        decltype(auto) convertValue() const &
+        {
+            return Reflect::convert_Value(mValue);
+        }
 
         template <typename Context>
         friend Serialize::StreamResult tag_invoke(Serialize::apply_map_t, Bindable &, Serialize::FormattedSerializeStream &, bool, Context &&)
@@ -190,13 +207,12 @@ namespace Behavior {
 
 }
 
-
 namespace Serialize {
     template <typename T>
     struct Operations<Behavior::Bindable<T>> {
         template <typename Context>
         static StreamResult read(FormattedSerializeStream &in, Behavior::Bindable<T> &b, const char *name, Context &&context)
-        {            
+        {
             return Serialize::read(in, b.mValue.template emplace<T>(), name, context);
         }
         template <typename Context>

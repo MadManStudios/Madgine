@@ -57,14 +57,12 @@ namespace Reflect {
     struct ObjectInstance;
     struct ObjectPtr;
 
-    template <bool isReferenceWrapped>
-    struct convert_Value_t;
-
-    struct VirtualRangeHelper;
+    struct VirtualRangeReader;
+    struct VirtualRangeWriter;
     using AssociativeIterator = Containers::VirtualIterator<const Value &, const Value &>;
-    using AssociativeRange = Containers::VirtualRange<VirtualRangeHelper, const Value &, const Value &>;
+    using AssociativeRange = Containers::VirtualRange<VirtualRangeReader, VirtualRangeWriter, const Value &, const Value &>;
     using SequenceIterator = Containers::VirtualIterator<const Value &>;
-    using SequenceRange = Containers::VirtualRange<VirtualRangeHelper, const Value &>;
+    using SequenceRange = Containers::VirtualRange<VirtualRangeReader, VirtualRangeWriter, const Value &>;
 
     using Duration64 = std::chrono::duration<uint64_t, std::nano>;
 

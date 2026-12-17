@@ -117,7 +117,7 @@ namespace Containers {
 
     template <typename... RefT>
     struct VirtualIterator;
-    template <typename AssignDefault, typename... RefT>
+    template <typename ReaderDefault, typename WriterDefault, typename... RefT>
     struct VirtualRange;
 
 }

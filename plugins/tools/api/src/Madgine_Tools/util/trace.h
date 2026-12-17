@@ -424,9 +424,9 @@ namespace Tools {
         {
             return trace.context_get(retVal, type);
         }
-                        
+
         template <typename U, typename Callable, typename Context>
-        friend Reflect::Result tag_invoke(Reflect::call_t<U>, Callable &&callable, const Traced<T> &arg, Context &&context)
+        friend Reflect::Result tag_invoke(Reflect::call_t<const Traced<U> &>, Callable &&callable, const Traced<T> &arg, Context &&context)
         {
             return call([&](const U &v, Context &context) { return callable(TracedValueTypeCall<U> { arg, v }, context); }, arg.get(), context);
         }

@@ -12,7 +12,8 @@ namespace Reflect {
 
         template <typename T>
         ScopePtr(T *t)
-            : ScopePtr(resolveCustomScopePtr(t))
+            : mScope(t)
+            , mType(table<meta_decayed_t<T>>)
         {
         }
 

@@ -22,6 +22,7 @@ namespace Containers {
             virtual ~VirtualIteratorBase() = default;
             virtual void increment() = 0;
             virtual void getValue(CallableView<void(RefT...)> cb) const = 0;
+            virtual void setValue(const RefT &...val) const = 0;
             virtual std::unique_ptr<VirtualIteratorBase<RefT...>> clone() const = 0;
             virtual bool compare(VirtualIteratorBase<RefT...> &other) const = 0;
             virtual bool ended() const = 0;
@@ -40,7 +41,7 @@ namespace Containers {
             std::shared_ptr<VirtualRangeBase<RefT...>> mRange;
         };
 
-        template <typename It, typename EndIt, typename Assign, typename... RefT>
+        template <typename It, typename EndIt, typename Reader, typename Writer, typename... RefT>
         struct VirtualIteratorImpl : VirtualIteratorBase<RefT...> {
 
             template <typename It2, typename EndIt2>
@@ -51,31 +52,39 @@ namespace Containers {
             {
             }
 
-            virtual void increment() override
+            void increment() override
             {
                 ++mIt;
             }
 
-            virtual void getValue(CallableView<void(RefT...)> cb) const override
+            void getValue(CallableView<void(RefT...)> cb) const override
             {
-                Assign {}(cb, *mIt);
+                Reader {}(cb, *mIt);
             }
 
-            virtual std::unique_ptr<VirtualIteratorBase<RefT...>> clone() const override
+            void setValue(const RefT &...val) const override
             {
-                return std::make_unique<VirtualIteratorImpl<It, EndIt, Assign, RefT...>>(mIt, mEnd, this->mRange);
+                if constexpr (requires { Writer {}(*mIt, val...); })
+                    Writer {}(*mIt, val...);
+                else
+                    throw 0;
+            }
+
+            std::unique_ptr<VirtualIteratorBase<RefT...>> clone() const override
+            {
+                return std::make_unique<VirtualIteratorImpl<It, EndIt, Reader, Writer, RefT...>>(mIt, mEnd, this->mRange);
             }
 
             bool compare(VirtualIteratorBase<RefT...> &other) const override
             {
-                if (auto *otherImpl = dynamic_cast<VirtualIteratorImpl<It, EndIt, Assign, RefT...> *>(&other)) {
+                if (auto *otherImpl = dynamic_cast<VirtualIteratorImpl<It, EndIt, Reader, Writer, RefT...> *>(&other)) {
                     return mIt == otherImpl->mIt;
                 } else {
                     return false;
                 }
             }
 
-            virtual bool ended() const override
+            bool ended() const override
             {
                 return mIt == mEnd;
             }
@@ -148,6 +157,11 @@ namespace Containers {
             mImpl->getValue(cb);
         }
 
+        void set(const RefT &...val) const
+        {
+            mImpl->setValue(val...);
+        }
+
         value_type operator*() const
         {
             value_type result;
@@ -180,11 +194,6 @@ namespace Containers {
             return !it.ended();
         }
 
-        VirtualRange<RefT...> range() const
-        {
-            return mImpl->range();
-        }
-
         bool ended() const
         {
             return mImpl->ended();
@@ -207,6 +216,7 @@ namespace Containers {
             virtual VirtualIterator<RefT...> begin(std::shared_ptr<VirtualRangeBase<RefT...>> self) = 0;
             virtual VirtualIterator<RefT...> insert(const VirtualIterator<RefT...> &where, std::shared_ptr<VirtualRangeBase<RefT...>> self) = 0;
             virtual VirtualIterator<RefT...> insert(const VirtualSentinel &where, std::shared_ptr<VirtualRangeBase<RefT...>> self) = 0;
+            virtual bool isCopying() const = 0;
             virtual bool isReference() const = 0;
             virtual bool canInsert() const = 0;
         };
@@ -216,12 +226,12 @@ namespace Containers {
             virtual C &get() = 0;
         };
 
-        template <typename C, typename Assign, typename... RefT>
+        template <typename C, typename Reader, typename Writer, typename... RefT>
         struct VirtualRangeImpl : VirtualRangeSecondBase<std::remove_reference_t<C>, RefT...> {
 
             using It = decltype(std::declval<C>().begin());
             using Sentinel = decltype(std::declval<C>().end());
-            using IteratorImpl = __generic_impl__::VirtualIteratorImpl<It, Sentinel, Assign, RefT...>;
+            using IteratorImpl = __generic_impl__::VirtualIteratorImpl<It, Sentinel, Reader, Writer, RefT...>;
 
             static constexpr bool sCanInsert = requires(C &c) {
                 emplace(c, c.end());
@@ -232,12 +242,12 @@ namespace Containers {
             {
             }
 
-            virtual VirtualIterator<RefT...> begin(std::shared_ptr<VirtualRangeBase<RefT...>> self) override
+            VirtualIterator<RefT...> begin(std::shared_ptr<VirtualRangeBase<RefT...>> self) override
             {
                 return { std::make_unique<IteratorImpl>(mContainer.begin(), mContainer.end(), std::move(self)) };
             }
 
-            virtual VirtualIterator<RefT...> insert(const VirtualIterator<RefT...> &where, std::shared_ptr<VirtualRangeBase<RefT...>> self) override
+            VirtualIterator<RefT...> insert(const VirtualIterator<RefT...> &where, std::shared_ptr<VirtualRangeBase<RefT...>> self) override
             {
                 if constexpr (sCanInsert) {
                     VirtualIteratorBase<RefT...> *innerIt = where.get();
@@ -249,7 +259,7 @@ namespace Containers {
                 }
             }
 
-            virtual VirtualIterator<RefT...> insert(const VirtualSentinel &where, std::shared_ptr<VirtualRangeBase<RefT...>> self) override
+            VirtualIterator<RefT...> insert(const VirtualSentinel &where, std::shared_ptr<VirtualRangeBase<RefT...>> self) override
             {
                 if constexpr (sCanInsert) {
                     auto it = emplace(mContainer, mContainer.end());
@@ -259,12 +269,17 @@ namespace Containers {
                 }
             }
 
-            virtual C &get() override
+            C &get() override
             {
                 return mContainer;
             }
 
-            virtual bool isReference() const override
+            bool isCopying() const override
+            {
+                return Reader::template isCopying<std::ranges::range_reference_t<C>>();
+            }
+
+            bool isReference() const override
             {
                 if constexpr (std::ranges::borrowed_range<C> || Concepts::InstanceOf<std::ranges::range_value_t<C>, std::reference_wrapper>)
                     return true;
@@ -274,7 +289,7 @@ namespace Containers {
                     return false;
             }
 
-            virtual bool canInsert() const override
+            bool canInsert() const override
             {
                 return sCanInsert;
             }
@@ -285,12 +300,12 @@ namespace Containers {
 
     }
 
-    template <typename AssignDefault, typename... RefT>
+    template <typename ReaderDefault, typename WriterDefault, typename... RefT>
     struct VirtualRange {
 
-        template <Concepts::DecayedNoneOf<VirtualRange<AssignDefault, RefT...>> C, typename Assign = AssignDefault>
-        explicit VirtualRange(C &&c, type_holder_t<Assign> = {})
-            : mRange(std::make_shared<__generic_impl__::VirtualRangeImpl<C, Assign, RefT...>>(std::forward<C>(c)))
+        template <Concepts::DecayedNoneOf<VirtualRange<ReaderDefault, WriterDefault, RefT...>> C, typename Reader = ReaderDefault, typename Writer = WriterDefault>
+        explicit VirtualRange(C &&c, type_holder_t<Reader> = {}, type_holder_t<Writer> = {})
+            : mRange(std::make_shared<__generic_impl__::VirtualRangeImpl<C, Reader, Writer, RefT...>>(std::forward<C>(c)))
         {
         }
 
@@ -302,17 +317,17 @@ namespace Containers {
         VirtualRange(const VirtualRange &) = default;
         VirtualRange(VirtualRange &&) = default;
 
-        template <typename Assign, typename C>
+        template <typename Reader, typename Writer, typename C>
         void assign(C &&c)
         {
-            mRange = std::make_shared<__generic_impl__::VirtualRangeImpl<C, Assign, RefT...>>(std::forward<C>(c));
+            mRange = std::make_shared<__generic_impl__::VirtualRangeImpl<C, Reader, Writer, RefT...>>(std::forward<C>(c));
         }
 
         template <typename C>
-            requires(!std::same_as<std::decay_t<C>, VirtualRange<AssignDefault, RefT...>>)
+            requires(!std::same_as<std::decay_t<C>, VirtualRange<ReaderDefault, WriterDefault, RefT...>>)
         VirtualRange &operator=(C &&c)
         {
-            assign<AssignDefault>(std::forward<C>(c));
+            assign<ReaderDefault, WriterDefault>(std::forward<C>(c));
             return *this;
         }
 
@@ -384,6 +399,11 @@ namespace Containers {
         const C &unsafe_cast() const
         {
             return dynamic_cast<__generic_impl__::VirtualRangeSecondBase<C, RefT...> *>(mRange.get())->get();
+        }
+
+        bool isCopying() const
+        {
+            return mRange->isCopying();
         }
 
         bool isReference() const

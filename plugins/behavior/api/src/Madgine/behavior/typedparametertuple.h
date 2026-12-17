@@ -58,7 +58,7 @@ namespace Behavior {
             return std::make_unique<TypedParameterTupleInstance<Names, Ty...>>(this->mTuple);
         }
 
-        Reflect::ScopePtr customScopePtr() override
+        Reflect::ScopePtr convertValue() override
         {
             return { this, sMetaTablePtr };
         }
