@@ -50,7 +50,7 @@ namespace Render {
 
         void setTextureSubData(const TexturePtr &tex, Math::Vector2i offset, Math::Vector2i size, const Memory::ByteBuffer &data) override;
 
-        UniqueResourceBlock createResourceBlock(std::vector<std::variant<ConstTexturePtr, GPUPtr<void>, GPUPtr<Void[]>>> textures) override;
+        UniqueResourceBlock createResourceBlock(std::vector<ResourceBlockMember> textures) override;
         void destroyResourceBlock(UniqueResourceBlock &block) override;
 
         void bindFormat(VertexFormat format, uintptr_t offset = 0);

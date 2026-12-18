@@ -13,7 +13,7 @@ namespace Render {
     template <size_t I = 1>
     struct OpenGLResourceBlock {
         size_t mSize = I;
-        std::variant<ConstTexturePtr, GPUPtr<void>, GPUPtr<Void[]>> mResources[I];
+        ResourceBlockMember mResources[I];
     };
 
     struct MADGINE_OPENGL_EXPORT OpenGLTexture : Texture {

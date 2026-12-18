@@ -761,7 +761,7 @@ namespace Render {
         static_cast<OpenGLTexture &>(*tex).setSubData(offset, size, data);
     }
 
-    UniqueResourceBlock OpenGLRenderContext::createResourceBlock(std::vector<std::variant<ConstTexturePtr, GPUPtr<void>, GPUPtr<Void[]>>> data)
+    UniqueResourceBlock OpenGLRenderContext::createResourceBlock(std::vector<ResourceBlockMember> data)
     {
         std::unique_ptr<OpenGLResourceBlock<4>> ptr = std::make_unique<OpenGLResourceBlock<4>>();
         ptr->mSize = data.size();

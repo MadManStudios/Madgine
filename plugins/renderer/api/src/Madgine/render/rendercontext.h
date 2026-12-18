@@ -74,8 +74,8 @@ namespace Render {
         virtual TexturePtr createTexture(TextureType type, TextureFormat format, Math::Vector2i size = { 0, 0 }, const Memory::ByteBuffer &data = {}) = 0;
 
         virtual void setTextureSubData(const TexturePtr &tex, Math::Vector2i offset, Math::Vector2i size, const Memory::ByteBuffer &data) = 0;
-
-        virtual UniqueResourceBlock createResourceBlock(std::vector<std::variant<ConstTexturePtr, GPUPtr<void>, GPUPtr<Void[]>>> data) = 0;
+        
+        virtual UniqueResourceBlock createResourceBlock(std::vector<ResourceBlockMember> data) = 0;
         virtual void destroyResourceBlock(UniqueResourceBlock &block) = 0;
 
     protected:

@@ -14,7 +14,7 @@ namespace Render {
     struct VulkanResourceBlock {
         VkDescriptorSet mHandle;
         size_t mSize = I;
-        std::variant<ConstTexturePtr, GPUPtr<void>, GPUPtr<Void[]>> mResources[I];
+        ResourceBlockMember mResources[I];
     };
 
 

@@ -61,7 +61,7 @@ namespace Render {
         addDependency(mShadowMap.get());
         addDependency(&mPointShadowRenderData);
 
-        std::vector<std::variant<ConstTexturePtr, GPUPtr<void>, GPUPtr<Void[]>>> textures;
+        std::vector<ResourceBlockMember> textures;
         std::ranges::move(mPointShadowRenderData.depthTextures(), std::back_inserter(textures));
         textures.insert(textures.begin(), mShadowMap->depthTexture());
         mShadowResourceBlock = target->context()->createResourceBlock(std::move(textures));

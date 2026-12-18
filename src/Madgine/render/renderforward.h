@@ -25,5 +25,7 @@ namespace Render {
 
     struct ConstantValues;
 
+    using ResourceBlockMember = std::variant<GPUPtr<void>, GPUPtr<Void[]>, ConstTexturePtr>;
+
 }
 }

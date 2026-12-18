@@ -41,7 +41,7 @@ namespace Render {
         Threading::ImmediateTask<bool> updateBufferImpl(GPUPtr<void> buffer, CallableView<void(void *)> write) override;
         Threading::ImmediateTask<bool> updateBufferImpl(GPUPtr<Void[]> buffer, CallableView<void(void *)> write) override;
 
-        UniqueResourceBlock createResourceBlock(std::vector<std::variant<ConstTexturePtr, GPUPtr<void>, GPUPtr<Void[]>>> textures) override;
+        UniqueResourceBlock createResourceBlock(std::vector<ResourceBlockMember> textures) override;
         void destroyResourceBlock(UniqueResourceBlock &block) override;
 
         TexturePtr createTexture(TextureType type, TextureFormat format, Math::Vector2i size, const Memory::ByteBuffer &data) override;

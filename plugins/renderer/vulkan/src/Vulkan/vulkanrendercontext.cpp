@@ -660,7 +660,7 @@ namespace Render {
         static_cast<VulkanTexture &>(*tex).setSubData(offset, size, data);
     }
 
-    VkDescriptorSet VulkanRenderContext::allocateResourceBlock(const std::vector<std::variant<ConstTexturePtr, GPUPtr<void>, GPUPtr<Void[]>>> &data)
+    VkDescriptorSet VulkanRenderContext::allocateResourceBlock(const std::vector<ResourceBlockMember> &data)
     {
         VkDescriptorSet descriptorSet;
 
@@ -746,7 +746,7 @@ namespace Render {
         VK_CHECK(result);
     }
 
-    UniqueResourceBlock VulkanRenderContext::createResourceBlock(std::vector<std::variant<ConstTexturePtr, GPUPtr<void>, GPUPtr<Void[]>>> data)
+    UniqueResourceBlock VulkanRenderContext::createResourceBlock(std::vector<ResourceBlockMember> data)
     {
         std::unique_ptr<VulkanResourceBlock<4>> block = std::make_unique<VulkanResourceBlock<4>>();
 

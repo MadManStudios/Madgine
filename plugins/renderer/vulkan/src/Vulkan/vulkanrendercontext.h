@@ -51,9 +51,9 @@ namespace Render {
 
         void setTextureSubData(const TexturePtr &tex, Math::Vector2i offset, Math::Vector2i size, const Memory::ByteBuffer &data) override;
 
-        VkDescriptorSet allocateResourceBlock(const std::vector<std::variant<ConstTexturePtr, GPUPtr<void>, GPUPtr<Void[]>>> &textures);
+        VkDescriptorSet allocateResourceBlock(const std::vector<ResourceBlockMember> &textures);
         void freeResourceBlock(VkDescriptorSet descriptorSet);
-        virtual UniqueResourceBlock createResourceBlock(std::vector<std::variant<ConstTexturePtr, GPUPtr<void>, GPUPtr<Void[]>>> textures) override;
+        virtual UniqueResourceBlock createResourceBlock(std::vector<ResourceBlockMember> textures) override;
         virtual void destroyResourceBlock(UniqueResourceBlock &block) override;
 
         VulkanCommandList fetchCommandList(std::string_view name, std::vector<VkSemaphore> waitSemaphores = {}, std::vector<VkSemaphore> signalSemaphores = {});

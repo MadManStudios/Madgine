@@ -456,7 +456,7 @@ namespace Render {
         co_return true;
     }
 
-    UniqueResourceBlock DirectX12RenderContext::createResourceBlock(std::vector<std::variant<ConstTexturePtr, GPUPtr<void>, GPUPtr<Void[]>>> data)
+    UniqueResourceBlock DirectX12RenderContext::createResourceBlock(std::vector<ResourceBlockMember> data)
     {
         std::unique_ptr<DirectX12ResourceBlock<4>> block = std::make_unique<DirectX12ResourceBlock<4>>();
 
@@ -484,11 +484,14 @@ namespace Render {
                                }
                            },
                            [&](const GPUPtr<void> &buf) {
-                               auto [resource, resOffset] = mBufferMemoryHeap.resolve(buf.get());
-
                                D3D12_CONSTANT_BUFFER_VIEW_DESC cbvDesc {};
-                               cbvDesc.BufferLocation = resource->GetGPUVirtualAddress() + resOffset;
-                               cbvDesc.SizeInBytes = alignTo(buf.size(), 256);
+
+                               void *ptr = buf.get();
+                               if (ptr) {
+                                   auto [resource, resOffset] = mBufferMemoryHeap.resolve(ptr);
+                                   cbvDesc.BufferLocation = resource->GetGPUVirtualAddress() + resOffset;
+                                   cbvDesc.SizeInBytes = alignTo(buf.size(), 256);
+                               }
 
                                GetDevice()->CreateConstantBufferView(&cbvDesc, mDescriptorHeap.cpuHandle(offset + i));
 
