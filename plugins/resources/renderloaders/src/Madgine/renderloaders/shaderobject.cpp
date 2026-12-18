@@ -28,9 +28,9 @@ namespace Render {
     {
     }
 
-    ResourceBlockSignature::ResourceBlockSignature(const std::vector<std::variant<ConstTexturePtr, GPUPtr<void>, GPUPtr<Void[]>>> &data)
+    ResourceBlockSignature::ResourceBlockSignature(const std::vector<ResourceBlockMember> &data)
     {
-        std::ranges::transform(data, std::back_inserter(mTypes), [](const std::variant<ConstTexturePtr, GPUPtr<void>, GPUPtr<Void[]>> &v) {
+        std::ranges::transform(data, std::back_inserter(mTypes), [](const ResourceBlockMember &v) {
             return std::visit(overloaded {
                                   [](const ConstTexturePtr &) {
                                       return ResourceBlockType::Texture;

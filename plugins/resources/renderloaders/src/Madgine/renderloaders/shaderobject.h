@@ -32,7 +32,7 @@ namespace Render {
     struct MADGINE_RENDERLOADERS_EXPORT ResourceBlockSignature {
         ResourceBlockSignature() = default;
         ResourceBlockSignature(std::initializer_list<ResourceBlockType> types);
-        ResourceBlockSignature(const std::vector<std::variant<ConstTexturePtr, GPUPtr<void>, GPUPtr<Void[]>>> &data);
+        ResourceBlockSignature(const std::vector<ResourceBlockMember> &data);
 
         ResourceBlockSignature merge(const ResourceBlockSignature &other) const;
 
