@@ -8,6 +8,7 @@
 struct ScenePerApplication
 {
     float4x4 p;
+    float time;
 };
 
 ConstantBuffer<ScenePerApplication> app : register(b0);
@@ -41,16 +42,19 @@ struct AppData
     int4 aBoneIDs : BONEINDICES;
     float4 aWeights : WEIGHTS;
     uint instanceId : SV_InstanceID;
+    uint2 userData : USERDATA;
 };
 
 struct FragmentData
 {
     float4 color : COLOR;
     float4 viewPos : POSITION;
+    float4 worldPos : POSITION2;
     float3 normal : NORMAL;
     float2 uv : TEXCOORD0;
     float3 emissive : COLOR1;
     float4 position : SV_Position;
+    nointerpolation uint2 userData : USERDATA;
 };
 
 export FragmentData scene_VS(AppData IN)
@@ -59,11 +63,9 @@ export FragmentData scene_VS(AppData IN)
 
     SceneInstanceData aInstance = InstanceData[IN.instanceId];
      
-    float4 pos = float4(IN.aPos, IN.aW);
+    OUT.worldPos = float4(IN.aPos, IN.aW);
     
     float2 aPos2 = IN.aPos2;
-
-    float4 effectivePos = pos;
     
     /*if (aInstance.bones.buffer() != 0) {
 	    matrix BoneTransform = aInstance.bones[IN.aBoneIDs[0]] * IN.aWeights[0]
@@ -73,7 +75,7 @@ export FragmentData scene_VS(AppData IN)
 	    effectivePos = mul(BoneTransform, effectivePos);
     }*/
 
-    OUT.viewPos = mul(aInstance.mv, effectivePos);
+    OUT.viewPos = mul(aInstance.mv, OUT.worldPos);
     
     OUT.position = mul(app.p, OUT.viewPos + float4(aPos2, 0.0, 0.0));
     
@@ -84,6 +86,8 @@ export FragmentData scene_VS(AppData IN)
     OUT.uv = IN.aUV;
 
     OUT.emissive = aInstance.emissiveColor.rgb;
+    
+    OUT.userData = IN.userData;
 
     return OUT;
 }

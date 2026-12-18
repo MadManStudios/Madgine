@@ -486,6 +486,8 @@ namespace Render {
             // Weights
             glVertexAttrib4f(7, 0, 0, 0, 0);
             GL_CHECK();
+            // User Data
+            glVertexAttribI2ui(8, 0, 0);
 
             glEnable(GL_BLEND);
             GL_CHECK();
@@ -785,7 +787,8 @@ namespace Render {
         GL_FLOAT,
         GL_FLOAT,
         GL_INT,
-        GL_FLOAT
+        GL_FLOAT,
+        GL_UNSIGNED_INT
     };
 
     void OpenGLRenderContext::bindFormat(VertexFormat format, uintptr_t bufferOffset)

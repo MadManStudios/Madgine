@@ -12,6 +12,7 @@ namespace Render {
         Math::Vector2 mUV { 0, 0 };
         int mBoneIndices[4] { 0, 0, 0, 0 };
         float mBoneWeights[4] { 0.0f, 0.0f, 0.0f, 0.0f };
+        uint64_t mUserData = 0;
     };
 
     static constexpr uint32_t vConstantOffsets[] = {
@@ -22,7 +23,8 @@ namespace Render {
         offsetof(ConstantValues, mColor),
         offsetof(ConstantValues, mUV),
         offsetof(ConstantValues, mBoneIndices),
-        offsetof(ConstantValues, mBoneWeights)
+        offsetof(ConstantValues, mBoneWeights),
+        offsetof(ConstantValues, mUserData),
     };
 
 }

@@ -44,31 +44,31 @@ namespace Render {
 
         getOrCreateManual(
             "Cube", {}, [](MeshLoader *loader, MeshData &data, const ResourceDataInfo &info) -> Threading::Task<bool> {
-                std::vector<Compound<VertexPos, VertexNormal, VertexColor>> vertices {
-                    { { -0.5f, -0.5f, -0.5f }, { 0, 0, -1 }, { 0, 0, 0, 1 } },
-                    { { 0.5f, -0.5f, -0.5f }, { 0, 0, -1 }, { 1, 0, 0, 1 } },
-                    { { -0.5f, 0.5f, -0.5f }, { 0, 0, -1 }, { 0, 1, 0, 1 } },
-                    { { 0.5f, 0.5f, -0.5f }, { 0, 0, -1 }, { 1, 1, 0, 1 } },
-                    { { -0.5f, -0.5f, 0.5f }, { 0, 0, 1 }, { 0, 0, 1, 1 } },
-                    { { 0.5f, -0.5f, 0.5f }, { 0, 0, 1 }, { 1, 0, 1, 1 } },
-                    { { -0.5f, 0.5f, 0.5f }, { 0, 0, 1 }, { 0, 1, 1, 1 } },
-                    { { 0.5f, 0.5f, 0.5f }, { 0, 0, 1 }, { 1, 1, 1, 1 } },
-                    { { -0.5f, -0.5f, -0.5f }, { 0, -1, 0 }, { 0, 0, 0, 1 } },
-                    { { 0.5f, -0.5f, -0.5f }, { 0, -1, 0 }, { 1, 0, 0, 1 } },
-                    { { -0.5f, -0.5f, 0.5f }, { 0, -1, 0 }, { 0, 0, 1, 1 } },
-                    { { 0.5f, -0.5f, 0.5f }, { 0, -1, 0 }, { 1, 0, 1, 1 } },
-                    { { -0.5f, 0.5f, -0.5f }, { 0, 1, 0 }, { 0, 1, 0, 1 } },
-                    { { 0.5f, 0.5f, -0.5f }, { 0, 1, 0 }, { 1, 1, 0, 1 } },
-                    { { -0.5f, 0.5f, 0.5f }, { 0, 1, 0 }, { 0, 1, 1, 1 } },
-                    { { 0.5f, 0.5f, 0.5f }, { 0, 1, 0 }, { 1, 1, 1, 1 } },
-                    { { -0.5f, -0.5f, -0.5f }, { -1, 0, 0 }, { 0, 0, 0, 1 } },
-                    { { -0.5f, 0.5f, -0.5f }, { -1, 0, 0 }, { 0, 1, 0, 1 } },
-                    { { -0.5f, -0.5f, 0.5f }, { -1, 0, 0 }, { 0, 0, 1, 1 } },
-                    { { -0.5f, 0.5f, 0.5f }, { -1, 0, 0 }, { 0, 1, 1, 1 } },
-                    { { 0.5f, -0.5f, -0.5f }, { 1, 0, 0 }, { 1, 0, 0, 1 } },
-                    { { 0.5f, 0.5f, -0.5f }, { 1, 0, 0 }, { 1, 1, 0, 1 } },
-                    { { 0.5f, -0.5f, 0.5f }, { 1, 0, 0 }, { 1, 0, 1, 1 } },
-                    { { 0.5f, 0.5f, 0.5f }, { 1, 0, 0 }, { 1, 1, 1, 1 } },
+                std::vector<Compound<VertexPos, VertexNormal, VertexColor, VertexUserData>> vertices {
+                    { { -0.5f, -0.5f, -0.5f }, { 0, 0, -1 }, { 0, 0, 0, 1 }, 0 },
+                    { { 0.5f, -0.5f, -0.5f }, { 0, 0, -1 }, { 1, 0, 0, 1 }, 1 },
+                    { { -0.5f, 0.5f, -0.5f }, { 0, 0, -1 }, { 0, 1, 0, 1 }, 2 },
+                    { { 0.5f, 0.5f, -0.5f }, { 0, 0, -1 }, { 1, 1, 0, 1 }, 3 },
+                    { { -0.5f, -0.5f, 0.5f }, { 0, 0, 1 }, { 0, 0, 1, 1 }, 4 },
+                    { { 0.5f, -0.5f, 0.5f }, { 0, 0, 1 }, { 1, 0, 1, 1 }, 5 },
+                    { { -0.5f, 0.5f, 0.5f }, { 0, 0, 1 }, { 0, 1, 1, 1 }, 6 },
+                    { { 0.5f, 0.5f, 0.5f }, { 0, 0, 1 }, { 1, 1, 1, 1 }, 7 },
+                    { { -0.5f, -0.5f, -0.5f }, { 0, -1, 0 }, { 0, 0, 0, 1 }, 0 },
+                    { { 0.5f, -0.5f, -0.5f }, { 0, -1, 0 }, { 1, 0, 0, 1 }, 1 },
+                    { { -0.5f, -0.5f, 0.5f }, { 0, -1, 0 }, { 0, 0, 1, 1 }, 4 },
+                    { { 0.5f, -0.5f, 0.5f }, { 0, -1, 0 }, { 1, 0, 1, 1 }, 5 },
+                    { { -0.5f, 0.5f, -0.5f }, { 0, 1, 0 }, { 0, 1, 0, 1 }, 2 },
+                    { { 0.5f, 0.5f, -0.5f }, { 0, 1, 0 }, { 1, 1, 0, 1 }, 3 },
+                    { { -0.5f, 0.5f, 0.5f }, { 0, 1, 0 }, { 0, 1, 1, 1 }, 6 },
+                    { { 0.5f, 0.5f, 0.5f }, { 0, 1, 0 }, { 1, 1, 1, 1 }, 7 },
+                    { { -0.5f, -0.5f, -0.5f }, { -1, 0, 0 }, { 0, 0, 0, 1 }, 0 },
+                    { { -0.5f, 0.5f, -0.5f }, { -1, 0, 0 }, { 0, 1, 0, 1 }, 2 },
+                    { { -0.5f, -0.5f, 0.5f }, { -1, 0, 0 }, { 0, 0, 1, 1 }, 4 },
+                    { { -0.5f, 0.5f, 0.5f }, { -1, 0, 0 }, { 0, 1, 1, 1 }, 6 },
+                    { { 0.5f, -0.5f, -0.5f }, { 1, 0, 0 }, { 1, 0, 0, 1 }, 1 },
+                    { { 0.5f, 0.5f, -0.5f }, { 1, 0, 0 }, { 1, 1, 0, 1 }, 3 },
+                    { { 0.5f, -0.5f, 0.5f }, { 1, 0, 0 }, { 1, 0, 1, 1 }, 5 },
+                    { { 0.5f, 0.5f, 0.5f }, { 1, 0, 0 }, { 1, 1, 1, 1 }, 7 },
                 };
 
                 std::vector<uint32_t> indices {
@@ -302,14 +302,14 @@ namespace Render {
         });
 
         if (!hasSkeleton) {
-            //if (materials.empty()) {
-                co_return loadVertices<Render::Vertex>(mesh, *this, scene);
+            // if (materials.empty()) {
+            co_return loadVertices<Render::Vertex>(mesh, *this, scene);
             /*} else {
                 co_return loadVertices<Render::Vertex3>(mesh, *this, scene, std::move(materials));
             }*/
         } else {
-            //if (materials.empty()) {
-                co_return loadVertices<Render::Vertex4>(mesh, *this, scene);
+            // if (materials.empty()) {
+            co_return loadVertices<Render::Vertex4>(mesh, *this, scene);
             /*} else {
                 co_return loadVertices<Render::Vertex5>(mesh, *this, scene, std::move(materials));
             }*/
@@ -319,7 +319,7 @@ namespace Render {
     Threading::Task<void> MeshLoader::unloadImpl(MeshData &data)
     {
         data.mGroupSize = 0;
-        data.mIndices.clear();        
+        data.mIndices.clear();
         data.mVertices.clear();
         co_return;
     }

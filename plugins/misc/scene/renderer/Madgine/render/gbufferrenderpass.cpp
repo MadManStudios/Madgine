@@ -5,18 +5,20 @@
 #include "Madgine/render/camera.h"
 #include "Madgine/render/pipelineinstance.h"
 #include "Madgine/render/rendertarget.h"
+#include "Madgine/scene/scenemanager.h"
 
 #include "camerascenerenderdata.h"
-#include "scene_hlsl.h"
 #include "gbuffer_hlsl.h"
+#include "scene_hlsl.h"
 #include "scenerenderdata.h"
 
 namespace Engine {
 namespace Render {
 
-    GBufferRenderPass::GBufferRenderPass(SceneRenderData &renderData, Camera &camera, int priority)
+    GBufferRenderPass::GBufferRenderPass(Scene::SceneManager &scene, SceneRenderData &renderData, Camera &camera, int priority)
         : mData(renderData.registerCamera(camera))
         , mPriority(priority)
+        , mScene(scene)
     {
     }
 
@@ -47,7 +49,11 @@ namespace Render {
         Math::Vector2i size = target->renderSpace().mSize;
         float aspectRatio = float(size.x) / size.y;
 
-        mPipelineInstance->mapParameters<HLSL::ScenePerApplication>(0)->p = target->getClipSpaceMatrix() * mData.getFrustum(aspectRatio).getProjectionMatrix();
+        {
+            auto perApplication = mPipelineInstance->mapParameters<HLSL::ScenePerApplication>(0);
+            perApplication->p = target->getClipSpaceMatrix() * mData.getFrustum(aspectRatio).getProjectionMatrix();
+            perApplication->time = std::chrono::duration_cast<std::chrono::duration<float>>(mScene.animationClock().lastTick().time_since_epoch()).count();
+        }
 
         Math::Matrix4 v = mData.getViewMatrix();
 

@@ -94,6 +94,7 @@ namespace Render {
             auto perApplication = mPipelineInstance->mapParameters<HLSL::ScenePerApplication>(0);
 
             perApplication->p = target->getClipSpaceMatrix() * mData.getFrustum(aspectRatio).getProjectionMatrix();
+            perApplication->time = std::chrono::duration_cast<std::chrono::duration<float>>(mScene.animationClock().lastTick().time_since_epoch()).count();
         }
 
         Math::Matrix4 v = mData.getViewMatrix();

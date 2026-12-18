@@ -475,11 +475,10 @@ namespace Render {
                                    D3D12_SHADER_RESOURCE_VIEW_DESC shaderResourceViewDesc {};
                                    shaderResourceViewDesc.Shader4ComponentMapping = D3D12_DEFAULT_SHADER_4_COMPONENT_MAPPING;
                                    shaderResourceViewDesc.Format = DXGI_FORMAT_R8G8B8A8_UNORM;
-                                   shaderResourceViewDesc.ViewDimension = D3D12_SRV_DIMENSION_TEXTURE2D;
 
                                    shaderResourceViewDesc.Texture2D.MostDetailedMip = 0;
                                    shaderResourceViewDesc.Texture2D.MipLevels = 1;
-                                   shaderResourceViewDesc.ViewDimension = D3D12_SRV_DIMENSION_TEXTURE2D;
+                                   shaderResourceViewDesc.ViewDimension = D3D12_SRV_DIMENSION_TEXTURE2DMS;
 
                                    GetDevice()->CreateShaderResourceView(nullptr, &shaderResourceViewDesc, mDescriptorHeap.cpuHandle(offset + i));
                                }
@@ -545,13 +544,15 @@ namespace Render {
         "COLOR",
         "TEXCOORD",
         "BONEINDICES",
-        "WEIGHTS"
+        "WEIGHTS",
+        "USERDATA"
     };
 
     static constexpr unsigned int vSemanticIndices[] = {
         0,
         1,
         2,
+        0,
         0,
         0,
         0,
@@ -567,7 +568,8 @@ namespace Render {
         DXGI_FORMAT_R32G32B32A32_FLOAT,
         DXGI_FORMAT_R32G32_FLOAT,
         DXGI_FORMAT_R32G32B32A32_SINT,
-        DXGI_FORMAT_R32G32B32A32_FLOAT
+        DXGI_FORMAT_R32G32B32A32_FLOAT,
+        DXGI_FORMAT_R16G16B16A16_UINT
     };
 
     std::vector<D3D12_INPUT_ELEMENT_DESC> DirectX12RenderContext::createVertexLayout(VertexFormat format)

@@ -53,6 +53,11 @@ namespace Render {
         float mBoneWeights[4] = { 0.0f, 0.0f, 0.0f, 0.0f };
     };
 
+    struct VertexUserData {
+        using ctor = uint64_t;
+        uint64_t mData;
+    };
+
     using VertexElements = type_pack<
         VertexPos,
         VertexPosW,
@@ -61,7 +66,8 @@ namespace Render {
         VertexColor,
         VertexUV,
         VertexBoneIndices,
-        VertexBoneWeights>;
+        VertexBoneWeights,
+        VertexUserData>;
 
     static constexpr size_t sVertexElementSizes[] = {
         sizeof(VertexPos),
@@ -71,7 +77,8 @@ namespace Render {
         sizeof(VertexColor),
         sizeof(VertexUV),
         sizeof(VertexBoneIndices),
-        sizeof(VertexBoneWeights)
+        sizeof(VertexBoneWeights),
+        sizeof(VertexUserData)
     };
 
     using Vertex = Compound<

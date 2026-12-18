@@ -16,7 +16,7 @@ namespace Render {
     //   depth:     depth of the camera projection
     // Surfaces are not blended: (mostly) transparent pixels are cut out.
     struct MADGINE_SCENE_RENDERER_EXPORT GBufferRenderPass : RenderPass {
-        GBufferRenderPass(SceneRenderData &renderData, Camera &camera, int priority);
+        GBufferRenderPass(Scene::SceneManager &scene, SceneRenderData &renderData, Camera &camera, int priority);
         ~GBufferRenderPass();
 
         void setup(RenderTarget *target) override;
@@ -31,6 +31,8 @@ namespace Render {
 
     private:
         CameraSceneRenderData &mData;
+
+        Scene::SceneManager &mScene;
 
         int mPriority;
     };

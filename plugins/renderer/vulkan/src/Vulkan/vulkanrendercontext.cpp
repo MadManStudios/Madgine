@@ -1123,7 +1123,8 @@ namespace Render {
         VK_FORMAT_R32G32B32A32_SFLOAT,
         VK_FORMAT_R32G32_SFLOAT,
         VK_FORMAT_R32G32B32A32_SINT,
-        VK_FORMAT_R32G32B32A32_SFLOAT
+        VK_FORMAT_R32G32B32A32_SFLOAT,
+        VK_FORMAT_R8G8B8A8_UINT
     };
 
     std::pair<std::vector<VkVertexInputBindingDescription>, std::vector<VkVertexInputAttributeDescription>> VulkanRenderContext::createVertexLayout(VertexFormat format)
